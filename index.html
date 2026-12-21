@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kwota</title>
-<meta name="claude:search" content="Kwota is a quoting app for print shops. A printer sets up their business, bank details, number format and colours, picks up to three product lines, prices jobs with a live price, issues proformas, records payments and shares proformas and receipts as PDFs or on WhatsApp. It works like a small invoicing or estimating app for phone, tablet and computer.">
-<meta name="theme-color" content="#C2410C">
+<meta name="claude:search" content="Kwota is a quoting app for print shops. It opens with an install page and terms tick box, then a printer sets up their business, bank details, number format and button colours, builds a quote step by step with a live price, issues proformas, records payments and shares proformas and receipts as PDFs or on WhatsApp. It looks like a clean white invoicing or estimating app for phone, tablet and computer.">
+<meta name="theme-color" content="#EA580C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,89 +13,136 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--p:#C2410C;--pt:#fff;--a:#1C7C9C;--at:#fff;--bg:light-dark(#FBF7F2,#17120E);--card:light-dark(#fff,#221B16);--ink:light-dark(#2B1A10,#F6EDE4);--mut:light-dark(#76604F,#BFAE9F);--line:light-dark(#E9DACB,#3A2F27);--soft:light-dark(color-mix(in srgb,var(--p) 10%,#fff),color-mix(in srgb,var(--p) 25%,#17120E))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--p:#EA580C;--pt:#fff;--a:#1F2937;--at:#fff;--ink:#171717;--mut:#666;--line:#E7E7E7;--edge:#D4D4D4;--fill:#F5F5F5;--soft:color-mix(in srgb,var(--p) 9%,#fff)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.15;margin:0}h1{font-size:26px;font-weight:800}h2{font-size:19px;font-weight:800}h3{font-size:15px;font-weight:700}
-a{color:var(--a)}button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+html,body{background:#fff}
+body{margin:0;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}h1{font-size:26px;font-weight:800}h2{font-size:18px;font-weight:800}h3{font-size:15px;font-weight:700}
+a{color:var(--p);font-weight:600}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.app{display:grid;grid-template-columns:1fr;min-height:100vh}
-.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.mark{width:34px;height:34px;border-radius:10px;background:var(--p);display:grid;place-items:center;flex:none}
+.app{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:100vh}
+.top{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--p);color:var(--pt);display:grid;place-items:center;flex:none}
 .word{font-weight:800;font-size:21px;letter-spacing:-.5px}
-.chip{margin-left:auto;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
-main{padding:16px 16px 110px;max-width:1240px;width:100%;margin:0 auto}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.chip{margin-left:auto;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--fill);white-space:nowrap}
+.chip:empty{display:none}
+main{padding:16px 16px 150px;max-width:1240px;width:100%;margin:0 auto}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav:empty{display:none}
 .nav button{border:0;background:none;padding:9px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);min-height:56px;cursor:pointer}
-.nav button[aria-current=page]{color:var(--p)}
+.nav button[aria-current=page]{color:var(--p);font-weight:800}
 .nav svg{width:22px;height:22px}
+.bar{position:fixed;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 16px #0000000d}
 @media(min-width:760px){
  .app{grid-template-columns:96px 1fr}
  .nav{position:sticky;top:0;height:100vh;grid-template-columns:1fr;grid-auto-rows:min-content;border-top:0;border-right:1px solid var(--line);padding-top:72px;grid-row:1/3}
- .top{grid-column:2}main{grid-column:2;padding:20px 24px 40px}
+ .top{grid-column:2}main{grid-column:2;padding:20px 24px 60px}
+ .bar{left:96px;bottom:0}
 }
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+@media(min-width:1000px){.bar{display:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;scroll-margin-top:80px}
 .stack{display:flex;flex-direction:column;gap:14px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .split{display:grid;gap:18px}
-@media(min-width:1000px){.split{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.split>.side{position:sticky;top:76px;align-self:start}}
-label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
-input,select,textarea{font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+@media(min-width:1000px){.split{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.split>.side{position:sticky;top:76px;align-self:start}}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:700}
+input,select,textarea{font-size:16px;border:1px solid var(--edge);background:#fff;border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--p);outline:none;box-shadow:0 0 0 3px var(--soft)}
 textarea{min-height:80px}
+select{appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer}
+.sel{position:relative;display:block}
+.sel::after{content:'';position:absolute;right:17px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--p);border-bottom:2.5px solid var(--p);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .hint{font-size:13px;color:var(--mut);font-weight:500}
 .btn{border:0;border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.b1{background:var(--p);color:var(--pt)}.b2{background:var(--a);color:var(--at)}.b3{background:var(--card);border:1px solid var(--line);color:var(--ink)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+.b1{background:var(--p);color:var(--pt)}.b2{background:var(--a);color:var(--at)}.b3{background:#fff;border:1px solid var(--edge);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 .wide{width:100%}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{border:1px solid var(--line);background:var(--card);border-radius:11px;min-height:44px;padding:6px 13px;font-weight:600;font-size:14px;cursor:pointer;text-align:left}
-.pill[aria-pressed=true]{border:2px solid var(--p);background:var(--soft)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-.tabs .pill{flex:none}
-.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}
-.step button{border:1px solid var(--line);background:var(--card);border-radius:12px;font-size:22px;font-weight:700;cursor:pointer}
-.step input{text-align:center;font-weight:700}
-.price{background:#2B1A10;color:#FFF3E8;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
-.price .big{font-size:32px;font-weight:800;line-height:1}
-.price small{color:#E7C9B0}
-details.work{font-size:14px}details.work summary{cursor:pointer;font-weight:700;color:var(--a);min-height:40px;display:flex;align-items:center}
-.lines{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.linkbtn{border:0;background:none;color:var(--p);font-weight:700;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:42px;padding:6px 12px;border-radius:10px;border:1px solid var(--edge);background:#fff;font-weight:600;font-size:14px;cursor:pointer;line-height:1.25}
+.seg button[aria-pressed=true]{background:var(--p);color:var(--pt);border-color:var(--p)}
+.params{display:grid;gap:14px 12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.params .full{grid-column:1/-1}
+.plabel{font-size:13px;font-weight:700;color:var(--mut);margin:0 0 5px;display:block}
+.step{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+.step button{border:0;background:var(--fill);font-size:20px;font-weight:700;cursor:pointer;color:var(--p);min-height:44px}
+.step input{border:0;border-radius:0;text-align:center;font-weight:700;min-height:44px;padding:0 4px}
+.step input:focus{box-shadow:none}
+.price{background:var(--soft);border:1px solid color-mix(in srgb,var(--p) 28%,#fff);border-radius:16px;padding:14px 16px}
+.price .big{font-size:30px;font-weight:800;line-height:1.1}
+.lines{display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:14px}
 .lines div{display:flex;justify-content:space-between;gap:10px}
 .lines div span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr))}
+.tile{text-align:left;border:1px solid var(--edge);background:#fff;border-radius:14px;padding:12px 14px;min-height:60px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.tile:hover{border-color:var(--p)}
+.tile b{font-size:15px;line-height:1.25}.tile span{font-size:12.5px;color:var(--mut);line-height:1.35}
+.stepno{width:28px;height:28px;border-radius:50%;background:var(--p);color:var(--pt);font-size:13px;font-weight:800;display:grid;place-items:center;flex:none}
+.stepno.off{background:var(--fill);color:var(--mut)}
+.done{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px}
+.locked{display:flex;align-items:center;gap:10px;color:var(--mut);padding:12px 16px}
+details.sec>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:'';width:9px;height:9px;border-right:2.5px solid var(--p);border-bottom:2.5px solid var(--p);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:6px}
+details.sec[open]>summary::after{transform:rotate(45deg)}
 .item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}
-.item .x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer;min-height:40px;padding:0 6px}
+.x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer;min-height:40px;padding:0 6px}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding-top:10px;border-top:2px solid var(--ink)}
 .status{font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
-.s-draft{background:var(--line)}.s-sent{background:#E1EEF5;color:#14506A}.s-part{background:#FFF0C7;color:#7A5300}.s-paid{background:#D9F2E1;color:#17603A}.s-expired,.s-cancelled{background:#F3DEDE;color:#8A2525}
-.doc-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:left;width:100%}
-.note{font-size:13px;background:var(--soft);border-radius:12px;padding:10px 12px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#2B1A10;color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;z-index:20;max-width:92vw}
-.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:end center;z-index:15}
+.s-sent{background:#E0ECFA;color:#174A84}.s-part{background:#FFF1C2;color:#714E00}.s-paid{background:#DBF3E3;color:#14613A}.s-expired,.s-cancelled{background:#F6E0E0;color:#8A2525}
+.note{font-size:13.5px;background:var(--fill);border-radius:12px;padding:10px 12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:136px;background:#171717;color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;z-index:20;max-width:92vw}
+.modal{position:fixed;inset:0;background:#0007;display:grid;place-items:end center;z-index:15}
 .modal .card{width:min(520px,100%);border-radius:20px 20px 0 0;max-height:90vh;overflow:auto}
 @media(min-width:760px){.modal{place-items:center}.modal .card{border-radius:20px}}
-.sw{width:38px;height:38px;border-radius:10px;border:2px solid #0002}
-.theme{display:flex;align-items:center;gap:8px}
-.prog{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--p)}
+.prog{height:8px;border-radius:5px;background:var(--fill);overflow:hidden}.prog i{display:block;height:100%;background:var(--p)}
 .wiz{max-width:720px;margin:0 auto}
-[hidden]{display:none!important}
+.tp{border:1px solid var(--edge);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff;cursor:pointer;text-align:left}
+.tp[aria-pressed=true]{border:2px solid var(--ink)}
+.mini{display:flex;gap:6px}.mini span{flex:1;height:30px;border-radius:8px;font-size:12px;font-weight:700;display:grid;place-items:center}
+.pgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr));padding:6px 0 4px}
+.pcell{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;justify-content:space-between}
+.pcell label{font-size:13.5px;font-weight:700;line-height:1.3}.pcell small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+.money{display:flex;align-items:center;gap:6px}.money input{text-align:right;font-weight:700;min-height:42px;padding:6px 10px}
+.sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.sumt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.sumt[aria-pressed=true]{border:2px solid var(--p);background:var(--soft)}
+.sumt b{font-size:22px;font-weight:800;line-height:1.2}
+.dt{width:100%;border-collapse:collapse;font-size:14.5px}
+.dt th{text-align:left;font-size:12px;color:var(--mut);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+.dt td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.dt tbody tr{cursor:pointer}.dt tbody tr:hover{background:#FAFAFA}
+.dt .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dtw{display:none}
+.dcards{display:flex;flex-direction:column;gap:10px}
+@media(min-width:900px){.dtw{display:block}.dcards{display:none}}
+.dcard{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.mhead{font-size:13px;font-weight:800;color:var(--mut);margin:8px 0 0}
+.gate{max-width:560px;margin:0 auto;padding:24px 4px 40px;display:flex;flex-direction:column;gap:18px}
+.ticks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li::before{content:'';flex:none;width:9px;height:15px;margin:2px 6px 0 4px;border-right:3px solid var(--p);border-bottom:3px solid var(--p);transform:rotate(45deg)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;cursor:pointer;padding:12px;border:1px solid var(--edge);border-radius:12px}
+.check input{width:24px;height:24px;min-height:0;accent-color:var(--p);flex:none;margin:0}
 </style>
 <div class="app" id="app">
 <nav class="nav" id="nav" aria-label="Main"></nav>
 <header class="top">
- <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--pt)"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+ <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
  <span class="word">kwota</span>
  <span class="chip" id="chip"></span>
 </header>
 <main id="view"><p>Loading Kwota…</p></main>
 </div>
+<div class="bar" id="bar" hidden></div>
 <div id="layer"></div>
 <script src="jspdf.umd.min.js"></script>
 <script>
@@ -118,13 +165,13 @@ const FREE_DOCS=30, FREE_LINES=3;
 const LINES=[
 ['dig','Digital printing','Flyers, business cards, letterheads, stickers, booklets'],
 ['off','Offset printing','Bulk flyers, letterheads, posters'],
-['lf','Large format','Flex banners, roll-ups, stickers, board prints, X-banners'],
+['lf','Large format','Flex, Solite and mesh banners, roll-ups, PVC stickers, boards'],
 ['lab','Labels','Roll labels, bottle and jar labels, clear labels'],
 ['pack','Packaging','Printed cartons, food boxes, paper bags'],
 ['sign','Signage fabrication','3D letters, lightboxes, ACP fascia, plaques'],
 ['app','Custom apparel','T-shirts, polos, hoodies, jerseys'],
 ['pro','Promotionals','Caps, mugs, umbrellas, pens, wristbands, notepads'],
-['dtf','DTF','Gang sheets, transfers pressed on items'],
+['dtf','DTF','A4, A3 and A2 prints, pressing on garments'],
 ['uv','UV flatbed','Printed acrylic and boards, item printing'],
 ['las','Laser cutting and engraving','Cut parts, engraving on items'],
 ['ctp','CTP plates','GTO to SM102 plates'],
@@ -134,13 +181,13 @@ const ITEMS=[
 // id, line, name, unit, cost
 ['d_p80','dig','Paper 80gsm bond','SRA3 sheet',40],['d_p115','dig','Paper 115gsm gloss','SRA3 sheet',55],['d_p150','dig','Paper 150gsm gloss','SRA3 sheet',65],['d_p250','dig','Card 250gsm','SRA3 sheet',110],['d_p300','dig','Card 300gsm','SRA3 sheet',135],['d_stk','dig','Sticker paper','SRA3 sheet',180],['d_click','dig','Print, one side','SRA3 side',150],['d_kiss','dig','Kiss-cut stickers','SRA3 sheet',100],['d_trim','dig','Trimming','job',1500],
 ['o_p80','off','Paper 80gsm bond','press sheet',70],['o_p115','off','Paper 115gsm gloss','press sheet',110],['o_p150','off','Paper 150gsm gloss','press sheet',140],['o_c300','off','Card 300gsm','press sheet',260],['o_plate','off','Plate','plate',15000],['o_run4','off','Running, full colour','1,000 sheets per side',35000],['o_run1','off','Running, one colour','1,000 sheets per side',12000],['o_setup','off','Make-ready','job',30000],
-['l_flex','lf','Flex 440gsm','sq ft',180],['l_flexb','lf','Flex 510gsm blockout','sq ft',230],['l_mesh','lf','Mesh','sq ft',250],['l_sav','lf','SAV vinyl sticker','sq ft',300],['l_owv','lf','One-way vision','sq ft',320],['l_pp','lf','PP film','sq ft',280],['l_eye','lf','Eyelet','each',25],['l_hem','lf','Hemming','ft',12],['l_ru1','lf','Roll-up stand, economy','each',12500],['l_ru2','lf','Roll-up stand, premium','each',28000],['l_xb','lf','X-banner stand','each',8000],['l_foam','lf','Foam board 5mm','sq ft',350],['l_correx','lf','Correx board','sq ft',250],['l_lam','lf','Lamination, large format','sq ft',120],['l_inst','lf','Installation','job',10000],
+['l_flex','lf','Flex','sq ft',180],['l_flexb','lf','Solite','sq ft',230],['l_mesh','lf','Mesh','sq ft',250],['l_sav','lf','PVC sticker','sq ft',300],['l_cut','lf','Contour cutting (print and cut)','sq ft',80],['l_owv','lf','One-way vision','sq ft',320],['l_pp','lf','PP film','sq ft',280],['l_eye','lf','Eyelet','each',25],['l_hem','lf','Hemming','ft',12],['l_ru1','lf','Roll-up stand, economy','each',12500],['l_ru2','lf','Roll-up stand, premium','each',28000],['l_xb','lf','X-banner stand','each',8000],['l_foam','lf','Foam board 5mm','sq ft',350],['l_correx','lf','Correx board','sq ft',250],['l_lam','lf','Lamination, large format','sq ft',120],['l_inst','lf','Installation','job',10000],
 ['b_paper','lab','Paper label stock','m²',950],['b_bopp','lab','White BOPP','m²',1600],['b_clear','lab','Clear BOPP','m²',1700],['b_ink','lab','Ink','m²',900],['b_white','lab','White ink','m²',600],['b_lam','lab','Laminate','m²',450],['b_die','lab','Die-cut','m²',350],['b_setup','lab','Set-up','job',8000],
 ['k_fbb300','pack','FBB board 300gsm','sheet',450],['k_fbb350','pack','FBB board 350gsm','sheet',520],['k_kraft','pack','Kraft board','sheet',380],['k_print','pack','Print, one side','sheet',250],['k_glue','pack','Folding and gluing','box',15],['k_setup','pack','Set-up','job',10000],['k_bag','pack','Paper bag blank, medium','each',350],['k_bagp','pack','Print on bag, one side','each',150],['k_rope','pack','Rope handles','pair',50],
 ['s_acr','sign','Acrylic 3mm','sq ft',1800],['s_acp','sign','ACP panel','sq ft',900],['s_frame','sign','Lightbox frame and face','sq ft',3500],['s_led','sign','LED modules','sq ft',1200],['s_psu','sign','Power supply','each',8000],['s_letter','sign','Letter fabrication','inch of height',600],['s_ledl','sign','LED per letter','each',2500],['s_vinyl','sign','Cut vinyl','sq ft',250],['s_stoff','sign','Stand-off screws, set of 4','set',2000],['s_inst','sign','Installation','job',15000],
 ['a_tee','app','Plain T-shirt','each',2500],['a_polo','app','Polo shirt','each',4500],['a_hood','app','Hoodie','each',9000],['a_jer','app','Jersey','each',4000],['a_vinyl','app','Vinyl print','print',800],['a_dtf','app','DTF print, A4','print',1000],['a_scr','app','Screen print, per colour','print',150],['a_screen','app','Screen set-up, per colour','job',5000],['a_emb','app','Embroidery','logo',1500],['a_digit','app','Embroidery digitising','job',5000],
 ['r_cap','pro','Cap','each',2000],['r_mug','pro','Mug','each',1500],['r_umb','pro','Umbrella','each',6500],['r_pen','pro','Pen','each',250],['r_band','pro','Wristband','each',250],['r_pad','pro','Notepad A5','each',1200],['r_sub','pro','Sublimation','item',500],['r_uv','pro','UV print','item',600],['r_padp','pro','Pad or screen print','item',300],['r_padset','pro','Pad or screen set-up','job',5000],['r_emb','pro','Embroidery','item',1500],
-['t_std','dtf','DTF film, standard','metre',9000],['t_glit','dtf','DTF film, glitter','metre',13000],['t_flu','dtf','DTF film, fluorescent','metre',12000],['t_uv','dtf','UV-DTF film','metre',15000],['t_press','dtf','Pressing','piece',300],
+['t_a4','dtf','DTF print, A4','print',1000],['t_a3','dtf','DTF print, A3','print',1800],['t_a2','dtf','DTF print, A2','print',3200],['t_press','dtf','Pressing onto garment','piece',300],
 ['u_print','uv','UV print','sq ft',1200],['u_white','uv','White layer','sq ft',300],['u_var','uv','Gloss varnish','sq ft',250],['u_acr','uv','Acrylic 3mm','sq ft',1800],['u_item','uv','Small item print','item',350],['u_jig','uv','Jig set-up','job',3000],
 ['z_acr','las','Acrylic 3mm','sq ft',1800],['z_mdf','las','MDF 3mm','sq ft',300],['z_ply','las','Plywood 4mm','sq ft',450],['z_cut','las','Cutting time','minute',150],['z_eng','las','Engraving time','minute',200],['z_setup','las','Set-up','job',2000],
 ['c_gto','ctp','Plate GTO 52','plate',3500],['c_52','ctp','Plate SM52','plate',4500],['c_74','ctp','Plate SM74','plate',9000],['c_102','ctp','Plate SM102','plate',14000],['c_proc','ctp','Processing','job',1000],
@@ -165,26 +212,26 @@ const P=[];
 const prod=(line,id,name,unit,f,calc)=>P.push({line,id,name,unit,f,calc});
 
 /* Digital */
-const dsize=[['A6, 8 per sheet',8],['A5, 4 per sheet',4],['A4, 2 per sheet',2],['DL, 6 per sheet',6]];
+const dsize=[['A6',8],['A5',4],['A4',2]];
 const digCalc=(v,ups)=>{const sh=sheets(v.qty,ups);return[L(`Paper: ${sh} sheets × ${N(C(v.paper))}`,sh*C(v.paper)),L(`Printing: ${sh*v.sides} sides × ${N(C('d_click'))}`,sh*v.sides*C('d_click')),L('Lamination',sh*v.lam*C('f_lam')),L('Trimming',C('d_trim'))]};
 prod('dig','flyers','Flyers and handbills','pcs',[opt('size','Size',dsize,1),num('qty','Quantity',500,{step:50}),opt('sides','Printed sides',[['One side',1],['Both sides',2]],1),itm('paper','Paper',['d_p115','d_p150','d_p250','d_p300'],1),opt('lam','Lamination',[['None',0],['One side',1],['Both sides',2]],0),fins()],v=>digCalc(v,v.size));
 prod('dig','cards','Business cards','pcs',[num('qty','Quantity',200,{step:100}),opt('sides','Printed sides',[['One side',1],['Both sides',2]],1),itm('paper','Card',['d_p250','d_p300'],1),opt('lam','Lamination',[['None',0],['One side',1],['Both sides',2]],2),fins(['f_corner'])],v=>digCalc(v,21));
 prod('dig','letter','Letterheads','pcs',[num('qty','Quantity',500,{step:50}),itm('paper','Paper',['d_p80','d_p115'],0),fins(['f_num','f_perf'])],v=>digCalc({...v,sides:1,lam:0},2));
-prod('dig','stick','Stickers','sheets',[opt('size','Size',dsize.slice(0,3),1),num('qty','Quantity',200,{step:50}),opt('lam','Lamination',[['None',0],['Gloss or matte',1]],0),chk('kiss','Kiss-cut to shape',true)],v=>{const sh=sheets(v.qty,v.size);return[L(`Sticker paper: ${sh} sheets`,sh*C('d_stk')),L(`Printing: ${sh} sides`,sh*C('d_click')),L('Lamination',sh*v.lam*C('f_lam')),L('Kiss-cut',v.kiss?sh*C('d_kiss'):0),L('Trimming',C('d_trim'))]});
+prod('dig','stick','Stickers','sheets',[opt('size','Size',dsize,1),num('qty','Quantity',200,{step:50}),opt('lam','Lamination',[['None',0],['Gloss or matte',1]],0),chk('kiss','Kiss-cut to shape',true)],v=>{const sh=sheets(v.qty,v.size);return[L(`Sticker paper: ${sh} sheets`,sh*C('d_stk')),L(`Printing: ${sh} sides`,sh*C('d_click')),L('Lamination',sh*v.lam*C('f_lam')),L('Kiss-cut',v.kiss?sh*C('d_kiss'):0),L('Trimming',C('d_trim'))]});
 prod('dig','booklet','Booklets','books',[opt('size','Size',[['A5',8],['A4',4]],0),num('pages','Inside pages (multiple of 4)',16,{step:4,min:4}),num('qty','Copies',50,{step:10}),itm('paper','Inside paper',['d_p80','d_p115','d_p150'],1),itm('cover','Cover',['d_p250','d_p300'],1),opt('bind','Binding',[['Saddle stitch','f_saddle'],['Perfect binding','f_perfect'],['Wire-O','f_wiro']],0),opt('lam','Cover lamination',[['None',0],['Outside',1]],1)],v=>{const per=ceil(v.pages/v.size);const ins=ceil(per*v.qty*(1+W()));const cpp=v.size===8?2:1;const cov=ceil(v.qty/cpp*(1+W()));return[L(`Inside paper: ${ins} sheets`,ins*C(v.paper)),L(`Inside printing: ${ins*2} sides`,ins*2*C('d_click')),L(`Cover card: ${cov} sheets`,cov*C(v.cover)),L(`Cover printing: ${cov} sides`,cov*C('d_click')),L('Cover lamination',cov*v.lam*C('f_lam')),L(`${IT[v.bind].n}: ${v.qty} books`,v.qty*C(v.bind)),L('Trimming',C('d_trim'))]});
 /* Offset */
 const offCol=[['Full colour, one side',4,1],['Full colour, both sides',4,2],['One colour, one side',1,1],['One colour, both sides',1,2]];
 const offCalc=(v,ups)=>{const c=offCol[v.col];const sh=sheets(v.qty,ups);const th=Math.max(1,sh/1000);return[L(`Paper: ${sh} press sheets`,sh*C(v.paper)),L(`Plates: ${c[1]*c[2]} × ${N(C('o_plate'))}`,c[1]*c[2]*C('o_plate')),L(`Running: ${sh.toLocaleString()} sheets × ${c[2]} side(s)`,th*c[2]*C(c[1]===4?'o_run4':'o_run1')),L('Make-ready',C('o_setup')),L('Lamination',sh*(v.lam||0)*4*C('f_lam')),L('Trimming',C('d_trim'))]};
 const offF=(sizes,d,papers,pd)=>[opt('size','Size',sizes,d),num('qty','Quantity',5000,{step:500}),{t:'o',k:'col',l:'Colours',o:offCol.map((c,i)=>[c[0],i]),d:0},itm('paper','Paper',papers,pd),opt('lam','Lamination',[['None',0],['One side',1]],0)];
-prod('off','oflyer','Bulk flyers','pcs',[...offF([['A6, 32 per sheet',32],['A5, 16 per sheet',16],['A4, 8 per sheet',8]],1,['o_p115','o_p150','o_c300'],0),fins()],v=>offCalc(v,v.size));
-prod('off','oletter','Letterheads and forms','pcs',[...offF([['A4, 8 per sheet',8],['A5, 16 per sheet',16]],0,['o_p80','o_p115'],0),fins(['f_num','f_perf'])],v=>offCalc(v,v.size));
-prod('off','oposter','Posters','pcs',[...offF([['A3, 4 per sheet',4],['A2, 2 per sheet',2]],0,['o_p115','o_p150'],1)],v=>offCalc(v,v.size));
+prod('off','oflyer','Bulk flyers','pcs',[...offF([['A6',32],['A5',16],['A4',8]],1,['o_p115','o_p150','o_c300'],0),fins()],v=>offCalc(v,v.size));
+prod('off','oletter','Letterheads and forms','pcs',[...offF([['A4',8],['A5',16]],0,['o_p80','o_p115'],0),fins(['f_num','f_perf'])],v=>offCalc(v,v.size));
+prod('off','oposter','Posters','pcs',[...offF([['A3',4],['A2',2]],0,['o_p115','o_p150'],1)],v=>offCalc(v,v.size));
 /* Large format */
 const sq=(w,h)=>w*h;
 prod('lf','flex','Flex banner','banners',[num('w','Width',10,{u:'ft'}),num('h','Height',4,{u:'ft'}),num('qty','Quantity',1),itm('mat','Material',['l_flex','l_flexb','l_mesh']),opt('eye','Eyelets',[['None',0],['Every 2 ft',1],['Corners only',2]],1),chk('hem','Hemmed edges',true)],v=>{const a=sq(v.w,v.h)*v.qty;const per=2*(v.w+v.h);const e=v.eye===1?ceil(per/2):v.eye===2?4:0;return[L(`Print: ${a} sq ft × ${N(C(v.mat))}`,a*C(v.mat)),L(`Eyelets: ${e*v.qty}`,e*v.qty*C('l_eye')),L(`Hemming: ${per*v.qty} ft`,v.hem?per*v.qty*C('l_hem'):0)]});
 prod('lf','rollup','Roll-up banner','banners',[opt('size','Size',[['85 × 200 cm',18.3],['100 × 200 cm',21.5],['120 × 200 cm',25.8]],0),num('qty','Quantity',1),itm('stand','Stand',['l_ru1','l_ru2'])],v=>{const a=Math.round(v.size*v.qty*10)/10;return[L(`Stand × ${v.qty}`,v.qty*C(v.stand)),L(`Print: ${a} sq ft PP film`,a*C('l_pp')),L('Fitting',v.qty*500)]});
-prod('lf','sav','Stickers and one-way vision','pcs',[num('w','Width',4,{u:'ft'}),num('h','Height',3,{u:'ft'}),num('qty','Quantity',1),itm('mat','Material',['l_sav','l_owv']),chk('lam','Laminate',false),chk('inst','Installation',false)],v=>{const a=sq(v.w,v.h)*v.qty;return[L(`Print: ${a} sq ft`,a*C(v.mat)),L('Lamination',v.lam?a*C('l_lam'):0),L('Installation',v.inst?C('l_inst'):0)]});
-prod('lf','board','Board prints','boards',[num('w','Width',3,{u:'ft'}),num('h','Height',2,{u:'ft'}),num('qty','Quantity',1),itm('mat','Board',['l_foam','l_correx'])],v=>{const a=sq(v.w,v.h)*v.qty;return[L(`Print on SAV: ${a} sq ft`,a*C('l_sav')),L(`Board: ${a} sq ft`,a*C(v.mat))]});
+prod('lf','sav','PVC stickers and one-way vision','pcs',[num('w','Width',4,{u:'ft'}),num('h','Height',3,{u:'ft'}),num('qty','Quantity',1),itm('mat','Material',['l_sav','l_owv']),chk('cut','Cut to shape (print and cut)',false,{show:v=>v.mat==='l_sav'}),chk('lam','Laminate',false),chk('inst','Installation',false)],v=>{const a=sq(v.w,v.h)*v.qty;return[L(`Print: ${a} sq ft`,a*C(v.mat)),L('Contour cutting',v.cut&&v.mat==='l_sav'?a*C('l_cut'):0),L('Lamination',v.lam?a*C('l_lam'):0),L('Installation',v.inst?C('l_inst'):0)]});
+prod('lf','board','Board prints','boards',[num('w','Width',3,{u:'ft'}),num('h','Height',2,{u:'ft'}),num('qty','Quantity',1),itm('mat','Board',['l_foam','l_correx'])],v=>{const a=sq(v.w,v.h)*v.qty;return[L(`Print on PVC sticker: ${a} sq ft`,a*C('l_sav')),L(`Board: ${a} sq ft`,a*C(v.mat))]});
 prod('lf','xban','X-banner','banners',[opt('size','Size',[['60 × 160 cm',10.3],['80 × 180 cm',15.5]],0),num('qty','Quantity',1)],v=>{const a=Math.round(v.size*v.qty*10)/10;return[L(`Stand × ${v.qty}`,v.qty*C('l_xb')),L(`Print: ${a} sq ft PP film`,a*C('l_pp'))]});
 /* Labels */
 const labF=d=>[num('w','Label width',d[0],{u:'mm'}),num('h','Label height',d[1],{u:'mm'}),num('qty','Quantity',d[2],{step:500}),itm('stock','Stock',['b_paper','b_bopp','b_clear'],d[3]),chk('white','White ink under colours',d[3]===2),chk('lam','Laminate',true),chk('die','Die-cut to shape',true)];
@@ -201,7 +248,7 @@ prod('pack','bag','Paper bags','bags',[num('qty','Quantity',200,{step:50}),opt('
 /* Signage */
 prod('sign','letters','3D letters','sets',[num('n','Number of letters',10),num('ht','Letter height',12,{u:'inch'}),num('qty','Sets',1),chk('lit','Lit with LED',true),chk('inst','Installation',true)],v=>{const n=v.n*v.qty;return[L(`Fabrication: ${n} letters × ${v.ht} in`,n*v.ht*C('s_letter')),L(`LED: ${n} letters`,v.lit?n*C('s_ledl'):0),L('Power supply',v.lit?v.qty*C('s_psu'):0),L('Installation',v.inst?C('s_inst'):0)]});
 prod('sign','lightbox','Lightbox','boxes',[num('w','Width',6,{u:'ft'}),num('h','Height',2,{u:'ft'}),num('qty','Quantity',1),opt('sides','Faces',[['Single sided',1],['Double sided',2]],0),chk('inst','Installation',true)],v=>{const a=sq(v.w,v.h)*v.qty;return[L(`Frame and face: ${a} sq ft`,a*C('s_frame')*(v.sides===2?1.5:1)),L('LED modules',a*C('s_led')),L(`Printed face: ${a*v.sides} sq ft`,a*v.sides*C('l_sav')),L('Power supply',v.qty*C('s_psu')),L('Installation',v.inst?C('s_inst'):0)]});
-prod('sign','acp','ACP fascia sign','signs',[num('w','Width',12,{u:'ft'}),num('h','Height',3,{u:'ft'}),num('qty','Quantity',1),opt('face','Graphics',[['Cut vinyl','s_vinyl'],['Printed SAV','l_sav']],1),chk('inst','Installation',true)],v=>{const a=sq(v.w,v.h)*v.qty;return[L(`ACP: ${a} sq ft`,a*C('s_acp')),L(`Graphics: ${a} sq ft`,a*C(v.face)),L('Installation',v.inst?C('s_inst'):0)]});
+prod('sign','acp','ACP fascia sign','signs',[num('w','Width',12,{u:'ft'}),num('h','Height',3,{u:'ft'}),num('qty','Quantity',1),opt('face','Graphics',[['Cut vinyl','s_vinyl'],['Printed PVC sticker','l_sav']],1),chk('inst','Installation',true)],v=>{const a=sq(v.w,v.h)*v.qty;return[L(`ACP: ${a} sq ft`,a*C('s_acp')),L(`Graphics: ${a} sq ft`,a*C(v.face)),L('Installation',v.inst?C('s_inst'):0)]});
 prod('sign','plaque','Acrylic plaques and door signs','pcs',[num('w','Width',12,{u:'inch'}),num('h','Height',8,{u:'inch'}),num('qty','Quantity',4),chk('stoff','Stand-off screws',true)],v=>{const a=Math.round(v.w*v.h/144*v.qty*100)/100;return[L(`Acrylic: ${a} sq ft`,a*C('s_acr')),L('Cut vinyl',a*C('s_vinyl')),L('Stand-offs',v.stoff?v.qty*C('s_stoff'):0)]});
 /* Apparel */
 const meth=[['Vinyl','a_vinyl'],['DTF','a_dtf'],['Screen print','a_scr'],['Embroidery','a_emb']];
@@ -212,8 +259,7 @@ prod('app','tee','T-shirts','pcs',appF(0),appC);prod('app','polo','Polo shirts',
 const promo=(id,name,base,ms,d)=>prod('pro',id,name,'pcs',[num('qty','Quantity',50,{step:10}),{t:'o',k:'m',l:'Branding',o:ms.map(m=>[IT[m].n,m]),d}],v=>[L(`${IT[base].n} × ${v.qty}`,v.qty*C(base)),L(`${IT[v.m].n}: ${v.qty}`,v.qty*C(v.m)),L('Set-up',v.m==='r_padp'?C('r_padset'):0)]);
 promo('cap','Caps','r_cap',['r_emb','r_padp','r_uv'],0);promo('mug','Mugs','r_mug',['r_sub','r_uv'],0);promo('umb','Umbrellas','r_umb',['r_padp','r_uv'],0);promo('pen','Pens','r_pen',['r_padp','r_uv'],1);promo('band','Wristbands','r_band',['r_padp','r_uv'],0);promo('pad','Notepads','r_pad',['r_padp','r_uv'],1);
 /* DTF */
-prod('dtf','gang','DTF gang sheets','metres',[num('m','Length',1,{u:'metres',step:0.5,min:0.5}),itm('film','Film',['t_std','t_glit','t_flu','t_uv'])],v=>[L(`${IT[v.film].n}: ${v.m} m`,v.m*C(v.film))]);
-prod('dtf','press','Transfers pressed on items','pcs',[num('qty','Pieces',30,{step:5}),num('per','Designs per metre',12,{min:1}),itm('film','Film',['t_std','t_glit','t_flu'])],v=>{const m=Math.ceil(v.qty/v.per*2)/2;return[L(`Film: ${m} m`,m*C(v.film)),L(`Pressing: ${v.qty}`,v.qty*C('t_press'))]});
+prod('dtf','dtfp','DTF prints','prints',[opt('size','Size',[['A4','t_a4'],['A3','t_a3'],['A2','t_a2']],0),num('qty','Quantity',20,{step:5}),chk('press','Press onto customer garments',false)],v=>[L(`${IT[v.size].n}: ${v.qty} × ${N(C(v.size))}`,v.qty*C(v.size)),L(`Pressing: ${v.qty}`,v.press?v.qty*C('t_press'):0)]);
 /* UV */
 prod('uv','uvsign','Printed acrylic and boards','pcs',[num('w','Width',24,{u:'inch'}),num('h','Height',18,{u:'inch'}),num('qty','Quantity',1),opt('sub','Material',[['Acrylic 3mm (ours)','u_acr'],["Customer's own material",'']],0),chk('white','White layer',true),chk('var','Gloss varnish',false)],v=>{const a=Math.round(v.w*v.h/144*v.qty*100)/100;return[L(`Acrylic: ${a} sq ft`,v.sub?a*C('u_acr'):0),L(`UV print: ${a} sq ft`,a*C('u_print')),L('White layer',v.white?a*C('u_white'):0),L('Varnish',v.var?a*C('u_var'):0)]});
 prod('uv','uvitem','Item printing (pens, power banks, plaques)','items',[num('qty','Quantity',50,{step:10}),chk('jig','New jig needed',true)],v=>[L(`UV print: ${v.qty} items`,v.qty*C('u_item')),L('Jig set-up',v.jig?C('u_jig'):0)]);
@@ -230,7 +276,7 @@ prod('fin','ffoil','Foil and spot UV','sheets',[num('qty','Sheets',500,{step:50}
 prod('fin','ffold','Folding, creasing and numbering','pcs',[num('qty','Pieces',1000,{step:100}),fins()],v=>[]);
 prod('fin','fcut','Guillotine cutting','jobs',[num('qty','Jobs',1)],v=>[L(`Cutting: ${v.qty} jobs`,v.qty*C('f_guil'))]);
 const PR=Object.fromEntries(P.map(p=>[p.id,p]));
-const DES=[['No design: customer brings artwork',''],['Simple layout','g_simple'],['Full design','g_full']];
+const DES=[['None, customer brings artwork',''],['Simple layout','g_simple'],['Full design','g_full']];
 
 /* engine */
 function defaults(p){const v={};p.f.forEach(f=>{v[f.k]=f.t==='o'?f.o[f.d][1]:f.d});v.design='';return v}
@@ -251,7 +297,7 @@ function describe(p,v){
 
 /* ---------- state ---------- */
 const KEY='kwota.v1';
-const blank=()=>({v:1,setup:0,biz:{name:'',cac:'',addr:'',wa:'',email:'',logo:''},bank:{name:'',acct:'',acctName:''},doc:{label:'Proforma invoice',valid:7,dep:70,payLink:'',terms:'Work starts when the part payment is received. Balance is due before collection.'},num:{preset:'year',pattern:'{PREFIX}/{YYYY}/{N}',prefix:'',suffix:'',digits:4,start:1,reset:'year',ctr:{}},theme:{p:'#C2410C',a:'#1C7C9C'},lines:['dig','lf','lab'],linesSet:'',markup:40,waste:3,prices:{},docs:[],draft:null,custs:[]});
+const blank=()=>({v:1,setup:0,biz:{name:'',cac:'',addr:'',wa:'',email:'',logo:''},bank:{name:'',acct:'',acctName:''},doc:{label:'Proforma invoice',valid:7,dep:70,payLink:'',terms:'Work starts when the part payment is received. Balance is due before collection.'},num:{preset:'year',pattern:'{PREFIX}/{YYYY}/{N}',prefix:'',suffix:'',digits:4,start:1,reset:'year',ctr:{}},theme:{p:'#EA580C',a:'#1F2937'},accepted:'',inBrowser:0,lines:['dig','lf','lab'],linesSet:'',markup:40,waste:3,prices:{},docs:[],draft:null,custs:[]});
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(blank(),s)}catch(e){}return blank()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device: storage is full or blocked.')}}
 S=load();
@@ -282,10 +328,10 @@ function issueNo(){
 }
 
 /* ---------- theme ---------- */
-const THEMES=[['Sunset','#C2410C','#1C7C9C'],['Royal','#1E3A8A','#D97706'],['Forest','#166534','#B45309'],['Wine','#9F1239','#0F766E'],['Ink','#1F2937','#DC2626'],['Violet','#6D28D9','#059669'],['Ocean','#0E7490','#EA580C'],['Gold','#A16207','#1D4ED8']];
+const THEMES=[['Tangerine','#EA580C','#1F2937'],['Royal','#1D4ED8','#F59E0B'],['Emerald','#047857','#0F172A'],['Crimson','#DC2626','#111111'],['Violet','#7C3AED','#DB2777'],['Teal','#0F766E','#F97316'],['Navy','#1E3A8A','#0EA5E9'],['Bold','#111111','#FACC15'],['Magenta','#BE185D','#4338CA'],['Forest','#166534','#CA8A04']];
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
-const onColor=h=>contrast(h,'#ffffff')>=contrast(h,'#1a1410')?'#ffffff':'#1a1410';
+const onColor=h=>contrast(h,'#ffffff')>=3?'#ffffff':'#171717';
 function applyTheme(){const r=document.documentElement.style;r.setProperty('--p',S.theme.p);r.setProperty('--pt',onColor(S.theme.p));r.setProperty('--a',S.theme.a);r.setProperty('--at',onColor(S.theme.a));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=S.theme.p}
 
 /* ---------- docs ---------- */
@@ -296,26 +342,56 @@ const monthCount=()=>{const m=ymd(today()).slice(0,7);return S.docs.filter(d=>d.
 function setChip(){$('#chip').textContent=S.setup?`${Math.max(0,FREE_DOCS-monthCount())} of ${FREE_DOCS} proformas left`:'Free plan'}
 
 /* ---------- ui shell ---------- */
-const ICON={quote:'<path d="M12 5v14M5 12h14"/>',docs:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',prices:'<path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/>',set:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const ICON={quote:'<path d="M12 5v14M5 12h14"/>',docs:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',prices:'<path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/>',settings:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
 const VIEWS=[['quote','Quote'],['docs','Proformas'],['prices','My prices'],['settings','Account']];
 let view='quote',sub=null;
-function nav(){$('#nav').innerHTML=S.setup?VIEWS.map(([k,l])=>`<button data-go="${k}" ${view===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${ICON[k==='settings'?'set':k]}</svg>${l}</button>`).join(''):''}
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const gated=()=>!S.accepted||(!standalone()&&!S.inBrowser);
+const LD=Object.fromEntries(LINES.map(l=>[l[0],l[2]]));
+const activeLines=()=>LINES.map(l=>l[0]); // refinement build: all 13 lines on
+function nav(){$('#nav').innerHTML=S.setup&&!gated()?VIEWS.map(([k,l])=>`<button type="button" data-go="${k}" ${view===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${ICON[k]}</svg>${l}</button>`).join(''):''}
 function go(v,s=null){view=v;sub=s;render();window.scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
-let toastT;function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.querySelectorAll('.toast').forEach(x=>x.remove());document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),3200)}
+let toastT;function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),3200)}
 function modal(html,bind){const l=$('#layer');l.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="card stack">${html}</div></div>`;l.querySelector('.modal').addEventListener('click',e=>{if(e.target.classList.contains('modal')||e.target.closest('[data-close]'))l.innerHTML=''});bind&&bind(l);l.querySelector('input,select,button')?.focus()}
+function setChip(){$('#chip').textContent=S.setup&&!gated()?`${monthCount()} issued this month`:''}
+function bar(){const b=$('#bar');const d=S.draft;const show=S.setup&&!gated()&&view==='quote'&&d&&d.items.length;b.hidden=!show;if(!show)return;const tot=d.items.reduce((s,i)=>s+i.amount,0);
+ b.innerHTML=`<span><b>${d.items.length} item${d.items.length===1?'':'s'}</b> · ${N(tot)}</span><button class="btn b1" type="button" id="bar_go">Review and issue</button>`;$('#bar_go').onclick=()=>$('#summary')?.scrollIntoView({behavior:'smooth',block:'start'})}
 function render(){applyTheme();nav();setChip();const v=$('#view');
- if(!S.setup){v.innerHTML=wizard();bindWizard();return}
- if(view==='quote'){v.innerHTML=quoteView();bindQuote()}
+ if(gated()){v.innerHTML=gateView();bindGate()}
+ else if(!S.setup){v.innerHTML=wizard();bindWizard()}
+ else if(view==='quote'){v.innerHTML=quoteView();bindQuote()}
  else if(view==='docs'){v.innerHTML=sub?docView(sub):docsView();bindDocs()}
  else if(view==='prices'){v.innerHTML=pricesView();bindPrices()}
  else{v.innerHTML=settingsView();bindSettings()}
+ bar()}
+
+/* ---------- install first ---------- */
+let gateMsg='';
+function gateView(){const inst=standalone();return`<div class="gate">
+<span class="mark" style="width:64px;height:64px;border-radius:18px" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
+<h1 style="font-size:32px">${inst?'Welcome to Kwota':'Install Kwota on your device'}</h1>
+<p style="margin:0;font-size:17px">Kwota prices your print jobs, turns them into proformas with your logo and sends them to customers on WhatsApp, in seconds.</p>
+<ul class="ticks">${['Price any job: digital, offset, large format, labels, packaging, signage and more','Send proformas and receipts as PDF on WhatsApp','Record part and full payments and see who still owes you','Your logo, your colours, your own number format','Works without internet. Your records stay on your device','Free to use'].map(t=>`<li>${t}</li>`).join('')}</ul>
+<label class="check" for="g_terms"><input type="checkbox" id="g_terms" ${S.accepted?'checked':''}><span>I have read and accept the <a href="terms.html" target="_blank" rel="noopener">Kwota Terms of Use</a>.</span></label>
+<button class="btn b1 wide" id="g_go" type="button" style="min-height:54px;font-size:17px">${inst?'Get started':'Install Kwota'}</button>
+<div id="g_msg" role="status">${gateMsg}</div>
+${inst?'':'<button class="linkbtn" id="g_web" type="button" style="align-self:center">Use Kwota in this browser instead</button>'}</div>`}
+function bindGate(){const t=$('#g_terms'),b=$('#g_go');b.disabled=!t.checked;t.onchange=()=>{b.disabled=!t.checked;if(t.checked)$('#g_msg').innerHTML=''};
+ const accept=()=>{S.accepted=S.accepted||new Date().toISOString();save()};
+ b.onclick=async()=>{if(!t.checked)return;accept();
+  if(standalone()){gateMsg='';render();return}
+  if(deferred){const p=deferred;deferred=null;p.prompt();const c=await p.userChoice;gateMsg=c.outcome==='accepted'?'<p class="note"><b>Kwota is installing.</b> Open it from your home screen or your apps list.</p>':'<p class="note">Install was cancelled. Tap Install Kwota to try again.</p>';render();return}
+  gateMsg=isIOS()?'<div class="note"><b>On iPhone or iPad:</b> tap the Share button at the bottom of Safari (a square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>. Then open Kwota from your home screen.</div>':'<div class="note">This browser cannot install Kwota from this page. Open the Kwota link in <b>Chrome</b> (Android, Windows) or <b>Safari</b> (iPhone, iPad). If you already installed it, open it from your home screen or apps list.</div>';render()};
+ const w=$('#g_web');if(w)w.onclick=()=>{if(!t.checked){$('#g_msg').innerHTML='<p class="note">Please tick the box to accept the Terms of Use first.</p>';return}accept();S.inBrowser=1;save();gateMsg='';render()};
 }
 
-/* ---------- setup sections (wizard + account) ---------- */
-const fld=(id,label,val,o={})=>`<label class="f" for="${id}">${label}${o.hint?`<span class="hint">${o.hint}</span>`:''}<input id="${id}" value="${esc(val)}" ${o.type?`type="${o.type}"`:''} ${o.mode?`inputmode="${o.mode}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.max?`maxlength="${o.max}"`:''}></label>`;
+/* ---------- set-up sections ---------- */
+const fld=(id,label,val,o={})=>`<label class="f" for="${id}">${label}${o.hint?`<span class="hint">${o.hint}</span>`:''}<input id="${id}" value="${esc(val)}" ${o.type?`type="${o.type}"`:''} ${o.mode?`inputmode="${o.mode}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.max?`maxlength="${o.max}"`:''} ${o.ac?`autocomplete="${o.ac}"`:''}></label>`;
+const sel=(id,label,opts,val)=>`<label class="f" for="${id}">${label}<span class="sel"><select id="${id}">${opts.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(t)}</option>`}).join('')}</select></span></label>`;
 function secBiz(){const b=S.biz;return`<div class="stack">
-<div class="row"><div style="width:84px;height:84px;border-radius:16px;background:var(--soft);display:grid;place-items:center;overflow:hidden;flex:none">${b.logo?`<img src="${b.logo}" alt="Your logo" style="max-width:100%;max-height:100%">`:'<span class="hint">Logo</span>'}</div>
-<div class="stack" style="gap:6px"><label class="btn b3" for="logo">Choose logo picture</label><input id="logo" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">${b.logo?'<button class="btn b3" data-act="nologo" type="button">Remove logo</button>':''}<span class="hint">PNG or JPG. It goes at the top of every proforma.</span></div></div>
+<div class="row"><div style="width:84px;height:84px;border-radius:16px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none">${b.logo?`<img src="${b.logo}" alt="Your logo" style="max-width:100%;max-height:100%">`:'<span class="hint">Logo</span>'}</div>
+<div class="stack" style="gap:6px"><label class="btn b3" for="logo">Choose logo picture</label><input id="logo" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">${b.logo?'<button class="linkbtn" data-act="nologo" type="button">Remove logo</button>':''}<span class="hint">PNG or JPG. It goes at the top of every proforma.</span></div></div>
 ${fld('b_name','Business name',b.name,{ph:'e.g. Adeola Prints & Signs'})}
 ${fld('b_cac','CAC registration number (optional)',b.cac,{ph:'e.g. BN 1234567'})}
 ${fld('b_addr','Business address',b.addr,{ph:'Street, area, city'})}
@@ -324,128 +400,136 @@ function secBank(){const k=S.bank,d=S.doc;return`<div class="stack">
 <div class="grid2">${fld('k_name','Bank',k.name,{ph:'e.g. Sample Bank Plc'})}${fld('k_acct','Account number',k.acct,{mode:'numeric',max:10,ph:'10 digits'})}</div>
 ${fld('k_acctName','Account name',k.acctName,{ph:'As it shows on the bank'})}
 ${fld('d_pay','Payment link (optional)',d.payLink,{type:'url',ph:'https://paystack.shop/pay/…',hint:'If you have a Paystack, Flutterwave or Moniepoint payment page, paste its link. It is added to every proforma so customers can pay by card, transfer or USSD.'})}
-<div class="grid2"><label class="f" for="d_label">Name on the document<select id="d_label">${['Proforma invoice','Quote','Quotation','Estimate'].map(x=>`<option ${x===d.label?'selected':''}>${x}</option>`).join('')}</select></label>
-${fld('d_valid','Prices hold for (days)',d.valid,{mode:'numeric'})}</div>
+<div class="grid2">${sel('d_label','Name on the document',['Proforma invoice','Quote','Quotation','Estimate'],d.label)}${fld('d_valid','Prices hold for (days)',d.valid,{mode:'numeric'})}</div>
 ${fld('d_dep','Part payment to start work (%)',d.dep,{mode:'numeric',hint:'Shown on the proforma. Put 100 if you want full payment first.'})}
 <label class="f" for="d_terms">Terms printed on the proforma<textarea id="d_terms">${esc(d.terms)}</textarea></label></div>`}
-function secNum(){const n=S.num;const cur=PRESETS.find(p=>p[0]===n.preset)||PRESETS[0];return`<div class="stack">
+function secNum(){const n=S.num;const err=checkStep(2);return`<div class="stack">
 <p class="hint" style="margin:0">How should your proforma numbers look? Pick one, or make your own.</p>
-<div class="stack" style="gap:8px">${PRESETS.map(p=>{const ex=p[0]==='custom'?'You decide':previewNos({...n,pattern:p[2],reset:p[3]})[0];return`<button type="button" class="pill" data-preset="${p[0]}" aria-pressed="${n.preset===p[0]}" style="display:flex;justify-content:space-between;gap:10px"><span>${p[1]}</span><b style="font-variant-numeric:tabular-nums">${esc(ex)}</b></button>`}).join('')}</div>
-<div class="grid2">${fld('n_prefix','Prefix (start)',n.prefix,{ph:initials(S.biz.name),hint:'Letters before the number. Empty uses your initials.',max:8})}${fld('n_suffix','Ending (optional)',n.suffix,{ph:'e.g. -LAG',max:8})}</div>
-${n.preset==='custom'?`<label class="f" for="n_pattern">Your format<span class="hint">Tap the pieces to add them, and type any letters, dashes or slashes between.</span><input id="n_pattern" value="${esc(n.pattern)}"></label><div class="pills">${TOKENS.map(t=>`<button type="button" class="pill" data-tok="${t[0]}">${t[1]}</button>`).join('')}</div>`:''}
-<div class="grid2"><label class="f" for="n_digits">Digits in the running number<select id="n_digits">${[2,3,4,5,6].map(x=>`<option ${x==n.digits?'selected':''}>${x}</option>`).join('')}</select></label>
-<label class="f" for="n_reset">Running number starts again<select id="n_reset">${[['never','Never'],['year','Every new year'],['month','Every new month'],['day','Every new day']].map(x=>`<option value="${x[0]}" ${x[0]===n.reset?'selected':''}>${x[1]}</option>`).join('')}</select></label></div>
+<div class="tiles">${PRESETS.map(p=>{const ex=p[0]==='custom'?'You decide':previewNos({...n,pattern:p[2],reset:p[3]})[0];return`<button type="button" class="tile" data-preset="${p[0]}" aria-pressed="${n.preset===p[0]}" style="${n.preset===p[0]?'border:2px solid var(--p);background:var(--soft)':''}"><span>${p[1]}</span><b style="font-variant-numeric:tabular-nums">${esc(ex)}</b></button>`}).join('')}</div>
+<div class="grid2">${fld('n_prefix','Prefix (start)',n.prefix,{ph:initials(S.biz.name),hint:'Letters before the number. Empty uses your initials.',max:8})}${fld('n_suffix','Ending (optional)',n.suffix,{ph:'e.g. -LAG',hint:'Letters after the number, for formats that use one.',max:8})}</div>
+${n.preset==='custom'?`<label class="f" for="n_pattern">Your format<span class="hint">Tap the pieces to add them, and type any letters, dashes or slashes between.</span><input id="n_pattern" value="${esc(n.pattern)}"></label><div class="seg">${TOKENS.map(t=>`<button type="button" data-tok="${t[0]}">${t[1]}</button>`).join('')}</div>`:''}
+<div class="grid2">${sel('n_digits','Digits in the running number',[2,3,4,5,6],n.digits)}${sel('n_reset','Running number starts again',[['never','Never'],['year','Every new year'],['month','Every new month'],['day','Every new day']],n.reset)}</div>
 ${fld('n_start','First number to use',n.start,{mode:'numeric',hint:'Moving from a paper booklet? Put the next number from it, e.g. 154.'})}
-${checkStep(2)?`<p class="note" style="margin:0;color:#B42318">${checkStep(2)}</p>`:''}<div class="note" id="n_prev">Your next proformas: <b>${previewNos(n).map(esc).join(', ')}</b></div></div>`}
-function secTheme(){const t=S.theme;const warn=[contrast(t.p,'#FBF7F2')<3?'Your main colour is light, so buttons will use dark text.':'',contrast(t.a,'#FBF7F2')<3?'Your second colour is very light and may be hard to read as text.':''].filter(Boolean).join(' ');return`<div class="stack">
-<p class="hint" style="margin:0">Pick two colours. The main colour is for buttons and the proforma heading; the second is for links and the payment box.</p>
-<div class="pills">${THEMES.map(x=>`<button type="button" class="pill theme" data-theme="${x[1]},${x[2]}" aria-pressed="${x[1]===t.p&&x[2]===t.a}"><span class="sw" style="background:${x[1]}"></span><span class="sw" style="background:${x[2]}"></span>${x[0]}</button>`).join('')}</div>
-<div class="grid2"><label class="f" for="t_p">Main colour<input id="t_p" type="color" value="${t.p}" style="padding:4px"></label><label class="f" for="t_a">Second colour<input id="t_a" type="color" value="${t.a}" style="padding:4px"></label></div>
+${err?`<p class="note" style="margin:0;color:#B42318">${err}</p>`:''}
+<div class="note" id="n_prev">Your next proformas: <b>${previewNos(n).map(esc).join(', ')}</b></div></div>`}
+function secTheme(){const t=S.theme;const warn=[contrast(t.p,'#ffffff')<1.6?'Your main colour is very pale on white, so buttons may be hard to see.':'',contrast(t.a,'#ffffff')<1.6?'Your second colour is very pale on white.':''].filter(Boolean).join(' ');return`<div class="stack">
+<p class="hint" style="margin:0">Choose two colours for your buttons, arrows and highlights. Kwota and your proformas stay on a white background.</p>
+<div class="tiles">${THEMES.map(x=>{const on=x[1].toLowerCase()===t.p.toLowerCase()&&x[2].toLowerCase()===t.a.toLowerCase();return`<button type="button" class="tp" data-theme="${x[1]},${x[2]}" aria-pressed="${on}"><b style="font-size:14px">${on?'✓ ':''}${x[0]}</b><span class="mini"><span style="background:${x[1]};color:${onColor(x[1])}">Main</span><span style="background:${x[2]};color:${onColor(x[2])}">Second</span></span></button>`}).join('')}</div>
+<div class="grid2"><label class="f" for="t_p">Or pick your own main colour<input id="t_p" type="color" value="${t.p}" style="padding:4px;height:52px;cursor:pointer"></label><label class="f" for="t_a">And your second colour<input id="t_a" type="color" value="${t.a}" style="padding:4px;height:52px;cursor:pointer"></label></div>
 ${warn?`<p class="note" style="margin:0">${warn}</p>`:''}
-<div class="row"><span class="btn b1">Main button</span><span class="btn b2">Second button</span><a href="#settings" onclick="return false">A link</a></div></div>`}
-function secLines(locked){const sel=S.lines;return`<div class="stack">
-<div><div class="row" style="justify-content:space-between"><b>${sel.length} of ${FREE_LINES} lines chosen</b><span class="hint">Every product in each line</span></div><div class="prog" style="margin-top:6px"><i style="width:${sel.length/FREE_LINES*100}%"></i></div></div>
-${locked?`<p class="note" style="margin:0">You can change your lines again on ${fmtD(locked)}.</p>`:''}
-<div class="stack" style="gap:8px">${LINES.map(l=>{const on=sel.includes(l[0]);const dis=locked||(!on&&sel.length>=FREE_LINES);return`<button type="button" class="pill" data-line="${l[0]}" aria-pressed="${on}" ${dis?'disabled':''} style="padding:10px 14px;${dis&&!on?'opacity:.55':''}"><b>${on?'✓ ':''}${l[1]}</b><br><span class="hint">${l[2]}</span></button>`}).join('')}</div>
-<p class="note" style="margin:0">Design is not a line of its own: you can add a design fee to any product.</p></div>`}
+<span class="hint">How it looks:</span><div class="row"><span class="btn b1">Main button</span><span class="btn b2">Second button</span><span class="sel" style="width:160px"><select aria-label="Sample drop-down"><option>Drop-down</option></select></span></div></div>`}
 
 /* wizard */
 let wstep=0;
-const WZ=[['Your business',secBiz],['Bank and payment',secBank],['Proforma numbers',secNum],['Your colours',secTheme],['What do you print?',()=>secLines(false)]];
-function wizard(){return`<div class="wiz stack"><div class="row" style="justify-content:space-between"><span class="hint">Step ${wstep+1} of ${WZ.length}</span><div class="prog" style="width:140px"><i style="width:${(wstep+1)/WZ.length*100}%"></i></div></div>
-${wstep===0?`<div class="note">Welcome to Kwota. Everything you enter stays on this device. Make a backup file from Account now and then.</div>`:''}
+const WZ=[['Your business',secBiz],['Bank and payment',secBank],['Proforma numbers',secNum],['Your colours',secTheme]];
+function wizard(){return`<div class="wiz stack"><div class="row" style="justify-content:space-between"><span class="hint">Set-up, step ${wstep+1} of ${WZ.length}</span><div class="prog" style="width:140px"><i style="width:${(wstep+1)/WZ.length*100}%"></i></div></div>
 <h1>${WZ[wstep][0]}</h1><div class="card">${WZ[wstep][1]()}</div><p class="hint" id="wzerr" role="alert" style="color:#B42318;margin:0"></p>
 <div class="row">${wstep?'<button class="btn b3" data-wz="-1" type="button">Back</button>':''}<button class="btn b1" data-wz="1" type="button" style="flex:1">${wstep===WZ.length-1?'Start quoting':'Continue'}</button></div></div>`}
 function bindWizard(){bindSections(render);
  document.querySelectorAll('[data-wz]').forEach(b=>b.onclick=()=>{const d=+b.dataset.wz;if(d>0){const e=checkStep(wstep);if(e){$('#wzerr').textContent=e;return}}
-  if(d>0&&wstep===WZ.length-1){S.setup=1;S.linesSet=ymd(today());save();go('quote');return}wstep+=d;save();render();window.scrollTo(0,0)})}
+  if(d>0&&wstep===WZ.length-1){S.setup=1;save();go('quote');return}wstep+=d;save();render();window.scrollTo(0,0)})}
 function checkStep(i){if(i===0){if(!S.biz.name.trim())return'Please enter your business name.';if(S.biz.wa.replace(/\D/g,'').length<10)return'Please enter your WhatsApp number.'}
  if(i===1){if(!S.bank.name.trim()||S.bank.acct.replace(/\D/g,'').length!==10||!S.bank.acctName.trim())return'Please enter your bank, a 10-digit account number and the account name.';if(S.doc.payLink&&!/^https:\/\//.test(S.doc.payLink))return'The payment link must start with https://'}
  if(i===2){const p=S.num.pattern,r=S.num.reset;if(!/\{N\}|\{RAND\}/.test(p))return'Your format needs a running number or a random code, so no two proformas share a number.';if(/\{N\}/.test(p)&&(r==='year'&&!/\{YY/.test(p)||r==='month'&&!/\{MM\}/.test(p)||r==='day'&&!/\{DD\}/.test(p)))return'Your running number starts again each '+r+', so add the '+r+' to your format, or choose Never.'}
- if(i===4&&!S.lines.length)return'Pick at least one product line.';return''}
-
-/* shared binding for setup sections */
+ return''}
 function bindSections(rerender){
  const map={b_name:['biz','name'],b_cac:['biz','cac'],b_addr:['biz','addr'],b_wa:['biz','wa'],b_email:['biz','email'],k_name:['bank','name'],k_acct:['bank','acct'],k_acctName:['bank','acctName'],d_pay:['doc','payLink'],d_terms:['doc','terms'],d_label:['doc','label'],d_valid:['doc','valid'],d_dep:['doc','dep'],n_prefix:['num','prefix'],n_suffix:['num','suffix'],n_pattern:['num','pattern'],n_digits:['num','digits'],n_reset:['num','reset'],n_start:['num','start']};
  const numeric=['d_valid','d_dep','n_digits','n_start'];
- Object.entries(map).forEach(([id,[a,b]])=>{const e=document.getElementById(id);if(!e)return;const h=()=>{let x=e.value;if(numeric.includes(id))x=Math.max(id==='d_valid'||id==='n_start'?1:0,Math.min(id==='d_dep'?100:99999,parseInt(x)||0));S[a][b]=x;save();const p=$('#n_prev');if(p&&a==='num'||id==='b_name'&&p)p.innerHTML='Your next proformas: <b>'+previewNos(S.num).map(esc).join(', ')+'</b>'};e.addEventListener('input',h);e.addEventListener('change',h)});
+ Object.entries(map).forEach(([id,[a,b]])=>{const e=document.getElementById(id);if(!e)return;const h=()=>{let x=e.value;if(numeric.includes(id))x=Math.max(id==='d_valid'||id==='n_start'?1:0,Math.min(id==='d_dep'?100:99999,parseInt(x)||0));S[a][b]=x;save();const p=$('#n_prev');if(p)p.innerHTML='Your next proformas: <b>'+previewNos(S.num).map(esc).join(', ')+'</b>'};e.addEventListener('input',h);e.addEventListener('change',h)});
+ ['n_reset','n_pattern'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('change',()=>rerender())});
  const lg=$('#logo');if(lg)lg.onchange=()=>{const f=lg.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,320/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.biz.logo=c.toDataURL('image/png');save();rerender()};img.onerror=()=>toast('That picture could not be read. Try a PNG or JPG.');img.src=URL.createObjectURL(f)};
  document.querySelectorAll('[data-act=nologo]').forEach(b=>b.onclick=()=>{S.biz.logo='';save();rerender()});
  document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=PRESETS.find(x=>x[0]===b.dataset.preset);S.num.preset=p[0];if(p[2])S.num.pattern=p[2];S.num.reset=p[3];if(p[0]==='custom'&&!S.num.pattern)S.num.pattern='{PREFIX}-{N}';save();rerender()});
  document.querySelectorAll('[data-tok]').forEach(b=>b.onclick=()=>{const i=$('#n_pattern');const s=i.selectionStart??i.value.length;i.value=i.value.slice(0,s)+b.dataset.tok+i.value.slice(i.selectionEnd??s);i.dispatchEvent(new Event('input'));i.focus()});
  document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{const[p,a]=b.dataset.theme.split(',');S.theme={p,a};save();rerender()});
- ['t_p','t_a'].forEach(id=>{const e=document.getElementById(id);if(e){e.oninput=()=>{S.theme[id==='t_p'?'p':'a']=e.value;applyTheme();save()};e.onchange=rerender}});
- document.querySelectorAll('[data-line]').forEach(b=>b.onclick=()=>{const id=b.dataset.line;S.lines=S.lines.includes(id)?S.lines.filter(x=>x!==id):S.lines.length<FREE_LINES?[...S.lines,id]:S.lines;save();rerender()});
+ ['t_p','t_a'].forEach(id=>{const e=document.getElementById(id);if(e){e.oninput=()=>{S.theme[id==='t_p'?'p':'a']=e.value;applyTheme();save()};e.onchange=()=>rerender()}});
 }
 
-/* ---------- quote builder ---------- */
-let pick=null;
+/* ---------- quote, step by step ---------- */
+let pick={line:null,pid:null,v:null},custEdit=false;
 function draft(){if(!S.draft)S.draft={cust:'',wa:'',items:[]};return S.draft}
-function cur(){const d=draft();const lines=S.lines;if(!pick||!lines.includes(pick.line)){const line=lines[0];const p=P.find(p=>p.line===line);pick={line,pid:p.id,v:defaults(p)}}return pick}
-function fieldHTML(f,v){const x=v[f.k];
- if(f.t==='n')return`<div class="stack" style="gap:6px"><label class="hint" style="font-weight:700;color:var(--ink)" for="q_${f.k}">${f.l}${f.u?` (${f.u})`:''}</label><div class="step"><button type="button" data-dec="${f.k}" aria-label="Less">−</button><input id="q_${f.k}" data-num="${f.k}" inputmode="decimal" value="${x}"><button type="button" data-inc="${f.k}" aria-label="More">+</button></div></div>`;
- if(f.t==='c')return`<button type="button" class="pill" data-chk="${f.k}" aria-pressed="${!!x}">${x?'✓ ':''}${f.l}</button>`;
- const multi=f.t==='m';return`<div class="stack" style="gap:6px"><span class="hint" style="font-weight:700;color:var(--ink)">${f.l}</span><div class="pills">${f.o.map((o,i)=>{const on=multi?x.includes(o[1]):x===o[1];return`<button type="button" class="pill" data-opt="${f.k}" data-i="${i}" aria-pressed="${on}">${multi&&on?'✓ ':''}${esc(o[0])}</button>`}).join('')}</div></div>`}
-function builderHTML(){const c=cur();const p=PR[c.pid];const pr=price(p,c.v);const lineProds=P.filter(x=>x.line===c.line);
- return`<div class="card stack" id="builder">
-<div class="tabs" role="tablist" aria-label="Product lines">${S.lines.map(l=>`<button type="button" class="pill" role="tab" data-line-tab="${l}" aria-pressed="${l===c.line}">${LN[l]}</button>`).join('')}</div>
-<div class="pills">${lineProds.map(x=>`<button type="button" class="pill" data-prod="${x.id}" aria-pressed="${x.id===c.pid}">${x.name}</button>`).join('')}</div>
-<h2>${p.name}</h2>
-${visible(p,c.v).filter(f=>f.t!=='c').map(f=>fieldHTML(f,c.v)).join('')}
-${visible(p,c.v).some(f=>f.t==='c')?`<div class="pills">${visible(p,c.v).filter(f=>f.t==='c').map(f=>fieldHTML(f,c.v)).join('')}</div>`:''}
-<div class="stack" style="gap:6px"><span class="hint" style="font-weight:700;color:var(--ink)">Design (added at your set fee)</span><div class="pills">${DES.map(d=>`<button type="button" class="pill" data-des="${d[1]}" aria-pressed="${c.v.design===d[1]}">${d[0]}${d[1]?' '+N(C(d[1])):''}</button>`).join('')}</div></div>
-<div class="price" id="pricebox">${priceHTML(pr,c.v)}</div>
+const phoneOk=w=>{const n=(w||'').replace(/\D/g,'');return(n.length===11&&n[0]==='0')||(n.length===13&&n.startsWith('234'))};
+const custOk=()=>{const d=draft();return!!(d.cust.trim()&&phoneOk(d.wa))};
+const doneRow=(label,val,key)=>`<div class="card done"><div class="row" style="flex-wrap:nowrap"><span class="stepno" aria-hidden="true">✓</span><div><span class="hint">${label}</span><br><b>${val}</b></div></div><button class="linkbtn" data-change="${key}" type="button">Change</button></div>`;
+const lockRow=(n,label)=>`<div class="card locked"><span class="stepno off">${n}</span><b>${label}</b></div>`;
+function quoteView(){const d=draft();const ok=custOk();const openCust=!ok||custEdit||!pick.line;
+ let h=`<div class="split"><div class="stack"><h1>New quote</h1>`;
+ h+=openCust?`<div class="card stack"><div class="row"><span class="stepno">1</span><h2>Customer</h2></div><div class="grid2">${fld('c_name','Customer name',d.cust,{ph:'Customer or company name',ac:'off'})}${fld('c_wa','Customer phone (WhatsApp)',d.wa,{type:'tel',mode:'tel',ph:'08031234567',ac:'off',hint:ok?'':'11 digits, starting with 0'})}</div>${ok&&custEdit&&pick.line?'<button class="btn b1" data-custdone type="button">Done</button>':''}</div>`:doneRow('Customer',`${esc(d.cust)} · ${esc(d.wa)}`,'cust');
+ if(!ok)h+=lockRow(2,'Product type')+lockRow(3,'Product')+lockRow(4,'Details and price');
+ else if(!pick.line)h+=`<div class="card stack" id="s2"><div class="row"><span class="stepno">2</span><h2>Product type</h2></div><div class="tiles">${activeLines().map(l=>`<button class="tile" type="button" data-line-pick="${l}"><b>${LN[l]}</b><span>${esc(LD[l])}</span></button>`).join('')}</div></div>`+lockRow(3,'Product')+lockRow(4,'Details and price');
+ else{h+=doneRow('Product type',LN[pick.line],'line');
+  if(!pick.pid)h+=`<div class="card stack" id="s3"><div class="row"><span class="stepno">3</span><h2>Product</h2></div><div class="tiles">${P.filter(p=>p.line===pick.line).map(p=>`<button class="tile" type="button" data-prod-pick="${p.id}"><b>${p.name}</b></button>`).join('')}</div></div>`+lockRow(4,'Details and price');
+  else h+=doneRow('Product',PR[pick.pid].name,'prod')+detailsHTML()}
+ return h+`</div><div class="side stack" id="summary">${summaryHTML()}</div></div>`}
+const numHTML=f=>`<div><label class="plabel" for="q_${f.k}">${f.l}${f.u?` (${f.u})`:''}</label><div class="step"><button type="button" data-dec="${f.k}" aria-label="Less">−</button><input id="q_${f.k}" data-num="${f.k}" inputmode="decimal" value="${pick.v[f.k]}"><button type="button" data-inc="${f.k}" aria-label="More">+</button></div></div>`;
+function optHTML(f,v){const multi=f.t==='m',x=v[f.k];const wide=multi||f.o.length>3||f.o.reduce((s,o)=>s+o[0].length,0)>22;
+ return`<div class="${wide?'full':''}"><span class="plabel">${f.l}</span><div class="seg">${f.o.map((o,i)=>{const on=multi?x.includes(o[1]):x===o[1];return`<button type="button" data-opt="${f.k}" data-i="${i}" aria-pressed="${on}">${multi&&on?'✓ ':''}${esc(o[0])}</button>`}).join('')}</div></div>`}
+function detailsHTML(){const p=PR[pick.pid],v=pick.v,pr=price(p,v);const vis=visible(p,v);
+ const nums=vis.filter(f=>f.t==='n'),opts=vis.filter(f=>f.t==='o'),multi=vis.filter(f=>f.t==='m'),chks=vis.filter(f=>f.t==='c');
+ return`<div class="card stack" id="details"><div class="row"><span class="stepno">4</span><h2>${p.name}</h2></div>
+<div class="params">${nums.map(numHTML).join('')}${opts.map(f=>optHTML(f,v)).join('')}${multi.map(f=>optHTML(f,v)).join('')}
+${chks.length?`<div class="full"><span class="plabel">Options</span><div class="seg">${chks.map(f=>`<button type="button" data-chk="${f.k}" aria-pressed="${!!v[f.k]}">${v[f.k]?'✓ ':''}${f.l}</button>`).join('')}</div></div>`:''}
+<div class="full"><span class="plabel">Design</span><div class="seg">${DES.map(d=>`<button type="button" data-des="${d[1]}" aria-pressed="${v.design===d[1]}">${d[0]}${d[1]?' · '+N(C(d[1])):''}</button>`).join('')}</div></div></div>
+<div class="price" id="pricebox">${priceHTML(pr,v)}</div>
 <button type="button" class="btn b1 wide" id="additem" ${pr.amount?'':'disabled'}>Add to quote</button></div>`}
-function priceHTML(pr,v){const q=v.qty||1;return`<small>Customer pays</small><div class="row" style="justify-content:space-between;align-items:flex-end"><span class="big">${N(pr.amount)}</span><span style="text-align:right"><small>${N(pr.amount/q)} each</small><br><b style="color:#9FE0B5">Profit ${N(pr.profit)}</b></span></div>
-<details class="work"><summary style="color:#FFD2B0">How this price is worked out</summary><div class="lines">${pr.lines.map(l=>`<div><span>${esc(l[0])}</span><span>${N(l[1])}</span></div>`).join('')}<div style="border-top:1px solid #fff3;padding-top:4px"><span>Your cost</span><span>${N(pr.cost)}</span></div><div><span>Plus your ${S.markup}% markup, rounded up to ₦50</span><span>${N(pr.sell)}</span></div>${pr.des?`<div><span>${IT[v.design].n}</span><span>${N(pr.des)}</span></div>`:''}</div></details>`}
-function quoteView(){const d=draft();const tot=d.items.reduce((s,i)=>s+i.amount,0);const left=FREE_DOCS-monthCount();
- return`<div class="split"><div class="stack">
-<h1>New quote</h1>
-<div class="card grid2">${fld('c_name','Customer',d.cust,{ph:'Customer or company name'})}${fld('c_wa','Customer WhatsApp',d.wa,{type:'tel',mode:'tel',ph:'0803 000 0000'})}</div>
-${builderHTML()}
-</div><div class="side stack">
-<div class="card stack"><div class="row" style="justify-content:space-between"><h2>On this quote</h2><span class="hint">${d.items.length} item${d.items.length===1?'':'s'}</span></div>
-${d.items.length?`<div>${d.items.map((i,k)=>`<div class="item"><div style="flex:1"><b>${esc(i.name)}</b> × ${i.qty.toLocaleString()} ${esc(i.unit)}<div class="hint">${esc(i.desc)}</div></div><b style="white-space:nowrap">${N(i.amount)}</b><button class="x" data-rm="${k}" type="button" aria-label="Remove ${esc(i.name)}">Remove</button></div>`).join('')}</div><div class="tot"><span>Total</span><span>${N(tot)}</span></div>`:'<p class="hint" style="margin:0">Price a product and tap Add to quote. You can add products from all your lines.</p>'}
+function priceHTML(pr,v){const q=v.qty||1;return`<div class="row" style="justify-content:space-between;align-items:flex-end"><div><span class="hint">Customer pays</span><div class="big">${N(pr.amount)}</div></div><div style="text-align:right"><span class="hint">${N(pr.amount/q)} each</span><br><b style="color:#15803D">Profit ${N(pr.profit)}</b></div></div>
+<details class="sec"><summary><span style="font-weight:700;font-size:14px">How this price is worked out</span></summary><div class="lines">${pr.lines.map(l=>`<div><span>${esc(l[0])}</span><span>${N(l[1])}</span></div>`).join('')}<div style="border-top:1px solid var(--edge);padding-top:4px"><span>Your cost</span><span>${N(pr.cost)}</span></div><div><span>Plus your ${S.markup}% markup, rounded up to ₦50</span><span>${N(pr.sell)}</span></div>${pr.des?`<div><span>${IT[v.design].n}</span><span>${N(pr.des)}</span></div>`:''}</div></details>`}
+function summaryHTML(){const d=draft();const tot=d.items.reduce((s,i)=>s+i.amount,0);
+ return`<div class="card stack"><div class="row" style="justify-content:space-between"><h2>This quote</h2><span class="hint">${d.cust?esc(d.cust):'No customer yet'}</span></div>
+${d.items.length?`<div>${d.items.map((i,k)=>`<div class="item"><div style="flex:1"><b>${esc(i.name)}</b> × ${i.qty.toLocaleString()} ${esc(i.unit)}<div class="hint">${esc(i.desc)}</div></div><b style="white-space:nowrap">${N(i.amount)}</b><button class="x" data-rm="${k}" type="button" aria-label="Remove ${esc(i.name)}">Remove</button></div>`).join('')}</div><div class="tot"><span>Total</span><span>${N(tot)}</span></div>`:'<p class="hint" style="margin:0">Products you add appear here. You can add products from any product type.</p>'}
 <button class="btn b1 wide" id="issue" type="button" ${d.items.length?'':'disabled'}>Issue ${esc(S.doc.label.toLowerCase())}</button>
-<p class="hint" style="margin:0">Issuing gives it a number and uses 1 of your ${FREE_DOCS} free proformas this month (${left} left).</p></div>
-</div></div>`}
-function refreshPrice(){const c=cur();const pr=price(PR[c.pid],c.v);$('#pricebox').innerHTML=priceHTML(pr,c.v);$('#additem').disabled=!pr.amount}
+${d.items.length||d.cust?'<button class="linkbtn" id="clearq" type="button" style="align-self:center">Start over</button>':''}</div>`}
+function refreshPrice(){const pr=price(PR[pick.pid],pick.v);$('#pricebox').innerHTML=priceHTML(pr,pick.v);$('#additem').disabled=!pr.amount}
+const scrollToSel=sel=>{const e=$(sel);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})};
 function bindQuote(){const d=draft();
- const cn=$('#c_name'),cw=$('#c_wa');cn.oninput=()=>{d.cust=cn.value;save()};cw.oninput=()=>{d.wa=cw.value;save()};
- const rb=()=>{$('#builder').outerHTML=builderHTML();bindBuilder()};
- function bindBuilder(){const c=cur();const p=PR[c.pid];
-  document.querySelectorAll('[data-line-tab]').forEach(b=>b.onclick=()=>{const p2=P.find(x=>x.line===b.dataset.lineTab);pick={line:p2.line,pid:p2.id,v:defaults(p2)};rb()});
-  document.querySelectorAll('[data-prod]').forEach(b=>b.onclick=()=>{const p2=PR[b.dataset.prod];pick={line:p2.line,pid:p2.id,v:defaults(p2)};rb()});
-  document.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{const f=p.f.find(f=>f.k===b.dataset.opt);const val=f.o[+b.dataset.i][1];if(f.t==='m'){const a=c.v[f.k];c.v[f.k]=a.includes(val)?a.filter(x=>x!==val):[...a,val]}else c.v[f.k]=val;rb()});
-  document.querySelectorAll('[data-chk]').forEach(b=>b.onclick=()=>{c.v[b.dataset.chk]=!c.v[b.dataset.chk];rb()});
-  document.querySelectorAll('[data-des]').forEach(b=>b.onclick=()=>{c.v.design=b.dataset.des;rb()});
-  const bound=(f,x)=>{const mn=f.min??(f.step&&f.step<1?f.step:1);return Math.min(f.max??1e7,Math.max(mn,x))};
-  document.querySelectorAll('[data-num]').forEach(i=>i.oninput=()=>{const f=p.f.find(f=>f.k===i.dataset.num);const x=parseFloat(i.value);if(!isNaN(x)){c.v[f.k]=bound(f,x);refreshPrice()}});
-  document.querySelectorAll('[data-num]').forEach(i=>i.onchange=()=>{const f=p.f.find(f=>f.k===i.dataset.num);i.value=c.v[f.k]});
-  document.querySelectorAll('[data-inc],[data-dec]').forEach(b=>b.onclick=()=>{const k=b.dataset.inc||b.dataset.dec;const f=p.f.find(f=>f.k===k);const st=f.step||1;c.v[k]=bound(f,Math.round((c.v[k]+(b.dataset.inc?st:-st))*100)/100);$('#q_'+k).value=c.v[k];refreshPrice()});
-  $('#additem').onclick=()=>{const pr=price(p,c.v);d.items.push({pid:p.id,line:p.line,name:p.name,unit:p.unit,qty:c.v.qty??c.v.m??c.v.n??1,desc:describe(p,c.v),cost:pr.cost,des:pr.des,amount:pr.amount,lines:pr.lines});save();toast(p.name+' added');render()};
- }
- bindBuilder();
+ const cn=$('#c_name'),cw=$('#c_wa');let was=custOk();
+ [cn,cw].forEach(e=>{if(e)e.oninput=()=>{d.cust=cn.value;d.wa=cw.value;save();const ok=custOk();if(ok!==was){was=ok;const id=e.id,pos=e.value.length;render();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}}});
+ const cd=$('[data-custdone]');if(cd)cd.onclick=()=>{custEdit=false;render()};
+ document.querySelectorAll('[data-change]').forEach(b=>b.onclick=()=>{const k=b.dataset.change;if(k==='cust')custEdit=true;if(k==='line')pick={line:null,pid:null,v:null};if(k==='prod')pick.pid=null;render()});
+ document.querySelectorAll('[data-line-pick]').forEach(b=>b.onclick=()=>{pick={line:b.dataset.linePick,pid:null,v:null};custEdit=false;render();scrollToSel('#s3')});
+ document.querySelectorAll('[data-prod-pick]').forEach(b=>b.onclick=()=>{const p=PR[b.dataset.prodPick];pick.pid=p.id;pick.v=defaults(p);render();scrollToSel('#details')});
+ if(pick.pid)bindDetails();
  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{d.items.splice(+b.dataset.rm,1);save();render()});
- $('#issue').onclick=()=>{if(!d.cust.trim()){toast('Add the customer name first.');cn.focus();return}
-  if(monthCount()>=FREE_DOCS){modal(`<h2>You have used your ${FREE_DOCS} free proformas this month</h2><p>They come back on the 1st. Kwota Pro, with unlimited proformas, is coming soon.</p><button class="btn b1" data-close type="button">OK</button>`);return}
+ const cq=$('#clearq');if(cq)cq.onclick=()=>modal('<h2>Start this quote over?</h2><p style="margin:0">The customer and every product on it will be cleared.</p><div class="row"><button class="btn b3" data-close type="button">Keep it</button><button class="btn b1" id="yes" type="button">Start over</button></div>',l=>l.querySelector('#yes').onclick=()=>{S.draft=null;pick={line:null,pid:null,v:null};custEdit=false;save();l.innerHTML='';render()});
+ $('#issue').onclick=()=>{if(!custOk()){toast('Add the customer name and an 11-digit phone number first.');return}
   const t=today(),v=new Date(t);v.setDate(v.getDate()+(+S.doc.valid||7));
   const doc={id:uid(),no:issueNo(),label:S.doc.label,date:ymd(t),valid:ymd(v),cust:d.cust.trim(),wa:d.wa.trim(),items:d.items,total:d.items.reduce((s,i)=>s+i.amount,0),dep:+S.doc.dep,pays:[],cancelled:false,biz:{...S.biz},bank:{...S.bank},payLink:S.doc.payLink,terms:S.doc.terms,theme:{...S.theme}};
-  S.docs.unshift(doc);S.draft=null;save();go('docs',doc.id);toast(doc.label+' '+doc.no+' issued')};
+  S.docs.unshift(doc);S.draft=null;pick={line:null,pid:null,v:null};save();go('docs',doc.id);toast(doc.label+' '+doc.no+' issued')};
+}
+function bindDetails(){const p=PR[pick.pid],v=pick.v;const rd=()=>{$('#details').outerHTML=detailsHTML();bindDetails()};
+ document.querySelectorAll('#details [data-opt]').forEach(b=>b.onclick=()=>{const f=p.f.find(f=>f.k===b.dataset.opt);const val=f.o[+b.dataset.i][1];if(f.t==='m'){const a=v[f.k];v[f.k]=a.includes(val)?a.filter(x=>x!==val):[...a,val]}else v[f.k]=val;rd()});
+ document.querySelectorAll('#details [data-chk]').forEach(b=>b.onclick=()=>{v[b.dataset.chk]=!v[b.dataset.chk];rd()});
+ document.querySelectorAll('#details [data-des]').forEach(b=>b.onclick=()=>{v.design=b.dataset.des;rd()});
+ const bound=(f,x)=>{const mn=f.min??(f.step&&f.step<1?f.step:1);return Math.min(f.max??1e7,Math.max(mn,x))};
+ document.querySelectorAll('#details [data-num]').forEach(i=>{const f=p.f.find(f=>f.k===i.dataset.num);i.oninput=()=>{const x=parseFloat(i.value);if(!isNaN(x)){v[f.k]=bound(f,x);refreshPrice()}};i.onchange=()=>{i.value=v[f.k]}});
+ document.querySelectorAll('#details [data-inc],#details [data-dec]').forEach(b=>b.onclick=()=>{const k=b.dataset.inc||b.dataset.dec;const f=p.f.find(f=>f.k===k);const st=f.step||1;v[k]=bound(f,Math.round((v[k]+(b.dataset.inc?st:-st))*100)/100);$('#q_'+k).value=v[k];refreshPrice()});
+ $('#additem').onclick=()=>{const pr=price(p,v);const d=draft();d.items.push({pid:p.id,line:p.line,name:p.name,unit:p.unit,qty:v.qty??v.m??v.n??1,desc:describe(p,v),cost:pr.cost,des:pr.des,amount:pr.amount,lines:pr.lines});pick={line:null,pid:null,v:null};save();render();toast(p.name+' added. Add another product, or issue the quote.');scrollToSel('#s2')};
 }
 
-/* ---------- documents ---------- */
-let filt='all';
-function docsView(){const F=[['all','All'],['sent','Waiting for payment'],['part','Part paid'],['paid','Paid'],['expired','Expired']];const list=S.docs.filter(d=>filt==='all'||status(d)===filt);
- const owed=S.docs.filter(d=>['sent','part'].includes(status(d))).reduce((s,d)=>s+d.total-paid(d),0);
- return`<div class="stack"><h1>Proformas</h1>
-<div class="grid2"><div class="card"><span class="hint">Still to be paid</span><div style="font-size:26px;font-weight:800">${N(owed)}</div></div><div class="card"><span class="hint">Received this month</span><div style="font-size:26px;font-weight:800">${N(S.docs.flatMap(d=>d.pays).filter(p=>p.date.slice(0,7)===ymd(today()).slice(0,7)).reduce((s,p)=>s+p.amt,0))}</div></div></div>
-<div class="tabs">${F.map(f=>`<button class="pill" data-filt="${f[0]}" aria-pressed="${filt===f[0]}" type="button">${f[1]}</button>`).join('')}</div>
-${list.length?list.map(d=>{const s=status(d);return`<button class="doc-row" data-doc="${d.id}" type="button"><b>${esc(d.cust)}</b><span class="status s-${s}">${ST[s]}</span><span class="hint">${esc(d.no)} · ${fmtD(d.date)}</span><b>${N(d.total)}</b></button>`}).join(''):`<div class="card"><p class="hint" style="margin:0">${S.docs.length?'Nothing here.':'No proformas yet. Make one from the Quote tab.'}</p></div>`}</div>`}
-function paperHTML(d){const s=status(d);const bal=d.total-paid(d);const p=d.theme.p;return`<div style="background:#fff;color:#222;border-radius:14px;padding:18px;border:1px solid var(--line);font-size:13px;line-height:1.45">
+/* ---------- proformas ---------- */
+let filt='all',qtext='';
+const MONTH=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+function docsView(){const by=s=>S.docs.filter(d=>status(d)===s);const sum=(a,f)=>a.reduce((s,d)=>s+f(d),0);
+ const m=ymd(today()).slice(0,7);const recv=S.docs.flatMap(d=>d.pays).filter(p=>p.date.slice(0,7)===m).reduce((s,p)=>s+p.amt,0);
+ const T=[['sent','Waiting for payment',by('sent'),d=>d.total],['part','Part paid, balance due',by('part'),d=>d.total-paid(d)],['paid','Paid in full',by('paid'),d=>d.total],['expired','Expired',by('expired'),d=>d.total]];
+ return`<div class="stack"><div class="row" style="justify-content:space-between"><h1>Proformas</h1><span class="hint">Received this month: <b style="color:var(--ink)">${N(recv)}</b></span></div>
+<div class="sum">${T.map(([k,l,a,f])=>`<button type="button" class="sumt" data-filt="${k}" aria-pressed="${filt===k}"><span class="hint">${l}</span><b>${N(sum(a,f))}</b><span class="hint">${a.length} proforma${a.length===1?'':'s'}</span></button>`).join('')}</div>
+<div class="row"><input id="dsearch" type="search" placeholder="Search customer or number" value="${esc(qtext)}" style="flex:1;min-width:200px" aria-label="Search proformas">${filt!=='all'?'<button class="btn b3" data-filt="all" type="button">Show all</button>':''}</div>
+<div id="dlist">${listHTML()}</div></div>`}
+function listHTML(){const q=qtext.trim().toLowerCase();const list=S.docs.filter(d=>(filt==='all'||status(d)===filt)&&(!q||d.cust.toLowerCase().includes(q)||d.no.toLowerCase().includes(q)));
+ if(!list.length)return`<div class="card"><p class="hint" style="margin:0">${S.docs.length?'No proformas match.':'No proformas yet. Make one from the Quote tab.'}</p></div>`;
+ const groups={};list.forEach(d=>{(groups[d.date.slice(0,7)]??=[]).push(d)});
+ const table=`<div class="dtw card" style="padding:4px 8px"><table class="dt"><thead><tr><th>Number</th><th>Customer</th><th>Date</th><th class="n">Total</th><th class="n">Paid</th><th class="n">Balance</th><th>Status</th><th><span class="hint">Actions</span></th></tr></thead><tbody>${Object.entries(groups).map(([k,a])=>`<tr><td colspan="8" class="mhead" style="cursor:default;background:#fff">${MONTH(k)}</td></tr>`+a.map(d=>{const s=status(d),bal=d.total-paid(d);return`<tr data-doc="${d.id}"><td><b>${esc(d.no)}</b></td><td>${esc(d.cust)}</td><td>${fmtD(d.date)}</td><td class="n">${N(d.total)}</td><td class="n">${N(paid(d))}</td><td class="n"><b>${N(s==='cancelled'?0:bal)}</b></td><td><span class="status s-${s}">${ST[s]}</span></td><td><div class="row" style="gap:4px;flex-wrap:nowrap">${bal>0&&s!=='cancelled'?`<button class="btn b3" data-qpay="${d.id}" type="button" style="min-height:38px;padding:0 10px;font-size:13px">Record payment</button>`:''}<a class="btn b3" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener" style="min-height:38px;padding:0 10px;font-size:13px" data-stop>WhatsApp</a></div></td></tr>`}).join('')).join('')}</tbody></table></div>`;
+ const cards=`<div class="dcards">${Object.entries(groups).map(([k,a])=>`<p class="mhead">${MONTH(k)}</p>`+a.map(d=>{const s=status(d),bal=d.total-paid(d),pc=Math.min(100,paid(d)/d.total*100);return`<div class="dcard"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font-size:16px">${esc(d.cust)}</b><span class="status s-${s}">${ST[s]}</span></div>
+<div class="row" style="justify-content:space-between"><span class="hint">${esc(d.no)} · ${fmtD(d.date)}</span><b style="font-size:17px">${N(d.total)}</b></div>
+${paid(d)&&s!=='cancelled'?`<div class="prog"><i style="width:${pc}%"></i></div><span class="hint">Paid ${N(paid(d))}${bal>0?` · Balance <b style="color:var(--ink)">${N(bal)}</b>`:''}</span>`:''}
+${bal>0&&s!=='cancelled'?`<button class="btn b1" data-qpay="${d.id}" type="button" style="min-height:44px">Record payment</button>`:''}<div class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn b3" data-doc="${d.id}" type="button" style="flex:1;min-height:44px">Open</button><a class="btn b3" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener" style="flex:1;min-height:44px">WhatsApp</a></div></div>`}).join('')).join('')}</div>`;
+ return table+cards}
+function paperHTML(d){const bal=d.total-paid(d);return`<div style="background:#fff;color:#222;border-radius:14px;padding:18px;border:1px solid var(--line);font-size:13px;line-height:1.45">
+<div style="height:4px;background:${d.theme.p};border-radius:3px;margin:-6px 0 12px"></div>
 <div style="display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;gap:10px;align-items:center">${d.biz.logo?`<img src="${d.biz.logo}" alt="" style="max-width:64px;max-height:64px">`:''}<div><b style="font-size:15px">${esc(d.biz.name)}</b><br>${esc(d.biz.addr)}<br>${esc(d.biz.wa)}${d.biz.cac?' · '+esc(d.biz.cac):''}</div></div>
-<div style="text-align:right"><b style="color:${p};font-size:16px;letter-spacing:.3px">${esc(d.label.toUpperCase())}</b><br>${esc(d.no)}<br>${fmtD(d.date)}<br>Valid to ${fmtD(d.valid)}</div></div>
-<div style="background:#f6f3ef;border-radius:8px;padding:8px 10px;margin:12px 0">For <b>${esc(d.cust)}</b>${d.wa?' · '+esc(d.wa):''}</div>
+<div style="text-align:right"><b style="color:${d.theme.p};font-size:16px;letter-spacing:.3px">${esc(d.label.toUpperCase())}</b><br>${esc(d.no)}<br>${fmtD(d.date)}<br>Valid to ${fmtD(d.valid)}</div></div>
+<div style="background:#f5f5f5;border-radius:8px;padding:8px 10px;margin:12px 0">For <b>${esc(d.cust)}</b>${d.wa?' · '+esc(d.wa):''}</div>
 <table style="width:100%;border-collapse:collapse"><thead><tr style="text-align:left;color:#666;font-size:11px"><th style="padding:4px 0">Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Amount</th></tr></thead><tbody>${d.items.map(i=>`<tr style="border-top:1px solid #eee"><td style="padding:6px 6px 6px 0"><b>${esc(i.name)}</b><div style="color:#666;font-size:11px">${esc(i.desc)}</div></td><td style="text-align:right;white-space:nowrap">${i.qty.toLocaleString()}</td><td style="text-align:right;font-weight:700;white-space:nowrap;padding-left:10px">${N(i.amount)}</td></tr>`).join('')}</tbody></table>
 <div style="display:flex;justify-content:space-between;border-top:2px solid #222;margin-top:6px;padding-top:6px;font-size:15px;font-weight:800"><span>Total</span><span>${N(d.total)}</span></div>
 ${paid(d)?`<div style="display:flex;justify-content:space-between"><span>Paid</span><span>${N(paid(d))}</span></div><div style="display:flex;justify-content:space-between;font-weight:800"><span>Balance</span><span>${N(bal)}</span></div>`:''}
@@ -456,45 +540,47 @@ ${d.dep&&d.dep<100?`<p style="margin:10px 0 0">Part payment to start work: <b>${
 ${d.terms?`<p style="margin:8px 0 0;color:#555">${esc(d.terms)}</p>`:''}
 <p style="margin:8px 0 0;color:#888;font-size:11px">This is a ${esc(d.label.toLowerCase())}, not a tax invoice. Made with Kwota.</p></div>`}
 function docView(id){const d=S.docs.find(x=>x.id===id);if(!d)return docsView();const s=status(d);const bal=d.total-paid(d);
- return`<div class="stack"><button class="btn b3" data-back type="button" style="align-self:flex-start">← All proformas</button>
+ return`<div class="stack"><button class="linkbtn" data-back type="button" style="align-self:flex-start;padding:0">← All proformas</button>
 <div class="row" style="justify-content:space-between"><h1>${esc(d.no)}</h1><span class="status s-${s}">${ST[s]}</span></div>
 <div class="split"><div class="stack">${paperHTML(d)}</div><div class="side stack">
 <div class="card stack"><h2>Send</h2>
-<button class="btn b1" data-share="doc" type="button">Share PDF (WhatsApp and more)</button>
-<a class="btn b2" id="walink" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener">Send as WhatsApp message</a>
-<button class="btn b3" data-pdf="doc" type="button">Save PDF</button>
-<button class="btn b3" data-copy type="button">Copy message text</button></div>
+<button class="btn b1" data-share type="button">Share PDF (WhatsApp and more)</button>
+<a class="btn b2" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener">Send as WhatsApp message</a>
+<div class="row" style="gap:8px"><button class="btn b3" data-pdf type="button" style="flex:1">Save PDF</button><button class="btn b3" data-copy type="button" style="flex:1">Copy message</button></div></div>
 ${d.cancelled?'':`<div class="card stack"><h2>Payments</h2>
-${d.pays.length?d.pays.map((p,k)=>`<div class="item"><div style="flex:1"><b>${N(p.amt)}</b> · ${esc(p.method)}<div class="hint">${esc(p.no)} · ${fmtD(p.date)}${p.ref?' · '+esc(p.ref):''}</div></div><button class="x" data-rcpt="${k}" type="button">Receipt PDF</button></div>`).join(''):'<p class="hint" style="margin:0">No payment recorded yet. When the money shows in your bank, or your payment page confirms it, record it here. A receipt is made for the customer.</p>'}
-${bal>0?`<button class="btn b1" data-pay type="button">Record payment</button>`:'<p class="note" style="margin:0">Paid in full.</p>'}</div>`}
-<div class="card stack"><h2>More</h2><button class="btn b3" data-dup type="button">Copy into a new quote</button>${!d.cancelled&&!d.pays.length?'<button class="btn b3" data-cancel type="button">Cancel this proforma</button>':''}</div>
+${d.pays.length?d.pays.map((p,k)=>`<div class="item"><div style="flex:1"><b>${N(p.amt)}</b> · ${esc(p.method)}<div class="hint">${esc(p.no)} · ${fmtD(p.date)}${p.ref?' · '+esc(p.ref):''}</div></div><button class="x" data-rcpt="${k}" type="button" style="color:var(--p)">Receipt PDF</button></div>`).join(''):'<p class="hint" style="margin:0">No payment recorded yet. When the money shows in your bank, or your payment page confirms it, record it here. A receipt is made for the customer.</p>'}
+${bal>0?`<button class="btn b1" data-qpay="${d.id}" type="button">Record payment</button>`:'<p class="note" style="margin:0">Paid in full.</p>'}</div>`}
+<div class="card stack"><h2>More</h2><button class="btn b3" data-dup type="button">Copy into a new quote</button>${!d.cancelled&&!d.pays.length?'<button class="linkbtn" data-cancel type="button" style="align-self:flex-start;color:#B42318">Cancel this proforma</button>':''}</div>
 </div></div></div>`}
 const waNum=w=>{let n=(w||'').replace(/\D/g,'');if(n.startsWith('0'))n='234'+n.slice(1);return n};
 const waLink=(w,t)=>`https://wa.me/${waNum(w)}?text=${encodeURIComponent(t)}`;
 function waText(d){const bal=d.total-paid(d);return`Hello ${d.cust}, here is ${d.label.toLowerCase()} ${d.no} from ${d.biz.name} for ${N(d.total)}.${d.dep&&d.dep<100&&!paid(d)?` Part payment to start: ${N(r50(d.total*d.dep/100))}.`:''}${paid(d)?` Paid so far: ${N(paid(d))}. Balance: ${N(bal)}.`:''}\n\n${d.items.map(i=>`• ${i.name} × ${i.qty.toLocaleString()}: ${N(i.amount)}`).join('\n')}\n\n${d.payLink?`Pay online (card, transfer or USSD): ${d.payLink}\n`:''}Or pay to ${d.bank.name}, ${d.bank.acct}, ${d.bank.acctName}.\nPrices hold until ${fmtD(d.valid)}.`}
+function payModal(d){const bal=d.total-paid(d);const dep=!paid(d)&&d.dep<100?Math.min(bal,r50(d.total*d.dep/100)):bal;
+ modal(`<h2>Record payment for ${esc(d.no)}</h2><p class="hint" style="margin:0">${esc(d.cust)} · balance ${N(bal)}. Only record money you have seen in your bank or on your payment page. A customer saying "I have paid" is not enough.</p>
+<div class="seg"><button type="button" data-amt="${dep}">${dep<bal?'Part payment ':'Full balance '}${N(dep)}</button>${dep<bal?`<button type="button" data-amt="${bal}">Full balance ${N(bal)}</button>`:''}</div>
+${fld('p_amt','Amount received (₦)',dep,{mode:'numeric'})}
+${sel('p_m','How it was paid',['Bank transfer','Payment link','Cash','POS'],'Bank transfer')}
+${fld('p_ref','Reference (optional)','',{ph:'Transfer reference or note'})}
+<p class="hint" id="p_err" role="alert" style="color:#B42318;margin:0"></p>
+<div class="row"><button class="btn b3" data-close type="button">Cancel</button><button class="btn b1" id="p_ok" type="button" style="flex:1">Save and make receipt</button></div>`,l=>{
+  l.querySelectorAll('[data-amt]').forEach(b=>b.onclick=()=>{l.querySelector('#p_amt').value=b.dataset.amt});
+  l.querySelector('#p_ok').onclick=()=>{const a=Math.round(parseFloat(l.querySelector('#p_amt').value.replace(/,/g,''))||0);if(a<=0||a>bal){l.querySelector('#p_err').textContent=`Enter an amount from ₦1 to ${N(bal)}.`;return}
+   const p={no:`${d.no}-R${d.pays.length+1}`,date:ymd(today()),amt:a,method:l.querySelector('#p_m').value,ref:l.querySelector('#p_ref').value.trim()};d.pays.push(p);save();l.innerHTML='';render();toast(`Receipt ${p.no} made`)}})}
 function bindDocs(){
- document.querySelectorAll('[data-filt]').forEach(b=>b.onclick=()=>{filt=b.dataset.filt;render()});
- document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>go('docs',b.dataset.doc));
+ document.querySelectorAll('[data-filt]').forEach(b=>b.onclick=()=>{filt=filt===b.dataset.filt?'all':b.dataset.filt;render()});
+ const sr=$('#dsearch');if(sr)sr.oninput=()=>{qtext=sr.value;$('#dlist').innerHTML=listHTML();bindRows()};
+ bindRows();
  const back=$('[data-back]');if(back)back.onclick=()=>go('docs');
- const d=S.docs.find(x=>x.id===sub);if(!d)return;
+ const d=S.docs.find(x=>x.id===sub);if(!d||!$('[data-share]'))return;
  $('[data-share]').onclick=()=>sharePDF(d,null,true);
  $('[data-pdf]').onclick=()=>sharePDF(d,null,false);
  $('[data-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(waText(d));toast('Message copied')}catch(e){toast('Copy is not allowed here.')}};
  document.querySelectorAll('[data-rcpt]').forEach(b=>b.onclick=()=>sharePDF(d,d.pays[+b.dataset.rcpt],true));
- const dup=$('[data-dup]');dup.onclick=()=>{S.draft={cust:d.cust,wa:d.wa,items:d.items.map(i=>({...i}))};save();go('quote');toast('Copied. Prices are as they were; re-add items to use today’s prices.')};
- const cn=$('[data-cancel]');if(cn)cn.onclick=()=>modal(`<h2>Cancel ${esc(d.no)}?</h2><p>The number stays used, so your records have no gaps. This cannot be undone.</p><div class="row"><button class="btn b3" data-close type="button">Keep it</button><button class="btn b1" id="yes" type="button">Cancel proforma</button></div>`,l=>l.querySelector('#yes').onclick=()=>{d.cancelled=true;save();l.innerHTML='';render()});
- const pb=$('[data-pay]');if(pb)pb.onclick=()=>{const bal=d.total-paid(d);const dep=!paid(d)&&d.dep<100?Math.min(bal,r50(d.total*d.dep/100)):bal;
-  modal(`<h2>Record payment for ${esc(d.no)}</h2><p class="hint" style="margin:0">Only record money you have seen in your bank or on your payment page. A customer saying "I have paid" is not enough.</p>
-<div class="pills"><button class="pill" type="button" data-amt="${dep}">${dep<bal?'Part payment ':'Full balance '}${N(dep)}</button>${dep<bal?`<button class="pill" type="button" data-amt="${bal}">Full balance ${N(bal)}</button>`:''}</div>
-${fld('p_amt','Amount received (₦)',dep,{mode:'numeric'})}
-<label class="f" for="p_m">How it was paid<select id="p_m">${['Bank transfer','Payment link','Cash','POS'].map(x=>`<option>${x}</option>`).join('')}</select></label>
-${fld('p_ref','Reference (optional)','',{ph:'Transfer reference or note'})}
-<p class="hint" id="p_err" role="alert" style="color:#B42318;margin:0"></p>
-<div class="row"><button class="btn b3" data-close type="button">Cancel</button><button class="btn b1" id="p_ok" type="button" style="flex:1">Save and make receipt</button></div>`,l=>{
-   l.querySelectorAll('[data-amt]').forEach(b=>b.onclick=()=>{l.querySelector('#p_amt').value=b.dataset.amt});
-   l.querySelector('#p_ok').onclick=()=>{const a=Math.round(parseFloat(l.querySelector('#p_amt').value.replace(/,/g,''))||0);if(a<=0||a>bal){l.querySelector('#p_err').textContent=`Enter an amount from ₦1 to ${N(bal)}.`;return}
-    const p={no:`${d.no}-R${d.pays.length+1}`,date:ymd(today()),amt:a,method:l.querySelector('#p_m').value,ref:l.querySelector('#p_ref').value.trim()};d.pays.push(p);save();l.innerHTML='';render();toast(`Receipt ${p.no} made`)}})};
+ $('[data-dup]').onclick=()=>{S.draft={cust:d.cust,wa:d.wa,items:d.items.map(i=>({...i}))};pick={line:null,pid:null,v:null};save();go('quote');toast('Copied into a new quote, at the prices it had.')};
+ const cn=$('[data-cancel]');if(cn)cn.onclick=()=>modal(`<h2>Cancel ${esc(d.no)}?</h2><p style="margin:0">The number stays used, so your records have no gaps. This cannot be undone.</p><div class="row"><button class="btn b3" data-close type="button">Keep it</button><button class="btn b1" id="yes" type="button">Cancel proforma</button></div>`,l=>l.querySelector('#yes').onclick=()=>{d.cancelled=true;save();l.innerHTML='';render()});
 }
+function bindRows(){document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-qpay],a'))return;go('docs',b.dataset.doc)});
+ document.querySelectorAll('[data-qpay]').forEach(b=>b.onclick=e=>{e.stopPropagation();payModal(S.docs.find(x=>x.id===b.dataset.qpay))})}
 
 /* ---------- PDF ---------- */
 let DL=null;(async()=>{try{if(window.claude?.use)DL=await window.claude.use('downloads')}catch(e){}})();
@@ -533,47 +619,49 @@ async function sharePDF(d,rc,share){let blob;try{blob=buildPDF(d,rc)}catch(e){to
  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);if(share)toast('PDF saved. Attach it in WhatsApp.')}catch(e){toast('Saving files is not allowed here.')}}
 
 /* ---------- prices ---------- */
-function pricesView(){const lines=[...S.lines,...(S.lines.includes('fin')?[]:['fin']),'des'];
- return`<div class="stack"><h1>My prices</h1><p class="hint" style="margin:0">What each thing costs you. Kwota adds your markup to get the customer's price. Issued proformas keep their prices.</p>
-<div class="price"><small>Your markup on cost</small><div class="row" style="justify-content:space-between"><span class="big" id="mk_show">${S.markup}%</span><div class="row"><button class="btn b3" data-mk="-5" type="button" aria-label="Lower markup" style="color:#2B1A10">−</button><button class="btn b3" data-mk="5" type="button" aria-label="Raise markup" style="color:#2B1A10">+</button></div></div><small id="mk_ex">₦10,000 cost → ${N(10000*(1+S.markup/100))}</small></div>
-<label class="f card" for="waste">Spoilage allowance on sheets and labels (%)<input id="waste" inputmode="numeric" value="${S.waste}"></label>
-${lines.map((l,i)=>{const its=ITEMS.filter(x=>x[1]===l);const name=l==='des'?'Design':l==='fin'&&!S.lines.includes('fin')?'Finishing add-ons':LN[l];return`<details class="card" ${i===0?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between"><b>${name}</b><span class="hint">${its.length} prices</span></summary>
-${its.map(x=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line);flex-wrap:nowrap"><label for="pr_${x[0]}" style="flex:1;font-size:14px">${x[2]}<br><span class="hint">per ${x[3]}</span></label><span class="hint">₦</span><input id="pr_${x[0]}" data-pr="${x[0]}" inputmode="decimal" value="${C(x[0])}" style="width:110px;text-align:right;font-weight:700"></div>`).join('')}</details>`}).join('')}
-<p class="hint">Sample prices. Change them to yours.</p></div>`}
+let openPr=new Set(['dig']);
+function pricesView(){const groups=[...LINES.map(l=>[l[0],l[1]]),['des','Design']];
+ return`<div class="stack"><h1>My prices</h1><p class="hint" style="margin:0">What each thing costs you. Kwota adds your markup to get the customer's price. Proformas already issued keep their prices. All prices shown are samples until you change them.</p>
+<div class="grid2"><div class="card stack" style="gap:8px"><span class="plabel" style="margin:0">Your markup on cost</span><div class="step" style="max-width:240px"><button type="button" data-mk="-5" aria-label="Lower markup">−</button><input id="mk" inputmode="numeric" value="${S.markup}" aria-label="Markup percent"><button type="button" data-mk="5" aria-label="Raise markup">+</button></div><span class="hint" id="mk_ex">₦10,000 cost → customer pays ${N(10000*(1+S.markup/100))}</span></div>
+<div class="card stack" style="gap:8px"><label class="plabel" style="margin:0" for="waste">Spoilage allowance on sheets and labels (%)</label><div class="step" style="max-width:240px"><button type="button" data-ws="-1" aria-label="Less spoilage">−</button><input id="waste" inputmode="decimal" value="${S.waste}"><button type="button" data-ws="1" aria-label="More spoilage">+</button></div><span class="hint">Extra material added to every sheet-based and label job.</span></div></div>
+${groups.map(([k,name])=>{const its=ITEMS.filter(x=>x[1]===k);return`<details class="sec card" data-pr-sec="${k}" ${openPr.has(k)?'open':''}><summary><span><b style="font-size:16px">${name}</b> <span class="hint">· ${its.length} prices</span></span></summary>
+<div class="pgrid">${its.map(x=>`<div class="pcell"><label for="pr_${x[0]}">${esc(x[2])}<small>per ${esc(x[3])}</small></label><div class="money"><span class="hint">₦</span><input id="pr_${x[0]}" data-pr="${x[0]}" inputmode="decimal" value="${C(x[0])}"></div></div>`).join('')}</div></details>`}).join('')}</div>`}
 function bindPrices(){document.querySelectorAll('[data-pr]').forEach(i=>i.oninput=()=>{const x=parseFloat(i.value);if(!isNaN(x)&&x>=0){S.prices[i.dataset.pr]=x;save()}});
- document.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{S.markup=Math.max(0,Math.min(500,S.markup+ +b.dataset.mk));save();$('#mk_show').textContent=S.markup+'%';$('#mk_ex').textContent=`₦10,000 cost → ${N(10000*(1+S.markup/100))}`});
- const w=$('#waste');w.oninput=()=>{const x=parseFloat(w.value);if(!isNaN(x)&&x>=0&&x<50){S.waste=x;save()}}}
+ document.querySelectorAll('[data-pr-sec]').forEach(d=>d.addEventListener('toggle',()=>{d.open?openPr.add(d.dataset.prSec):openPr.delete(d.dataset.prSec)}));
+ const mk=$('#mk'),ex=()=>{$('#mk_ex').textContent=`₦10,000 cost → customer pays ${N(10000*(1+S.markup/100))}`};
+ mk.oninput=()=>{const x=parseFloat(mk.value);if(!isNaN(x)&&x>=0&&x<=500){S.markup=x;save();ex()}};
+ document.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{S.markup=Math.max(0,Math.min(500,S.markup+ +b.dataset.mk));mk.value=S.markup;save();ex()});
+ const w=$('#waste');w.oninput=()=>{const x=parseFloat(w.value);if(!isNaN(x)&&x>=0&&x<50){S.waste=x;save()}};
+ document.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>{S.waste=Math.max(0,Math.min(49,S.waste+ +b.dataset.ws));w.value=S.waste;save()})}
 
 /* ---------- account ---------- */
-let acc=null;
-function lockDate(){if(!S.linesSet||S.linesSet===ymd(today()))return null;const d=parseYmd(S.linesSet);d.setMonth(d.getMonth()+1);return d>today()?ymd(d):null}
-function settingsView(){const sec=[['biz','Business details',secBiz],['bank','Bank, payment link and terms',secBank],['num','Proforma numbers',secNum],['theme','Colours',secTheme],['lines','Product lines',()=>secLines(lockDate())]];
+let openAcc=new Set();
+function settingsView(){const sec=[['biz','Business details',secBiz],['bank','Bank, payment link and terms',secBank],['num','Proforma numbers',secNum],['theme','Colours',secTheme]];
  return`<div class="stack"><h1>Account</h1>
-<div class="card stack"><div class="row" style="justify-content:space-between"><h2>Free plan</h2><span class="hint">Kwota Pro coming soon</span></div>
-<div><div class="row" style="justify-content:space-between"><span>Proformas this month</span><b>${monthCount()} of ${FREE_DOCS}</b></div><div class="prog"><i style="width:${Math.min(100,monthCount()/FREE_DOCS*100)}%"></i></div></div>
-<div class="row" style="justify-content:space-between"><span>Product lines</span><b>${S.lines.map(l=>LN[l]).join(', ')}</b></div></div>
-${sec.map(s=>`<details class="card" ${acc===s[0]?'open':''} data-acc="${s[0]}"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center"><h2>${s[1]}</h2></summary><div style="padding-top:12px">${acc===s[0]?s[2]():''}</div></details>`).join('')}
-<div class="card stack"><h2>Install on this device</h2><p class="hint" style="margin:0" id="inst_t">${installText()}</p><button class="btn b1" id="inst" type="button" ${deferred?'':'hidden'}>Install Kwota</button></div>
-<div class="card stack"><h2>Backup</h2><p class="hint" style="margin:0">Your proformas live on this device only. Save a backup file now and then, and keep it on Google Drive or email it to yourself. To move to another phone or computer, restore the file there.</p>
-<div class="row"><button class="btn b1" id="bk" type="button">Save backup file</button><label class="btn b3" for="rs">Restore from file</label><input id="rs" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></div></div></div>`}
-function installText(){if(window.matchMedia('(display-mode: standalone)').matches)return'Kwota is installed on this device.';if(/iphone|ipad|ipod/i.test(navigator.userAgent))return'On iPhone or iPad: open Kwota in Safari, tap the Share button, then "Add to Home Screen".';return deferred?'Install Kwota so it opens from your home screen or desktop, full screen and without internet.':'In Chrome or Edge, open the browser menu (⋮) and choose "Install Kwota" or "Add to Home screen". This works when Kwota is opened from its own web address.'}
+<div class="card stack"><div class="row" style="justify-content:space-between"><h2>Testing build</h2><span class="hint">Kwota 1.1</span></div><p class="hint" style="margin:0">All 13 product lines are switched on and there is no monthly limit while the products are being refined. The free-plan limits (3 product lines, 30 proformas a month) come back in a later build.</p><div class="row" style="justify-content:space-between"><span>Proformas issued this month</span><b>${monthCount()}</b></div></div>
+${sec.map(s=>`<details class="sec card" data-acc="${s[0]}" ${openAcc.has(s[0])?'open':''}><summary><h2>${s[1]}</h2></summary><div style="padding-top:12px">${s[2]()}</div></details>`).join('')}
+<details class="sec card" data-acc="install" ${openAcc.has('install')?'open':''}><summary><h2>Install on this device</h2></summary><div class="stack" style="padding-top:12px"><p class="hint" style="margin:0">${installText()}</p><button class="btn b1" id="inst" type="button" ${deferred?'':'hidden'}>Install Kwota</button><a href="terms.html" target="_blank" rel="noopener">Kwota Terms of Use</a></div></details>
+<details class="sec card" data-acc="backup" ${openAcc.has('backup')?'open':''}><summary><h2>Backup</h2></summary><div class="stack" style="padding-top:12px"><p class="hint" style="margin:0">Your proformas live on this device only. Save a backup file now and then, and keep it on Google Drive or email it to yourself. To move to another phone or computer, restore the file there.</p>
+<div class="row"><button class="btn b1" id="bk" type="button">Save backup file</button><label class="btn b3" for="rs">Restore from file</label><input id="rs" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></div></div></details></div>`}
+function installText(){if(standalone())return'Kwota is installed on this device.';if(isIOS())return'On iPhone or iPad: open Kwota in Safari, tap the Share button, then "Add to Home Screen".';return deferred?'Install Kwota so it opens from your home screen or desktop, full screen and without internet.':'In Chrome or Edge, open the browser menu and choose "Install Kwota" or "Add to Home screen". This works when Kwota is opened from its own web address.'}
 function bindSettings(){const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
- document.querySelectorAll('[data-acc]').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&acc!==d.dataset.acc){acc=d.dataset.acc;rer()}else if(!d.open&&acc===d.dataset.acc){acc=null}}));
+ document.querySelectorAll('[data-acc]').forEach(d=>d.addEventListener('toggle',()=>{d.open?openAcc.add(d.dataset.acc):openAcc.delete(d.dataset.acc)}));
  bindSections(rer);
-document.querySelectorAll('[data-line]').forEach(b=>{const o=b.onclick;b.onclick=()=>{o();S.linesSet=ymd(today());save()}});
- const i=$('#inst');if(i)i.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;rer()};
+ const i=$('#inst');if(i)i.onclick=async()=>{if(!deferred)return;const p=deferred;deferred=null;p.prompt();await p.userChoice;rer()};
  $('#bk').onclick=async()=>{const blob=new Blob([JSON.stringify(S)],{type:'application/json'});const name=`kwota-backup-${ymd(today())}.json`;if(DL){try{await DL.save({filename:name,data:blob});return}catch(e){if(e.code==='declined')return}}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>a.remove(),3000)};
- $('#rs').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const s=JSON.parse(t);if(s.v!==1||!Array.isArray(s.docs))throw 0;modal(`<h2>Replace what is on this device?</h2><p>The backup has ${s.docs.length} proformas from ${esc(s.biz?.name||'a business')}. What is on this device now will be replaced.</p><div class="row"><button class="btn b3" data-close type="button">Cancel</button><button class="btn b1" id="yes" type="button">Restore</button></div>`,l=>l.querySelector('#yes').onclick=()=>{S=Object.assign(blank(),s);save();l.innerHTML='';render();toast('Backup restored')})}).catch(()=>toast('That file is not a Kwota backup.'))};
+ $('#rs').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const s=JSON.parse(t);if(s.v!==1||!Array.isArray(s.docs))throw 0;modal(`<h2>Replace what is on this device?</h2><p style="margin:0">The backup has ${s.docs.length} proformas from ${esc(s.biz?.name||'a business')}. What is on this device now will be replaced.</p><div class="row"><button class="btn b3" data-close type="button">Cancel</button><button class="btn b1" id="yes" type="button">Restore</button></div>`,l=>l.querySelector('#yes').onclick=()=>{S=Object.assign(blank(),s);save();l.innerHTML='';render();toast('Backup restored')})}).catch(()=>toast('That file is not a Kwota backup.'))};
 }
 
 /* ---------- install / offline ---------- */
 let deferred=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(view==='settings'&&S.setup)render()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(gated()||view==='settings')render()});
+addEventListener('appinstalled',()=>{gateMsg='<p class="note"><b>Kwota is installed.</b> Open it from your home screen or your apps list.</p>';deferred=null;if(gated())render()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 try{navigator.storage?.persist?.()}catch(e){}
+window.KWOTA_CATALOGUE={P,IT,LINES};
 
 /* start */
-const h=location.hash.slice(1);if(['quote','docs','prices','settings'].includes(h))view=h;
+const h0=location.hash.slice(1);if(['quote','docs','prices','settings'].includes(h0))view=h0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['quote','docs','prices','settings'].includes(h)&&h!==view)go(h)});
 render();
