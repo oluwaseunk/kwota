@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kwota</title>
-<meta name="claude:search" content="Kwota is a quoting app for print shops. It opens with an install page and terms tick box, then a printer sets up their business, bank details, number format and button colours, builds a quote step by step with a live price, issues proformas, records payments and shares proformas and receipts as PDFs or on WhatsApp. It looks like a clean white invoicing or estimating app for phone, tablet and computer.">
-<meta name="theme-color" content="#EA580C">
+<meta name="claude:search" content="Kwota is a quoting and invoicing app for printers in Nigeria. A short first page lists what it does and asks the user to accept the terms and install it. Sign-up takes a WhatsApp number, a code, the business name and area, and up to three print lines. The printer builds a job step by step with a live price, issues a quote or an invoice, turns quotes into invoices, records payments and shares PDFs and receipts on WhatsApp. It has a cream background with a burnt orange menu.">
+<meta name="theme-color" content="#C2410C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--p:#EA580C;--pt:#fff;--a:#1F2937;--at:#fff;--ink:#171717;--mut:#666;--line:#E7E7E7;--edge:#D4D4D4;--fill:#F5F5F5;--soft:color-mix(in srgb,var(--p) 9%,#fff)}
+:root{color-scheme:light;--p:#C2410C;--pt:#fff;--a:#1F2937;--at:#fff;--ink:#171717;--mut:#666;--line:#E7E7E7;--edge:#D4D4D4;--fill:#F5F5F5;--soft:color-mix(in srgb,var(--p) 9%,#fff)}
 *{box-sizing:border-box;min-width:0}
-html,body{background:#fff}
+html,body{background:#FFFCF8}
 body{margin:0;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.15;margin:0}h1{font-size:26px;font-weight:800}h2{font-size:18px;font-weight:800}h3{font-size:15px;font-weight:700}
 a{color:var(--p);font-weight:600}button,input,select,textarea{font:inherit;color:inherit}
@@ -27,21 +27,23 @@ a{color:var(--p);font-weight:600}button,input,select,textarea{font:inherit;color
 <body>
 <style>
 .app{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:100vh}
-.top{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:#FFFCF8;display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .mark{width:34px;height:34px;border-radius:10px;background:var(--p);color:var(--pt);display:grid;place-items:center;flex:none}
 .word{font-weight:800;font-size:21px;letter-spacing:-.5px}
 .chip{margin-left:auto;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--fill);white-space:nowrap}
 .chip:empty{display:none}
 main{padding:16px 16px 150px;max-width:1240px;width:100%;margin:0 auto}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--p);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
 .nav:empty{display:none}
-.nav button{border:0;background:none;padding:9px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);min-height:56px;cursor:pointer}
-.nav button[aria-current=page]{color:var(--p);font-weight:800}
+.nav button{border:0;background:none;padding:7px 4px 8px;margin:0 3px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--pt);min-height:52px;cursor:pointer}
+.nav button[aria-current=page]{background:#fff;color:var(--p);font-weight:800}
+.nav button:focus-visible{outline-color:#fff}
 .nav svg{width:22px;height:22px}
-.bar{position:fixed;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 16px #0000000d}
+.bar{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 16px #0000000d}
 @media(min-width:760px){
  .app{grid-template-columns:96px 1fr}
- .nav{position:sticky;top:0;height:100vh;grid-template-columns:1fr;grid-auto-rows:min-content;border-top:0;border-right:1px solid var(--line);padding-top:72px;grid-row:1/3}
+ .nav{position:sticky;top:0;height:100vh;grid-template-columns:1fr;grid-auto-rows:min-content;gap:6px;padding:72px 8px 0;grid-row:1/3}
+ .nav button{margin:0}
  .top{grid-column:2}main{grid-column:2;padding:20px 24px 60px}
  .bar{left:96px;bottom:0}
 }
@@ -97,7 +99,7 @@ details.sec[open]>summary::after{transform:rotate(45deg)}
 .x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer;min-height:40px;padding:0 6px}
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding-top:10px;border-top:2px solid var(--ink)}
 .status{font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
-.s-sent{background:#E0ECFA;color:#174A84}.s-part{background:#FFF1C2;color:#714E00}.s-paid{background:#DBF3E3;color:#14613A}.s-expired,.s-cancelled{background:#F6E0E0;color:#8A2525}
+.s-sent,.s-open{background:#E0ECFA;color:#174A84}.s-unpaid{background:#FFE4D4;color:#8A2E07}.s-accepted{background:#E9EEF3;color:#334155}.s-part{background:#FFF1C2;color:#714E00}.s-paid{background:#DBF3E3;color:#14613A}.s-expired,.s-cancelled{background:#F6E0E0;color:#8A2525}
 .note{font-size:13.5px;background:var(--fill);border-radius:12px;padding:10px 12px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:136px;background:#171717;color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;z-index:20;max-width:92vw}
 .modal{position:fixed;inset:0;background:#0007;display:grid;place-items:end center;z-index:15}
@@ -144,6 +146,7 @@ details.sec[open]>summary::after{transform:rotate(45deg)}
 </div>
 <div class="bar" id="bar" hidden></div>
 <div id="layer"></div>
+<script src="config.js"></script>
 <script src="jspdf.umd.min.js"></script>
 <script>
 {
@@ -296,154 +299,207 @@ function describe(p,v){
 }
 
 /* ---------- state ---------- */
-const KEY='kwota.v1';
-const blank=()=>({v:1,setup:0,biz:{name:'',cac:'',addr:'',wa:'',email:'',logo:''},bank:{name:'',acct:'',acctName:''},doc:{label:'Proforma invoice',valid:7,dep:70,payLink:'',terms:'Work starts when the part payment is received. Balance is due before collection.'},num:{preset:'year',pattern:'{PREFIX}/{YYYY}/{N}',prefix:'',suffix:'',digits:4,start:1,reset:'year',ctr:{}},theme:{p:'#EA580C',a:'#1F2937'},accepted:'',inBrowser:0,lines:['dig','lf','lab'],linesSet:'',markup:40,waste:3,prices:{},docs:[],draft:null,custs:[]});
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(blank(),s)}catch(e){}return blank()}
+const KEY='kwota.v1',APPV='1.2.0';
+const blank=()=>({v:1,v12:1,setup:0,onb:'phone',iid:'',verified:0,biz:{name:'',cac:'',addr:'',wa:'',email:'',logo:'',area:'',areaOther:''},bank:{name:'',acct:'',acctName:''},doc:{valid:7,due:7,payLink:'',qterms:'Prices hold until the date shown. Work starts once you accept this quote.',terms:'Payment is due by the date shown. Thank you for your business.'},num:{preset:'simple',pattern:'{PREFIX}-{N}',qprefix:'Q',iprefix:'INV',suffix:'',digits:4,start:1,reset:'never',ctr:{q:{},i:{}}},theme:{p:'#C2410C',a:'#1F2937'},prompted:{start:0,bank:0},accepted:'',inBrowser:0,installSeen:0,lines:[],markup:40,waste:3,prices:{},docs:[],draft:null,custs:[],tq:[],tday:'',f:{},noStats:0});
+function migrate(s){if(s.v12)return s;const b=blank();s.v12=1;
+ s.docs=(s.docs||[]).map(d=>({...d,type:d.type||((d.pays||[]).length?'invoice':'quote'),due:d.due||d.valid}));
+ const n=s.num||{};s.num={...b.num,...n,qprefix:n.qprefix||'Q',iprefix:n.iprefix||'INV',ctr:{q:{},i:{}}};
+ if(!/\{PREFIX\}/.test(s.num.pattern||'')){s.num.pattern='{PREFIX}-{N}';s.num.preset='simple';s.num.reset='never'}
+ s.doc={...b.doc,payLink:(s.doc||{}).payLink||'',valid:(s.doc||{}).valid||7};s.biz={...b.biz,...(s.biz||{})};
+ s.onb=s.setup?'done':'phone';if(!s.lines||!s.lines.length)s.lines=['dig','lf','lab'];
+ s.prompted={start:s.setup?1:0,bank:s.bank&&s.bank.acct?1:0};return s}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign(blank(),migrate(s))}catch(e){}return blank()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this device: storage is full or blocked.')}}
-S=load();
+S=load();if(!S.iid){S.iid=uid();save()}
 
-/* ---------- numbering ---------- */
+/* ---------- numbering: quotes and invoices have their own series ---------- */
 const PRESETS=[
 ['simple','Simple running number','{PREFIX}-{N}','never'],
 ['year','Year and number','{PREFIX}/{YYYY}/{N}','year'],
 ['month','Year, month and number','{PREFIX}-{YY}{MM}-{N}','month'],
-['date','Date and number of the day','{YY}{MM}{DD}-{N}','day'],
+['date','Date and number of the day','{PREFIX}-{YY}{MM}{DD}-{N}','day'],
 ['random','Random code','{PREFIX}-{RAND}','never'],
 ['mixed','Year, random code and ending','{PREFIX}-{YY}-{RAND}{SUFFIX}','never'],
-['custom','Make my own','','year']];
-const TOKENS=[['{PREFIX}','Your prefix'],['{SUFFIX}','Your ending'],['{YYYY}','Year, 2026'],['{YY}','Year, 26'],['{MM}','Month, 12'],['{DD}','Day, 19'],['{N}','Running number'],['{RAND}','Random 4 characters']];
-const initials=n=>(n||'KW').replace(/&/g,' ').split(/\s+/).filter(w=>/^[A-Za-z]/.test(w)&&!/^(and|of|the|ltd|limited|enterprises?|ventures?|nig|nigeria)$/i.test(w)).map(w=>w[0].toUpperCase()).join('').slice(0,3)||'KW';
+['custom','Make my own','','never']];
+const TOKENS=[['{PREFIX}','Prefix (Q or INV)'],['{SUFFIX}','Your ending'],['{YYYY}','Year, 2026'],['{YY}','Year, 26'],['{MM}','Month, 12'],['{DD}','Day, 23'],['{N}','Running number'],['{RAND}','Random 4 characters']];
 const RCH='ACDEFGHJKMNPQRTUVWXY34679';
 function rctrKey(n,d){return n.reset==='year'?String(d.getFullYear()):n.reset==='month'?ymd(d).slice(0,7):n.reset==='day'?ymd(d):'all'}
-function makeNo(n,d,seq,rand){
- const pre=n.prefix||initials(S.biz.name);
- return (n.pattern||'{N}').replace(/\{PREFIX\}/g,pre).replace(/\{SUFFIX\}/g,n.suffix||'').replace(/\{YYYY\}/g,d.getFullYear()).replace(/\{YY\}/g,String(d.getFullYear()).slice(2)).replace(/\{MM\}/g,String(d.getMonth()+1).padStart(2,'0')).replace(/\{DD\}/g,String(d.getDate()).padStart(2,'0')).replace(/\{N\}/g,String(seq).padStart(n.digits||1,'0')).replace(/\{RAND\}/g,rand);
+function makeNo(n,d,seq,rand,t){
+ const pre=t==='i'?(n.iprefix||'INV'):(n.qprefix||'Q');
+ return (n.pattern||'{PREFIX}-{N}').replace(/\{PREFIX\}/g,pre).replace(/\{SUFFIX\}/g,n.suffix||'').replace(/\{YYYY\}/g,d.getFullYear()).replace(/\{YY\}/g,String(d.getFullYear()).slice(2)).replace(/\{MM\}/g,String(d.getMonth()+1).padStart(2,'0')).replace(/\{DD\}/g,String(d.getDate()).padStart(2,'0')).replace(/\{N\}/g,String(seq).padStart(n.digits||1,'0')).replace(/\{RAND\}/g,rand);
 }
 const rnd=()=>Array.from({length:4},()=>RCH[Math.floor(Math.random()*RCH.length)]).join('');
-function previewNos(n){const d=today();const k=rctrKey(n,d);const s=(n.ctr[k]??(n.start-1))+1;return[0,1,2].map(i=>makeNo(n,d,s+i,rnd()))}
-function issueNo(){
- const n=S.num,d=today(),k=rctrKey(n,d);const used=new Set(S.docs.map(x=>x.no));
- let no;for(let t=0;t<200;t++){const s=(n.ctr[k]??(n.start-1))+1;no=makeNo(n,d,s,rnd());if(/\{N\}/.test(n.pattern))n.ctr[k]=s;if(!used.has(no))return no}
+function ctrOf(n,t){if(!n.ctr||!n.ctr.q)n.ctr={q:{},i:{}};return n.ctr[t]}
+function previewNos(n,t='q'){const d=today();const k=rctrKey(n,d);const c=ctrOf(n,t);const s=(c[k]??(n.start-1))+1;return[0,1,2].map(i=>makeNo(n,d,s+i,rnd(),t))}
+function issueNo(t){
+ const n=S.num,d=today(),k=rctrKey(n,d),c=ctrOf(n,t);const used=new Set(S.docs.map(x=>x.no));
+ let no;for(let i=0;i<200;i++){const s=(c[k]??(n.start-1))+1;no=makeNo(n,d,s,rnd(),t);if(/\{N\}/.test(n.pattern))c[k]=s;if(!used.has(no))return no}
  return no+'-'+rnd();
 }
 
 /* ---------- theme ---------- */
-const THEMES=[['Tangerine','#EA580C','#1F2937'],['Royal','#1D4ED8','#F59E0B'],['Emerald','#047857','#0F172A'],['Crimson','#DC2626','#111111'],['Violet','#7C3AED','#DB2777'],['Teal','#0F766E','#F97316'],['Navy','#1E3A8A','#0EA5E9'],['Bold','#111111','#FACC15'],['Magenta','#BE185D','#4338CA'],['Forest','#166534','#CA8A04']];
+const THEMES=[['Burnt orange','#C2410C','#1F2937'],['Tangerine','#EA580C','#1F2937'],['Royal','#1D4ED8','#F59E0B'],['Emerald','#047857','#0F172A'],['Crimson','#DC2626','#111111'],['Violet','#7C3AED','#DB2777'],['Teal','#0F766E','#F97316'],['Navy','#1E3A8A','#0EA5E9'],['Bold','#111111','#FACC15'],['Magenta','#BE185D','#4338CA'],['Forest','#166534','#CA8A04']];
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const onColor=h=>contrast(h,'#ffffff')>=3?'#ffffff':'#171717';
 function applyTheme(){const r=document.documentElement.style;r.setProperty('--p',S.theme.p);r.setProperty('--pt',onColor(S.theme.p));r.setProperty('--a',S.theme.a);r.setProperty('--at',onColor(S.theme.a));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=S.theme.p}
 
-/* ---------- docs ---------- */
-const paid=d=>d.pays.reduce((s,p)=>s+p.amt,0);
-function status(d){if(d.cancelled)return'cancelled';const p=paid(d);if(p>=d.total)return'paid';if(p>0)return'part';if(parseYmd(d.valid)<today())return'expired';return'sent'}
-const ST={sent:'Sent',part:'Part paid',paid:'Paid',expired:'Expired',cancelled:'Cancelled',draft:'Draft'};
+/* ---------- quotes and invoices: status ---------- */
+const paid=d=>(d.pays||[]).reduce((s,p)=>s+p.amt,0);
+const isInv=d=>d.type==='invoice';
+const tName=d=>isInv(d)?'Invoice':'Quote';
+function status(d){if(d.cancelled)return'cancelled';if(!isInv(d)){if(d.inv)return'accepted';if(parseYmd(d.valid)<today())return'expired';return'open'}const p=paid(d);if(p>=d.total)return'paid';if(p>0)return'part';return'unpaid'}
+const ST={open:'Open',accepted:'Invoiced',expired:'Expired',unpaid:'Unpaid',part:'Part paid',paid:'Paid',cancelled:'Cancelled'};
 const monthCount=()=>{const m=ymd(today()).slice(0,7);return S.docs.filter(d=>d.date.slice(0,7)===m).length};
-function setChip(){$('#chip').textContent=S.setup?`${Math.max(0,FREE_DOCS-monthCount())} of ${FREE_DOCS} proformas left`:'Free plan'}
 
 /* ---------- ui shell ---------- */
 const ICON={quote:'<path d="M12 5v14M5 12h14"/>',docs:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',prices:'<path d="M4 7h10M4 17h6M18 7h2M14 17h6"/><circle cx="16" cy="7" r="2"/><circle cx="12" cy="17" r="2"/>',settings:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
-const VIEWS=[['quote','Quote'],['docs','Proformas'],['prices','My prices'],['settings','Account']];
+const VIEWS=[['quote','Quote'],['docs','Documents'],['prices','My prices'],['settings','Account']];
 let view='quote',sub=null;
 const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const gated=()=>!S.accepted||(!standalone()&&!S.inBrowser);
+const CFG=window.KWOTA_CONFIG||{},RELAY=String(CFG.relay||'').replace(/\/+$/,''),VERIFY=!!(CFG.verify&&RELAY);
 const LD=Object.fromEntries(LINES.map(l=>[l[0],l[2]]));
-const activeLines=()=>LINES.map(l=>l[0]); // refinement build: all 13 lines on
+const activeLines=()=>S.lines&&S.lines.length?S.lines:['dig','lf','lab'];
+const otherLines=()=>LINES.map(l=>l[0]).filter(l=>!activeLines().includes(l));
 function nav(){$('#nav').innerHTML=S.setup&&!gated()?VIEWS.map(([k,l])=>`<button type="button" data-go="${k}" ${view===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${ICON[k]}</svg>${l}</button>`).join(''):''}
 function go(v,s=null){view=v;sub=s;render();window.scrollTo(0,0);try{history.replaceState(null,'','#'+v)}catch(e){}}
 let toastT;function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;t.setAttribute('role','status');document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),3200)}
 function modal(html,bind){const l=$('#layer');l.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="card stack">${html}</div></div>`;l.querySelector('.modal').addEventListener('click',e=>{if(e.target.classList.contains('modal')||e.target.closest('[data-close]'))l.innerHTML=''});bind&&bind(l);l.querySelector('input,select,button')?.focus()}
-function setChip(){$('#chip').textContent=S.setup&&!gated()?`${monthCount()} issued this month`:''}
+function setChip(){$('#chip').textContent=S.setup&&!gated()?`${monthCount()} document${monthCount()===1?'':'s'} this month`:''}
 function bar(){const b=$('#bar');const d=S.draft;const show=S.setup&&!gated()&&view==='quote'&&d&&d.items.length;b.hidden=!show;if(!show)return;const tot=d.items.reduce((s,i)=>s+i.amount,0);
  b.innerHTML=`<span><b>${d.items.length} item${d.items.length===1?'':'s'}</b> · ${N(tot)}</span><button class="btn b1" type="button" id="bar_go">Review and issue</button>`;$('#bar_go').onclick=()=>$('#summary')?.scrollIntoView({behavior:'smooth',block:'start'})}
 function render(){applyTheme();nav();setChip();const v=$('#view');
- if(gated()){v.innerHTML=gateView();bindGate()}
- else if(!S.setup){v.innerHTML=wizard();bindWizard()}
- else if(view==='quote'){v.innerHTML=quoteView();bindQuote()}
+ if(gated()){v.innerHTML=gateView();bindGate();once('gate')}
+ else if(!S.setup){v.innerHTML=onbView();bindOnb()}
+ else if(view==='quote'){v.innerHTML=quoteView();bindQuote();if(!S.prompted.start)startModal()}
  else if(view==='docs'){v.innerHTML=sub?docView(sub):docsView();bindDocs()}
  else if(view==='prices'){v.innerHTML=pricesView();bindPrices()}
  else{v.innerHTML=settingsView();bindSettings()}
  bar()}
 
-/* ---------- install first ---------- */
+/* ---------- first page: what Kwota does, then install ---------- */
+const FEAT=['Price any print job in under two minutes, using your own prices and markup.','Send quotes and invoices with your logo on WhatsApp or as a PDF.','Get paid by transfer or payment link, and turn payments into receipts.','13 print lines: digital, large format, labels, packaging, signage, DTF and more.','<b>Pro:</b> track each job after the sale, including cash given to your team, field expenses and approvals.','<b>Pro:</b> see estimate against actual cost and the real profit on every job.'];
 let gateMsg='';
-function gateView(){const inst=standalone();return`<div class="gate">
-<span class="mark" style="width:64px;height:64px;border-radius:18px" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>
-<h1 style="font-size:32px">${inst?'Welcome to Kwota':'Install Kwota on your device'}</h1>
-<p style="margin:0;font-size:17px">Kwota prices your print jobs, turns them into proformas with your logo and sends them to customers on WhatsApp, in seconds.</p>
-<ul class="ticks">${['Price any job: digital, offset, large format, labels, packaging, signage and more','Send proformas and receipts as PDF on WhatsApp','Record part and full payments and see who still owes you','Your logo, your colours, your own number format','Works without internet. Your records stay on your device','Free to use'].map(t=>`<li>${t}</li>`).join('')}</ul>
-<label class="check" for="g_terms"><input type="checkbox" id="g_terms" ${S.accepted?'checked':''}><span>I have read and accept the <a href="terms.html" target="_blank" rel="noopener">Kwota Terms of Use</a>.</span></label>
+function gateView(){const inst=standalone(),seen=S.installSeen&&!inst;return`<div class="gate">
+<h1 style="font-size:30px">Quotes and invoices for printers</h1>
+<ul class="ticks">${FEAT.map(t=>`<li><span>${t}</span></li>`).join('')}</ul>
+<label class="check" for="g_terms"><input type="checkbox" id="g_terms" ${S.accepted?'checked':''}><span>I have read and accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a> and the <a href="terms.html#privacy" target="_blank" rel="noopener">Privacy notice</a>.</span></label>
+${seen?'<div class="note"><b>Kwota is already installed on this device.</b> Open it from your home screen or apps list.</div>':''}
 <button class="btn b1 wide" id="g_go" type="button" style="min-height:54px;font-size:17px">${inst?'Get started':'Install Kwota'}</button>
 <div id="g_msg" role="status">${gateMsg}</div>
 ${inst?'':'<button class="linkbtn" id="g_web" type="button" style="align-self:center">Use Kwota in this browser instead</button>'}</div>`}
-function bindGate(){const t=$('#g_terms'),b=$('#g_go');b.disabled=!t.checked;t.onchange=()=>{b.disabled=!t.checked;if(t.checked)$('#g_msg').innerHTML=''};
+function bindGate(){const t=$('#g_terms'),b=$('#g_go');b.disabled=!t.checked;t.onchange=()=>{b.disabled=!t.checked;if(t.checked){$('#g_msg').innerHTML='';once('terms')}};
  const accept=()=>{S.accepted=S.accepted||new Date().toISOString();save()};
  b.onclick=async()=>{if(!t.checked)return;accept();
   if(standalone()){gateMsg='';render();return}
-  if(deferred){const p=deferred;deferred=null;p.prompt();const c=await p.userChoice;gateMsg=c.outcome==='accepted'?'<p class="note"><b>Kwota is installing.</b> Open it from your home screen or your apps list.</p>':'<p class="note">Install was cancelled. Tap Install Kwota to try again.</p>';render();return}
-  gateMsg=isIOS()?'<div class="note"><b>On iPhone or iPad:</b> tap the Share button at the bottom of Safari (a square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>. Then open Kwota from your home screen.</div>':'<div class="note">This browser cannot install Kwota from this page. Open the Kwota link in <b>Chrome</b> (Android, Windows) or <b>Safari</b> (iPhone, iPad). If you already installed it, open it from your home screen or apps list.</div>';render()};
- const w=$('#g_web');if(w)w.onclick=()=>{if(!t.checked){$('#g_msg').innerHTML='<p class="note">Please tick the box to accept the Terms of Use first.</p>';return}accept();S.inBrowser=1;save();gateMsg='';render()};
+  if(deferred){const p=deferred;deferred=null;p.prompt();const c=await p.userChoice;track('install_prompt',{outcome:c.outcome});gateMsg=c.outcome==='accepted'?'<p class="note"><b>Kwota is installing.</b> Open it from your home screen or your apps list.</p>':'<p class="note">Install was cancelled. Tap Install Kwota to try again.</p>';render();return}
+  track('install_help',{});gateMsg=installHelp();render();$('#g_msg')?.scrollIntoView({behavior:'smooth',block:'center'})};
+ const w=$('#g_web');if(w)w.onclick=()=>{if(!t.checked){$('#g_msg').innerHTML='<p class="note">Please tick the box to accept the Terms of Use first.</p>';return}accept();S.inBrowser=1;save();once('browser_use',{});gateMsg='';render()};
 }
+const inFrame=()=>{try{return window.self!==window.top}catch(e){return true}};
+function installHelp(){const e=env(),andr=e.os==='Android'||e.os==='HarmonyOS';
+ const chrome=`intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`;
+ const openChrome=andr&&e.br!=='Chrome'?`<a class="btn b1 wide" href="${chrome}">Open in Chrome</a>`:'';
+ const box=(t,steps,extra='')=>`<div class="note stack" style="gap:8px"><b>${t}</b>${steps?`<ol style="margin:0;padding-left:20px">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${extra}</div>`;
+ if(standalone())return box('Kwota is installed on this device.');
+ if(location.protocol!=='https:'||inFrame())return box('Install works from Kwota’s own web address.',null,'<p style="margin:0">You are seeing Kwota inside another page, such as a preview. Open the Kwota link directly in your browser to install it.</p>');
+ if(e.br==='In-app')return box('This link opened inside another app.',isIOS()?['Tap the <b>•••</b> or Share button in this app','Choose <b>Open in Safari</b>','In Safari, tap Share, then <b>Add to Home Screen</b>']:['Tap <b>Open in Chrome</b> below','Then tap <b>Install Kwota</b>'],openChrome);
+ if(isIOS()){if(e.br==='Safari')return box('Install on iPhone or iPad',['Tap the <b>Share</b> button (a square with an arrow)','Scroll down and tap <b>Add to Home Screen</b>','Tap <b>Add</b>, then open Kwota from your home screen']);
+  return box(`Install from ${e.br} on iPhone or iPad`,['Tap the <b>Share</b> button (top right in Chrome, at the bottom in others)','Tap <b>Add to Home Screen</b>, then <b>Add</b>'],'<p style="margin:0">If you do not see Add to Home Screen, open this link in <b>Safari</b> and try there.</p>')}
+ if(andr){const M={'Chrome':['Tap <b>⋮</b> at the top right','Tap <b>Add to Home screen</b> or <b>Install app</b>','Tap <b>Install</b>'],'Samsung Internet':['Tap <b>☰</b> at the bottom right','Tap <b>Add page to</b>, then <b>Home screen</b>','Or tap the install icon in the address bar, if it shows'],'Edge':['Tap <b>•••</b> at the bottom','Tap <b>Add to phone</b>','Tap <b>Install</b>'],'Firefox':['Tap <b>⋮</b>','Tap <b>Install</b> or <b>Add to Home screen</b>'],'Opera':['Tap <b>⋮</b> at the top right','Tap <b>Add to</b>, then <b>Home screen</b>']};
+  if(M[e.br])return box(`Install from ${e.br}`,M[e.br],e.br==='Chrome'?'':`<p style="margin:0">Not working? Kwota installs best from Chrome.</p>${openChrome}`);
+  return box(`${e.br==='Other'?'This browser':e.br} may not install Kwota.`,['Tap <b>Open in Chrome</b> below','Then tap <b>Install Kwota</b>'],openChrome)}
+ if(e.br==='Chrome'||e.br==='Edge')return box('Install on this computer',['Click the install icon at the right end of the address bar','Or open the browser menu and choose <b>Install Kwota</b>']);
+ if(e.br==='Safari')return box('Install on a Mac',['In Safari, open the <b>File</b> menu','Choose <b>Add to Dock</b>']);
+ return box(`${e.br} cannot install Kwota on a computer.`,null,'<p style="margin:0">Open the Kwota link in <b>Chrome</b> or <b>Edge</b> to install it, or use Kwota in this browser.</p>')}
 
-/* ---------- set-up sections ---------- */
+/* ---------- forms shared by sign-up, the first quote and Account ---------- */
 const fld=(id,label,val,o={})=>`<label class="f" for="${id}">${label}${o.hint?`<span class="hint">${o.hint}</span>`:''}<input id="${id}" value="${esc(val)}" ${o.type?`type="${o.type}"`:''} ${o.mode?`inputmode="${o.mode}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.max?`maxlength="${o.max}"`:''} ${o.ac?`autocomplete="${o.ac}"`:''}></label>`;
 const sel=(id,label,opts,val)=>`<label class="f" for="${id}">${label}<span class="sel"><select id="${id}">${opts.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(t)}</option>`}).join('')}</select></span></label>`;
+const AREAS=[['Lagos',['Shomolu','Ikeja','Mushin','Gbagada','Aja','Ogba']],['Outside Lagos',['Ibadan','Benin','Port Harcourt','Abuja','Kano','Akure','Ilorin','Ijebu-Ode','Abeokuta']]];
+const areaSel=v=>`<label class="f" for="b_area">Where is your business?<span class="sel"><select id="b_area"><option value="" ${v?'':'selected'} disabled>Choose the part of town</option>${AREAS.map(([g,a])=>`<optgroup label="${g}">${a.map(x=>`<option value="${x}" ${x===v?'selected':''}>${x}</option>`).join('')}</optgroup>`).join('')}<option value="other" ${v==='other'?'selected':''}>Other (type it)</option></select></span></label>${v==='other'?fld('b_areaOther','Type the town or area',S.biz.areaOther,{ph:'e.g. Osogbo'}):''}`;
+function areaName(){return S.biz.area==='other'?String(S.biz.areaOther||'Other').trim():(S.biz.area||'')}
+const logoBox=(id,sz)=>`<div id="${id}" style="width:${sz}px;height:${sz}px;border-radius:16px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden;flex:none">${S.biz.logo?`<img src="${S.biz.logo}" alt="Your logo" style="max-width:100%;max-height:100%">`:'<span class="hint">Logo</span>'}</div>`;
+function readLogo(f,cb){if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,320/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.biz.logo=c.toDataURL('image/png');save();cb&&cb()};img.onerror=()=>toast('That picture could not be read. Try a PNG or JPG.');img.src=URL.createObjectURL(f)}
 function secBiz(){const b=S.biz;return`<div class="stack">
-<div class="row"><div style="width:84px;height:84px;border-radius:16px;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;flex:none">${b.logo?`<img src="${b.logo}" alt="Your logo" style="max-width:100%;max-height:100%">`:'<span class="hint">Logo</span>'}</div>
-<div class="stack" style="gap:6px"><label class="btn b3" for="logo">Choose logo picture</label><input id="logo" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">${b.logo?'<button class="linkbtn" data-act="nologo" type="button">Remove logo</button>':''}<span class="hint">PNG or JPG. It goes at the top of every proforma.</span></div></div>
+<div class="row">${logoBox('acc_logo',84)}<div class="stack" style="gap:6px"><label class="btn b3" for="logo">Choose logo picture</label><input id="logo" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">${b.logo?'<button class="linkbtn" data-act="nologo" type="button">Remove logo</button>':''}<span class="hint">PNG or JPG. It goes at the top of every quote and invoice.</span></div></div>
 ${fld('b_name','Business name',b.name,{ph:'e.g. Adeola Prints & Signs'})}
-${fld('b_cac','CAC registration number (optional)',b.cac,{ph:'e.g. BN 1234567'})}
-${fld('b_addr','Business address',b.addr,{ph:'Street, area, city'})}
+${fld('b_cac','RC or BN number (optional)',b.cac,{ph:'e.g. BN 1234567'})}
+${areaSel(b.area)}
+${fld('b_addr','Business address (optional)',b.addr,{ph:'Street, area, city'})}
 <div class="grid2">${fld('b_wa','WhatsApp number',b.wa,{type:'tel',mode:'tel',ph:'0803 000 0000'})}${fld('b_email','Email (optional)',b.email,{type:'email',ph:'you@business.com'})}</div></div>`}
 function secBank(){const k=S.bank,d=S.doc;return`<div class="stack">
+<p class="hint" style="margin:0">These show on your invoices, so customers know where to pay. Quotes do not ask for payment.</p>
 <div class="grid2">${fld('k_name','Bank',k.name,{ph:'e.g. Sample Bank Plc'})}${fld('k_acct','Account number',k.acct,{mode:'numeric',max:10,ph:'10 digits'})}</div>
 ${fld('k_acctName','Account name',k.acctName,{ph:'As it shows on the bank'})}
-${fld('d_pay','Payment link (optional)',d.payLink,{type:'url',ph:'https://paystack.shop/pay/…',hint:'If you have a Paystack, Flutterwave or Moniepoint payment page, paste its link. It is added to every proforma so customers can pay by card, transfer or USSD.'})}
-<div class="grid2">${sel('d_label','Name on the document',['Proforma invoice','Quote','Quotation','Estimate'],d.label)}${fld('d_valid','Prices hold for (days)',d.valid,{mode:'numeric'})}</div>
-${fld('d_dep','Part payment to start work (%)',d.dep,{mode:'numeric',hint:'Shown on the proforma. Put 100 if you want full payment first.'})}
-<label class="f" for="d_terms">Terms printed on the proforma<textarea id="d_terms">${esc(d.terms)}</textarea></label></div>`}
-function secNum(){const n=S.num;const err=checkStep(2);return`<div class="stack">
-<p class="hint" style="margin:0">How should your proforma numbers look? Pick one, or make your own.</p>
-<div class="tiles">${PRESETS.map(p=>{const ex=p[0]==='custom'?'You decide':previewNos({...n,pattern:p[2],reset:p[3]})[0];return`<button type="button" class="tile" data-preset="${p[0]}" aria-pressed="${n.preset===p[0]}" style="${n.preset===p[0]?'border:2px solid var(--p);background:var(--soft)':''}"><span>${p[1]}</span><b style="font-variant-numeric:tabular-nums">${esc(ex)}</b></button>`}).join('')}</div>
-<div class="grid2">${fld('n_prefix','Prefix (start)',n.prefix,{ph:initials(S.biz.name),hint:'Letters before the number. Empty uses your initials.',max:8})}${fld('n_suffix','Ending (optional)',n.suffix,{ph:'e.g. -LAG',hint:'Letters after the number, for formats that use one.',max:8})}</div>
+${fld('d_pay','Payment link (optional)',d.payLink,{type:'url',ph:'https://paystack.shop/pay/…',hint:'If you have a Paystack, Flutterwave or Moniepoint payment page, paste its link. It goes on every invoice so customers can pay by card, transfer or USSD.'})}</div>`}
+function secDocs(){const d=S.doc;return`<div class="stack">
+<p class="hint" style="margin:0"><b>Quote:</b> before the job, it says what the job will cost and asks for no payment. <b>Invoice:</b> the job is done, and it asks for payment.</p>
+<div class="grid2">${fld('d_valid','Quote prices hold for (days)',d.valid,{mode:'numeric'})}${fld('d_due','Invoice is due within (days)',d.due,{mode:'numeric'})}</div>
+<label class="f" for="d_qterms">Note printed on quotes<textarea id="d_qterms">${esc(d.qterms)}</textarea></label>
+<label class="f" for="d_terms">Note printed on invoices<textarea id="d_terms">${esc(d.terms)}</textarea></label></div>`}
+const prevText=()=>`Next quote: <b>${esc(previewNos(S.num,'q')[0])}</b> · Next invoice: <b>${esc(previewNos(S.num,'i')[0])}</b>`;
+const fmtTiles=list=>list.map(p=>{const on=S.num.preset===p[0];const nn={...S.num,pattern:p[2]||S.num.pattern,reset:p[3]};return`<button type="button" class="tile" data-preset="${p[0]}" aria-pressed="${on}" style="${on?'border:2px solid var(--p);background:var(--soft)':''}"><span>${on?'✓ ':''}${p[1]}</span>${p[0]==='custom'?'<b>You decide</b>':`<b style="font-variant-numeric:tabular-nums">${esc(previewNos(nn,'q')[0])}</b><span style="font-variant-numeric:tabular-nums">${esc(previewNos(nn,'i')[0])}</span>`}</button>`}).join('');
+function setPreset(id){const p=PRESETS.find(x=>x[0]===id);S.num.preset=p[0];if(p[2])S.num.pattern=p[2];S.num.reset=p[3];if(p[0]==='custom'&&!S.num.pattern)S.num.pattern='{PREFIX}-{N}';save()}
+function secNum(){const n=S.num;const err=numErr();return`<div class="stack">
+<p class="hint" style="margin:0">Quotes and invoices each have their own numbers. Pick a format, or make your own.</p>
+<div class="tiles">${fmtTiles(PRESETS)}</div>
+<div class="grid2">${fld('n_qprefix','Quote prefix',n.qprefix,{ph:'Q',max:8})}${fld('n_iprefix','Invoice prefix',n.iprefix,{ph:'INV',max:8})}</div>
+${fld('n_suffix','Ending (optional)',n.suffix,{ph:'e.g. -LAG',hint:'Letters after the number, for formats that use one.',max:8})}
 ${n.preset==='custom'?`<label class="f" for="n_pattern">Your format<span class="hint">Tap the pieces to add them, and type any letters, dashes or slashes between.</span><input id="n_pattern" value="${esc(n.pattern)}"></label><div class="seg">${TOKENS.map(t=>`<button type="button" data-tok="${t[0]}">${t[1]}</button>`).join('')}</div>`:''}
 <div class="grid2">${sel('n_digits','Digits in the running number',[2,3,4,5,6],n.digits)}${sel('n_reset','Running number starts again',[['never','Never'],['year','Every new year'],['month','Every new month'],['day','Every new day']],n.reset)}</div>
 ${fld('n_start','First number to use',n.start,{mode:'numeric',hint:'Moving from a paper booklet? Put the next number from it, e.g. 154.'})}
 ${err?`<p class="note" style="margin:0;color:#B42318">${err}</p>`:''}
-<div class="note" id="n_prev">Your next proformas: <b>${previewNos(n).map(esc).join(', ')}</b></div></div>`}
+<div class="note" id="n_prev">${prevText()}</div></div>`}
+function numErr(){const n=S.num,p=n.pattern,r=n.reset;if(!/\{PREFIX\}/.test(p))return'Your format needs the prefix, so quotes and invoices can be told apart.';if((n.qprefix||'Q').trim().toUpperCase()===(n.iprefix||'INV').trim().toUpperCase())return'Use a different prefix for quotes and for invoices.';if(!/\{N\}|\{RAND\}/.test(p))return'Your format needs a running number or a random code, so no two documents share a number.';if(/\{N\}/.test(p)&&(r==='year'&&!/\{YY/.test(p)||r==='month'&&!/\{MM\}/.test(p)||r==='day'&&!/\{DD\}/.test(p)))return'Your running number starts again each '+r+', so add the '+r+' to your format, or choose Never.';return''}
 function secTheme(){const t=S.theme;const warn=[contrast(t.p,'#ffffff')<1.6?'Your main colour is very pale on white, so buttons may be hard to see.':'',contrast(t.a,'#ffffff')<1.6?'Your second colour is very pale on white.':''].filter(Boolean).join(' ');return`<div class="stack">
-<p class="hint" style="margin:0">Choose two colours for your buttons, arrows and highlights. Kwota and your proformas stay on a white background.</p>
+<p class="hint" style="margin:0">Choose two colours for your menu, buttons and highlights. Your quotes and invoices use them too.</p>
 <div class="tiles">${THEMES.map(x=>{const on=x[1].toLowerCase()===t.p.toLowerCase()&&x[2].toLowerCase()===t.a.toLowerCase();return`<button type="button" class="tp" data-theme="${x[1]},${x[2]}" aria-pressed="${on}"><b style="font-size:14px">${on?'✓ ':''}${x[0]}</b><span class="mini"><span style="background:${x[1]};color:${onColor(x[1])}">Main</span><span style="background:${x[2]};color:${onColor(x[2])}">Second</span></span></button>`}).join('')}</div>
 <div class="grid2"><label class="f" for="t_p">Or pick your own main colour<input id="t_p" type="color" value="${t.p}" style="padding:4px;height:52px;cursor:pointer"></label><label class="f" for="t_a">And your second colour<input id="t_a" type="color" value="${t.a}" style="padding:4px;height:52px;cursor:pointer"></label></div>
 ${warn?`<p class="note" style="margin:0">${warn}</p>`:''}
 <span class="hint">How it looks:</span><div class="row"><span class="btn b1">Main button</span><span class="btn b2">Second button</span><span class="sel" style="width:160px"><select aria-label="Sample drop-down"><option>Drop-down</option></select></span></div></div>`}
-
-/* wizard */
-let wstep=0;
-const WZ=[['Your business',secBiz],['Bank and payment',secBank],['Proforma numbers',secNum],['Your colours',secTheme]];
-function wizard(){return`<div class="wiz stack"><div class="row" style="justify-content:space-between"><span class="hint">Set-up, step ${wstep+1} of ${WZ.length}</span><div class="prog" style="width:140px"><i style="width:${(wstep+1)/WZ.length*100}%"></i></div></div>
-<h1>${WZ[wstep][0]}</h1><div class="card">${WZ[wstep][1]()}</div><p class="hint" id="wzerr" role="alert" style="color:#B42318;margin:0"></p>
-<div class="row">${wstep?'<button class="btn b3" data-wz="-1" type="button">Back</button>':''}<button class="btn b1" data-wz="1" type="button" style="flex:1">${wstep===WZ.length-1?'Start quoting':'Continue'}</button></div></div>`}
-function bindWizard(){bindSections(render);
- document.querySelectorAll('[data-wz]').forEach(b=>b.onclick=()=>{const d=+b.dataset.wz;if(d>0){const e=checkStep(wstep);if(e){$('#wzerr').textContent=e;return}}
-  if(d>0&&wstep===WZ.length-1){S.setup=1;save();go('quote');return}wstep+=d;save();render();window.scrollTo(0,0)})}
-function checkStep(i){if(i===0){if(!S.biz.name.trim())return'Please enter your business name.';if(S.biz.wa.replace(/\D/g,'').length<10)return'Please enter your WhatsApp number.'}
- if(i===1){if(!S.bank.name.trim()||S.bank.acct.replace(/\D/g,'').length!==10||!S.bank.acctName.trim())return'Please enter your bank, a 10-digit account number and the account name.';if(S.doc.payLink&&!/^https:\/\//.test(S.doc.payLink))return'The payment link must start with https://'}
- if(i===2){const p=S.num.pattern,r=S.num.reset;if(!/\{N\}|\{RAND\}/.test(p))return'Your format needs a running number or a random code, so no two proformas share a number.';if(/\{N\}/.test(p)&&(r==='year'&&!/\{YY/.test(p)||r==='month'&&!/\{MM\}/.test(p)||r==='day'&&!/\{DD\}/.test(p)))return'Your running number starts again each '+r+', so add the '+r+' to your format, or choose Never.'}
- return''}
+const lineTiles=()=>`<div class="tiles">${LINES.map(l=>{const on=S.lines.includes(l[0]);return`<button type="button" class="tile" data-ln="${l[0]}" aria-pressed="${on}" style="${on?'border:2px solid var(--p);background:var(--soft)':''}"><b>${on?'✓ ':''}${esc(l[1])}</b><span>${esc(l[2])}</span></button>`}).join('')}</div>`;
+function secLines(){return`<div class="stack"><p class="hint" style="margin:0">The free plan has ${FREE_LINES} product lines. They come first when you make a quote. <b>${S.lines.length} of ${FREE_LINES} chosen.</b></p>${lineTiles()}</div>`}
 function bindSections(rerender){
- const map={b_name:['biz','name'],b_cac:['biz','cac'],b_addr:['biz','addr'],b_wa:['biz','wa'],b_email:['biz','email'],k_name:['bank','name'],k_acct:['bank','acct'],k_acctName:['bank','acctName'],d_pay:['doc','payLink'],d_terms:['doc','terms'],d_label:['doc','label'],d_valid:['doc','valid'],d_dep:['doc','dep'],n_prefix:['num','prefix'],n_suffix:['num','suffix'],n_pattern:['num','pattern'],n_digits:['num','digits'],n_reset:['num','reset'],n_start:['num','start']};
- const numeric=['d_valid','d_dep','n_digits','n_start'];
- Object.entries(map).forEach(([id,[a,b]])=>{const e=document.getElementById(id);if(!e)return;const h=()=>{let x=e.value;if(numeric.includes(id))x=Math.max(id==='d_valid'||id==='n_start'?1:0,Math.min(id==='d_dep'?100:99999,parseInt(x)||0));S[a][b]=x;save();const p=$('#n_prev');if(p)p.innerHTML='Your next proformas: <b>'+previewNos(S.num).map(esc).join(', ')+'</b>'};e.addEventListener('input',h);e.addEventListener('change',h)});
- ['n_reset','n_pattern'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('change',()=>rerender())});
- const lg=$('#logo');if(lg)lg.onchange=()=>{const f=lg.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,320/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.biz.logo=c.toDataURL('image/png');save();rerender()};img.onerror=()=>toast('That picture could not be read. Try a PNG or JPG.');img.src=URL.createObjectURL(f)};
+ const map={b_name:['biz','name'],b_cac:['biz','cac'],b_addr:['biz','addr'],b_wa:['biz','wa'],b_email:['biz','email'],b_area:['biz','area'],b_areaOther:['biz','areaOther'],k_name:['bank','name'],k_acct:['bank','acct'],k_acctName:['bank','acctName'],d_pay:['doc','payLink'],d_terms:['doc','terms'],d_qterms:['doc','qterms'],d_valid:['doc','valid'],d_due:['doc','due'],n_qprefix:['num','qprefix'],n_iprefix:['num','iprefix'],n_suffix:['num','suffix'],n_pattern:['num','pattern'],n_digits:['num','digits'],n_reset:['num','reset'],n_start:['num','start']};
+ const numeric=['d_valid','d_due','n_digits','n_start'];
+ Object.entries(map).forEach(([id,[a,b]])=>{const e=document.getElementById(id);if(!e)return;const h=()=>{let x=e.value;if(numeric.includes(id))x=Math.max(1,Math.min(99999,parseInt(x)||0));S[a][b]=x;save();const p=$('#n_prev');if(p)p.innerHTML=prevText()};e.addEventListener('input',h);e.addEventListener('change',h)});
+ ['n_reset','n_pattern','b_area','n_qprefix','n_iprefix'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('change',()=>rerender())});
+ const lg=$('#logo');if(lg)lg.onchange=()=>readLogo(lg.files[0],rerender);
  document.querySelectorAll('[data-act=nologo]').forEach(b=>b.onclick=()=>{S.biz.logo='';save();rerender()});
- document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const p=PRESETS.find(x=>x[0]===b.dataset.preset);S.num.preset=p[0];if(p[2])S.num.pattern=p[2];S.num.reset=p[3];if(p[0]==='custom'&&!S.num.pattern)S.num.pattern='{PREFIX}-{N}';save();rerender()});
+ document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{setPreset(b.dataset.preset);rerender()});
  document.querySelectorAll('[data-tok]').forEach(b=>b.onclick=()=>{const i=$('#n_pattern');const s=i.selectionStart??i.value.length;i.value=i.value.slice(0,s)+b.dataset.tok+i.value.slice(i.selectionEnd??s);i.dispatchEvent(new Event('input'));i.focus()});
  document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{const[p,a]=b.dataset.theme.split(',');S.theme={p,a};save();rerender()});
  ['t_p','t_a'].forEach(id=>{const e=document.getElementById(id);if(e){e.oninput=()=>{S.theme[id==='t_p'?'p':'a']=e.value;applyTheme();save()};e.onchange=()=>rerender()}});
+ document.querySelectorAll('[data-ln]').forEach(b=>b.onclick=()=>{const k=b.dataset.ln;if(S.lines.includes(k))S.lines=S.lines.filter(x=>x!==k);else if(S.lines.length<FREE_LINES)S.lines=[...S.lines,k];else{obMsg=`You can choose ${FREE_LINES}. Untick one first.`;if(S.setup)toast(obMsg);rerender();return}obMsg='';save();rerender()});
 }
+
+/* ---------- sign-up: WhatsApp number, code, business, what you print ---------- */
+const OB=['phone','code','biz','lines'];
+let obMsg='';
+const mask=w=>{const n=(w||'').replace(/\D/g,'');return n.length>=7?n.slice(0,4)+' ••• '+n.slice(-4):w};
+function obHead(i,t,sub){return`<div class="row" style="justify-content:space-between"><span class="hint">Step ${i+1} of ${OB.length}</span><div class="prog" style="width:140px"><i style="width:${(i+1)/OB.length*100}%"></i></div></div><h1>${t}</h1>${sub?`<p style="margin:0">${sub}</p>`:''}`}
+function onbView(){const s=OB.includes(S.onb)?S.onb:'phone',i=OB.indexOf(s);let h='';
+ if(s==='phone')h=obHead(i,'Your WhatsApp number','Kwota sends a 6-digit code to this number. No password needed.')+`<div class="card stack">${fld('o_wa','WhatsApp number',S.biz.wa,{type:'tel',mode:'tel',ph:'0803 000 0000',ac:'tel'})}<button class="btn b1 wide" data-ob="code" type="button">Send my code on WhatsApp</button></div>`;
+ if(s==='code')h=obHead(i,'Check your WhatsApp',`We sent a 6-digit code to <b>${esc(mask(S.biz.wa))}</b>.`)+`<div class="card stack"><label class="f" for="o_code">Enter the code<input id="o_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" style="font-size:26px;letter-spacing:10px;text-align:center;font-weight:800"></label>${VERIFY?'':'<p class="note" style="margin:0"><b>Test build:</b> WhatsApp codes are not switched on yet. Type any 6 digits to continue.</p>'}<button class="btn b1 wide" data-ob="biz" type="button">Confirm</button><button class="linkbtn" data-ob="phone" type="button" style="align-self:center">Wrong number?</button></div>`;
+ if(s==='biz')h=obHead(i,'Your business','This goes on your quotes and invoices. Your address and bank can come later.')+`<div class="card stack">${fld('b_name','Business name',S.biz.name,{ph:'e.g. Adeola Prints & Signs'})}${fld('b_cac','RC or BN number (optional)',S.biz.cac,{ph:'e.g. BN 1234567'})}${areaSel(S.biz.area)}<button class="btn b1 wide" data-ob="lines" type="button">Continue</button></div>`;
+ if(s==='lines'){const n=S.lines.length;h=obHead(i,'What do you print?',`Choose up to ${FREE_LINES}. They come first when you make a quote, and you can change them later.`)+`<div class="card stack"><b>${n} of ${FREE_LINES} chosen</b>${lineTiles()}<button class="btn b1 wide" data-ob="done" type="button" ${n?'':'disabled'}>Start quoting</button></div>`}
+ return`<div class="wiz stack">${h}<p class="hint" id="oberr" role="alert" style="color:#B42318;margin:0">${obMsg}</p>${s==='biz'||s==='lines'?`<button class="linkbtn" data-ob="${s==='biz'?'phone':'biz'}" type="button" style="align-self:center">Back</button>`:''}</div>`}
+function obCheck(s){if(s==='phone'&&!phoneOk(S.biz.wa))return'Enter your WhatsApp number: 11 digits, starting with 0.';if(s==='code'&&!/^\d{6}$/.test(($('#o_code')?.value||'').trim()))return'Enter the 6-digit code.';if(s==='biz'){if(!S.biz.name.trim())return'Enter your business name.';if(!S.biz.area||(S.biz.area==='other'&&!String(S.biz.areaOther||'').trim()))return'Choose where your business is.'}if(s==='lines'&&!S.lines.length)return'Choose at least one.';return''}
+async function otpSend(w){try{const r=await fetch(RELAY+'/otp/send',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({iid:S.iid,phone:waNum(w)})});return r.ok}catch(e){return false}}
+async function otpCheck(w,c){try{const r=await fetch(RELAY+'/otp/check',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({iid:S.iid,phone:waNum(w),code:String(c).trim()})});return r.ok}catch(e){return false}}
+function bindOnb(){bindSections(()=>{const y=scrollY;if(!/choose \d|untick/i.test(obMsg))obMsg='';render();scrollTo(0,y)});
+ const wa=$('#o_wa');if(wa)wa.oninput=()=>{S.biz.wa=wa.value;save()};
+ const oc=$('#o_code');if(oc)oc.oninput=()=>{oc.value=oc.value.replace(/\D/g,'').slice(0,6)};
+ document.querySelectorAll('[data-ob]').forEach(b=>b.onclick=async()=>{const to=b.dataset.ob,cur=OB.includes(S.onb)?S.onb:'phone';const fwd=to==='done'||OB.indexOf(to)>OB.indexOf(cur);
+  if(fwd){const e=obCheck(cur);if(e){obMsg=e;render();return}
+   if(cur==='phone'){if(VERIFY){b.disabled=true;const ok=await otpSend(S.biz.wa);if(!ok){obMsg='The code could not be sent. Check the number and your internet, then try again.';render();return}}track('phone',{})}
+   if(cur==='code'){if(VERIFY){b.disabled=true;const ok=await otpCheck(S.biz.wa,$('#o_code').value);if(!ok){obMsg='That code is not right, or it has expired.';render();return}}S.verified=VERIFY?1:0;track('code',{real:VERIFY})}
+   if(cur==='biz'){track('biz',{area:areaName(),rc:!!S.biz.cac.trim()});track('register',{phone:waNum(S.biz.wa),name:S.biz.name.trim(),rc:S.biz.cac.trim(),area:areaName(),verified:!!S.verified})}
+   if(cur==='lines')track('lines',{lines:S.lines})}
+  obMsg='';if(to==='done'){S.onb='done';S.setup=1;save();go('quote');return}S.onb=to;save();render();scrollTo(0,0)})}
 
 /* ---------- quote, step by step ---------- */
 let pick={line:null,pid:null,v:null},custEdit=false;
@@ -451,12 +507,13 @@ function draft(){if(!S.draft)S.draft={cust:'',wa:'',items:[]};return S.draft}
 const phoneOk=w=>{const n=(w||'').replace(/\D/g,'');return(n.length===11&&n[0]==='0')||(n.length===13&&n.startsWith('234'))};
 const custOk=()=>{const d=draft();return!!(d.cust.trim()&&phoneOk(d.wa))};
 const doneRow=(label,val,key)=>`<div class="card done"><div class="row" style="flex-wrap:nowrap"><span class="stepno" aria-hidden="true">✓</span><div><span class="hint">${label}</span><br><b>${val}</b></div></div><button class="linkbtn" data-change="${key}" type="button">Change</button></div>`;
+const lineTile=l=>`<button class="tile" type="button" data-line-pick="${l}"><b>${LN[l]}</b><span>${esc(LD[l])}</span></button>`;
 const lockRow=(n,label)=>`<div class="card locked"><span class="stepno off">${n}</span><b>${label}</b></div>`;
 function quoteView(){const d=draft();const ok=custOk();const openCust=!ok||custEdit||!pick.line;
  let h=`<div class="split"><div class="stack"><h1>New quote</h1>`;
  h+=openCust?`<div class="card stack"><div class="row"><span class="stepno">1</span><h2>Customer</h2></div><div class="grid2">${fld('c_name','Customer name',d.cust,{ph:'Customer or company name',ac:'off'})}${fld('c_wa','Customer phone (WhatsApp)',d.wa,{type:'tel',mode:'tel',ph:'08031234567',ac:'off',hint:ok?'':'11 digits, starting with 0'})}</div>${ok&&custEdit&&pick.line?'<button class="btn b1" data-custdone type="button">Done</button>':''}</div>`:doneRow('Customer',`${esc(d.cust)} · ${esc(d.wa)}`,'cust');
  if(!ok)h+=lockRow(2,'Product type')+lockRow(3,'Product')+lockRow(4,'Details and price');
- else if(!pick.line)h+=`<div class="card stack" id="s2"><div class="row"><span class="stepno">2</span><h2>Product type</h2></div><div class="tiles">${activeLines().map(l=>`<button class="tile" type="button" data-line-pick="${l}"><b>${LN[l]}</b><span>${esc(LD[l])}</span></button>`).join('')}</div></div>`+lockRow(3,'Product')+lockRow(4,'Details and price');
+ else if(!pick.line)h+=`<div class="card stack" id="s2"><div class="row"><span class="stepno">2</span><h2>Product type</h2></div><div class="tiles">${activeLines().map(lineTile).join('')}</div>${otherLines().length?`<details class="sec"><summary><span><b>Other product lines</b> <span class="hint">· ${otherLines().length}</span></span></summary><p class="hint" style="margin:6px 0 10px">Testing build: open so you can try them. In the free plan these come with Pro.</p><div class="tiles">${otherLines().map(lineTile).join('')}</div></details>`:''}</div>`+lockRow(3,'Product')+lockRow(4,'Details and price');
  else{h+=doneRow('Product type',LN[pick.line],'line');
   if(!pick.pid)h+=`<div class="card stack" id="s3"><div class="row"><span class="stepno">3</span><h2>Product</h2></div><div class="tiles">${P.filter(p=>p.line===pick.line).map(p=>`<button class="tile" type="button" data-prod-pick="${p.id}"><b>${p.name}</b></button>`).join('')}</div></div>`+lockRow(4,'Details and price');
   else h+=doneRow('Product',PR[pick.pid].name,'prod')+detailsHTML()}
@@ -477,7 +534,8 @@ function priceHTML(pr,v){const q=v.qty||1;return`<div class="row" style="justify
 function summaryHTML(){const d=draft();const tot=d.items.reduce((s,i)=>s+i.amount,0);
  return`<div class="card stack"><div class="row" style="justify-content:space-between"><h2>This quote</h2><span class="hint">${d.cust?esc(d.cust):'No customer yet'}</span></div>
 ${d.items.length?`<div>${d.items.map((i,k)=>`<div class="item"><div style="flex:1"><b>${esc(i.name)}</b> × ${i.qty.toLocaleString()} ${esc(i.unit)}<div class="hint">${esc(i.desc)}</div></div><b style="white-space:nowrap">${N(i.amount)}</b><button class="x" data-rm="${k}" type="button" aria-label="Remove ${esc(i.name)}">Remove</button></div>`).join('')}</div><div class="tot"><span>Total</span><span>${N(tot)}</span></div>`:'<p class="hint" style="margin:0">Products you add appear here. You can add products from any product type.</p>'}
-<button class="btn b1 wide" id="issue" type="button" ${d.items.length?'':'disabled'}>Issue ${esc(S.doc.label.toLowerCase())}</button>
+<div class="grid2" style="gap:8px"><button class="btn b1" data-issue="quote" type="button" ${d.items.length?'':'disabled'}>Issue quote</button><button class="btn b3" data-issue="invoice" type="button" ${d.items.length?'':'disabled'}>Issue invoice</button></div>
+<p class="hint" style="margin:0"><b>Quote:</b> before the job, no payment asked. <b>Invoice:</b> the job is done, it asks for payment.</p>
 ${d.items.length||d.cust?'<button class="linkbtn" id="clearq" type="button" style="align-self:center">Start over</button>':''}</div>`}
 function refreshPrice(){const pr=price(PR[pick.pid],pick.v);$('#pricebox').innerHTML=priceHTML(pr,pick.v);$('#additem').disabled=!pr.amount}
 const scrollToSel=sel=>{const e=$(sel);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -491,11 +549,33 @@ function bindQuote(){const d=draft();
  if(pick.pid)bindDetails();
  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{d.items.splice(+b.dataset.rm,1);save();render()});
  const cq=$('#clearq');if(cq)cq.onclick=()=>modal('<h2>Start this quote over?</h2><p style="margin:0">The customer and every product on it will be cleared.</p><div class="row"><button class="btn b3" data-close type="button">Keep it</button><button class="btn b1" id="yes" type="button">Start over</button></div>',l=>l.querySelector('#yes').onclick=()=>{S.draft=null;pick={line:null,pid:null,v:null};custEdit=false;save();l.innerHTML='';render()});
- $('#issue').onclick=()=>{if(!custOk()){toast('Add the customer name and an 11-digit phone number first.');return}
-  const t=today(),v=new Date(t);v.setDate(v.getDate()+(+S.doc.valid||7));
-  const doc={id:uid(),no:issueNo(),label:S.doc.label,date:ymd(t),valid:ymd(v),cust:d.cust.trim(),wa:d.wa.trim(),items:d.items,total:d.items.reduce((s,i)=>s+i.amount,0),dep:+S.doc.dep,pays:[],cancelled:false,biz:{...S.biz},bank:{...S.bank},payLink:S.doc.payLink,terms:S.doc.terms,theme:{...S.theme}};
-  S.docs.unshift(doc);S.draft=null;pick={line:null,pid:null,v:null};save();go('docs',doc.id);toast(doc.label+' '+doc.no+' issued')};
+ document.querySelectorAll('[data-issue]').forEach(b=>b.onclick=()=>{if(!custOk()){toast('Add the customer name and an 11-digit phone number first.');return}const t=b.dataset.issue;withBank(t,()=>issueDoc(t))});
 }
+function issueDoc(t,from){const d=from||draft();const td=today(),dd=new Date(td);dd.setDate(dd.getDate()+(+(t==='invoice'?S.doc.due:S.doc.valid)||7));
+ const items=from?from.items.map(i=>({...i})):d.items;
+ const doc={id:uid(),type:t,no:issueNo(t==='invoice'?'i':'q'),date:ymd(td),valid:ymd(dd),due:ymd(dd),cust:d.cust.trim(),wa:d.wa.trim(),items,total:items.reduce((s,i)=>s+i.amount,0),pays:[],cancelled:false,biz:{...S.biz,area:areaName()},bank:{...S.bank},payLink:S.doc.payLink,terms:t==='invoice'?S.doc.terms:S.doc.qterms,theme:{...S.theme},from:from?from.no:'',fromId:from?from.id:''};
+ S.docs.unshift(doc);if(from)from.inv=doc.id;else{S.draft=null;pick={line:null,pid:null,v:null}}
+ track('doc',{type:t,total:doc.total,items:items.length,lines:[...new Set(items.map(i=>i.line))],from:!!from});save();go('docs',doc.id);toast(`${t==='invoice'?'Invoice':'Quote'} ${doc.no} issued`);return doc}
+const bankOk=()=>!!(S.bank.name.trim()&&S.bank.acct.replace(/\D/g,'').length===10&&S.bank.acctName.trim());
+function withBank(t,cb){if(bankOk()||(t==='quote'&&S.prompted.bank))return cb();
+ modal(`<h2>Where do customers pay you?</h2><p class="hint" style="margin:0">${t==='invoice'?'Your invoice shows these details so the customer knows where to pay.':'Asked once, so your invoices are ready later. Quotes do not ask for payment.'}</p>
+<div class="grid2">${fld('m_bank','Bank',S.bank.name,{ph:'e.g. Sample Bank Plc'})}${fld('m_acct','Account number',S.bank.acct,{mode:'numeric',max:10,ph:'10 digits'})}</div>${fld('m_an','Account name',S.bank.acctName,{ph:'As it shows on the bank'})}${fld('m_pl','Payment link (optional)',S.doc.payLink,{type:'url',ph:'https://paystack.shop/pay/…',hint:'A Paystack, Flutterwave or Moniepoint payment page, if you have one.'})}
+<p class="hint" id="m_err" role="alert" style="color:#B42318;margin:0"></p>
+<div class="row"><button class="btn b3" id="m_skip" type="button">${t==='invoice'?'Issue without':'Not now'}</button><button class="btn b1" id="m_ok" type="button" style="flex:1">Save and issue</button></div>`,l=>{
+  l.querySelector('#m_skip').onclick=()=>{S.prompted.bank=1;save();track('bank',{saved:false,type:t});l.innerHTML='';cb()};
+  l.querySelector('#m_ok').onclick=()=>{const g=id=>l.querySelector(id).value.trim();const nb={name:g('#m_bank'),acct:g('#m_acct').replace(/\D/g,''),acctName:g('#m_an')};const pl=g('#m_pl');
+   if(!nb.name||nb.acct.length!==10||!nb.acctName){l.querySelector('#m_err').textContent='Enter the bank, a 10-digit account number and the account name.';return}
+   if(pl&&!/^https:\/\//.test(pl)){l.querySelector('#m_err').textContent='The payment link must start with https://';return}
+   S.bank=nb;S.doc.payLink=pl;S.prompted.bank=1;save();track('bank',{saved:true,type:t,link:!!pl});l.innerHTML='';cb()}})}
+function startModal(){if($('#layer').innerHTML)return;S.prompted.start=1;save();const four=PRESETS.slice(0,4);
+ modal(`<h2>Before your first quote</h2><p class="hint" style="margin:0">Two quick things. You can change both later in Account.</p>
+<h3>1. Your logo</h3><div class="row">${logoBox('m_logo',72)}<label class="btn b3" for="m_lf">Choose logo picture</label><input id="m_lf" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></div>
+<h3>2. How your numbers look</h3><div class="tiles" id="m_fmt">${fmtTiles(four)}</div><span class="hint">More formats, and your own prefixes, are in Account.</span>
+<div class="row"><button class="btn b3" data-close id="m_later" type="button">Skip for now</button><button class="btn b1" id="m_done" type="button" style="flex:1">Done</button></div>`,l=>{
+  l.querySelector('#m_later').addEventListener('click',()=>track('start_prompt',{logo:!!S.biz.logo,fmt:S.num.preset,skipped:true}));
+  l.querySelector('#m_done').onclick=()=>{track('start_prompt',{logo:!!S.biz.logo,fmt:S.num.preset,skipped:false});l.innerHTML=''};
+  l.querySelector('#m_lf').onchange=e=>readLogo(e.target.files[0],()=>{l.querySelector('#m_logo').outerHTML=logoBox('m_logo',72)});
+  const bindF=()=>l.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{setPreset(b.dataset.preset);l.querySelector('#m_fmt').innerHTML=fmtTiles(four);bindF()});bindF()})}
 function bindDetails(){const p=PR[pick.pid],v=pick.v;const rd=()=>{$('#details').outerHTML=detailsHTML();bindDetails()};
  document.querySelectorAll('#details [data-opt]').forEach(b=>b.onclick=()=>{const f=p.f.find(f=>f.k===b.dataset.opt);const val=f.o[+b.dataset.i][1];if(f.t==='m'){const a=v[f.k];v[f.k]=a.includes(val)?a.filter(x=>x!==val):[...a,val]}else v[f.k]=val;rd()});
  document.querySelectorAll('#details [data-chk]').forEach(b=>b.onclick=()=>{v[b.dataset.chk]=!v[b.dataset.chk];rd()});
@@ -506,81 +586,94 @@ function bindDetails(){const p=PR[pick.pid],v=pick.v;const rd=()=>{$('#details')
  $('#additem').onclick=()=>{const pr=price(p,v);const d=draft();d.items.push({pid:p.id,line:p.line,name:p.name,unit:p.unit,qty:v.qty??v.m??v.n??1,desc:describe(p,v),cost:pr.cost,des:pr.des,amount:pr.amount,lines:pr.lines});pick={line:null,pid:null,v:null};save();render();toast(p.name+' added. Add another product, or issue the quote.');scrollToSel('#s2')};
 }
 
-/* ---------- proformas ---------- */
-let filt='all',qtext='';
+/* ---------- quotes and invoices ---------- */
+let filt='all',qtext='',tfilt='all';
 const MONTH=k=>new Date(+k.slice(0,4),+k.slice(5,7)-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
 function docsView(){const by=s=>S.docs.filter(d=>status(d)===s);const sum=(a,f)=>a.reduce((s,d)=>s+f(d),0);
- const m=ymd(today()).slice(0,7);const recv=S.docs.flatMap(d=>d.pays).filter(p=>p.date.slice(0,7)===m).reduce((s,p)=>s+p.amt,0);
- const T=[['sent','Waiting for payment',by('sent'),d=>d.total],['part','Part paid, balance due',by('part'),d=>d.total-paid(d)],['paid','Paid in full',by('paid'),d=>d.total],['expired','Expired',by('expired'),d=>d.total]];
- return`<div class="stack"><div class="row" style="justify-content:space-between"><h1>Proformas</h1><span class="hint">Received this month: <b style="color:var(--ink)">${N(recv)}</b></span></div>
-<div class="sum">${T.map(([k,l,a,f])=>`<button type="button" class="sumt" data-filt="${k}" aria-pressed="${filt===k}"><span class="hint">${l}</span><b>${N(sum(a,f))}</b><span class="hint">${a.length} proforma${a.length===1?'':'s'}</span></button>`).join('')}</div>
-<div class="row"><input id="dsearch" type="search" placeholder="Search customer or number" value="${esc(qtext)}" style="flex:1;min-width:200px" aria-label="Search proformas">${filt!=='all'?'<button class="btn b3" data-filt="all" type="button">Show all</button>':''}</div>
+ const m=ymd(today()).slice(0,7);const recv=S.docs.flatMap(d=>d.pays||[]).filter(p=>p.date.slice(0,7)===m).reduce((s,p)=>s+p.amt,0);
+ const T=[['open','Open quotes',by('open'),d=>d.total,'quote'],['unpaid','Unpaid invoices',by('unpaid'),d=>d.total,'invoice'],['part','Part paid, balance due',by('part'),d=>d.total-paid(d),'invoice'],['paid','Paid in full',by('paid'),d=>d.total,'invoice']];
+ return`<div class="stack"><div class="row" style="justify-content:space-between"><h1>Quotes and invoices</h1><span class="hint">Received this month: <b style="color:var(--ink)">${N(recv)}</b></span></div>
+<div class="sum">${T.map(([k,l,a,f,ty])=>`<button type="button" class="sumt" data-filt="${k}" aria-pressed="${filt===k}"><span class="hint">${l}</span><b>${N(sum(a,f))}</b><span class="hint">${a.length} ${ty}${a.length===1?'':'s'}</span></button>`).join('')}</div>
+<div class="row"><div class="seg" role="group" aria-label="Show">${[['all','All'],['quote','Quotes'],['invoice','Invoices']].map(([k,l])=>`<button type="button" data-tf="${k}" aria-pressed="${tfilt===k}">${l}</button>`).join('')}</div><input id="dsearch" type="search" placeholder="Search customer or number" value="${esc(qtext)}" style="flex:1;min-width:200px" aria-label="Search quotes and invoices">${filt!=='all'?'<button class="btn b3" data-filt="all" type="button">Clear filter</button>':''}</div>
 <div id="dlist">${listHTML()}</div></div>`}
-function listHTML(){const q=qtext.trim().toLowerCase();const list=S.docs.filter(d=>(filt==='all'||status(d)===filt)&&(!q||d.cust.toLowerCase().includes(q)||d.no.toLowerCase().includes(q)));
- if(!list.length)return`<div class="card"><p class="hint" style="margin:0">${S.docs.length?'No proformas match.':'No proformas yet. Make one from the Quote tab.'}</p></div>`;
+const sbtn='min-height:38px;padding:0 10px;font-size:13px';
+function actHTML(d,big){const s=status(d),bal=d.total-paid(d),st=big?'min-height:44px':sbtn;
+ if(s==='cancelled')return'';if(!isInv(d))return d.inv?'':`<button class="btn ${big?'b1':'b3'}" data-qinv="${d.id}" type="button" style="${st}">Make invoice</button>`;
+ return bal>0?`<button class="btn ${big?'b1':'b3'}" data-qpay="${d.id}" type="button" style="${st}">Record payment</button>`:''}
+function listHTML(){const q=qtext.trim().toLowerCase();const list=S.docs.filter(d=>(tfilt==='all'||(d.type||'quote')===tfilt)&&(filt==='all'||status(d)===filt)&&(!q||d.cust.toLowerCase().includes(q)||d.no.toLowerCase().includes(q)));
+ if(!list.length)return`<div class="card"><p class="hint" style="margin:0">${S.docs.length?'Nothing matches.':'No quotes or invoices yet. Make one from the Quote tab.'}</p></div>`;
  const groups={};list.forEach(d=>{(groups[d.date.slice(0,7)]??=[]).push(d)});
- const table=`<div class="dtw card" style="padding:4px 8px"><table class="dt"><thead><tr><th>Number</th><th>Customer</th><th>Date</th><th class="n">Total</th><th class="n">Paid</th><th class="n">Balance</th><th>Status</th><th><span class="hint">Actions</span></th></tr></thead><tbody>${Object.entries(groups).map(([k,a])=>`<tr><td colspan="8" class="mhead" style="cursor:default;background:#fff">${MONTH(k)}</td></tr>`+a.map(d=>{const s=status(d),bal=d.total-paid(d);return`<tr data-doc="${d.id}"><td><b>${esc(d.no)}</b></td><td>${esc(d.cust)}</td><td>${fmtD(d.date)}</td><td class="n">${N(d.total)}</td><td class="n">${N(paid(d))}</td><td class="n"><b>${N(s==='cancelled'?0:bal)}</b></td><td><span class="status s-${s}">${ST[s]}</span></td><td><div class="row" style="gap:4px;flex-wrap:nowrap">${bal>0&&s!=='cancelled'?`<button class="btn b3" data-qpay="${d.id}" type="button" style="min-height:38px;padding:0 10px;font-size:13px">Record payment</button>`:''}<a class="btn b3" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener" style="min-height:38px;padding:0 10px;font-size:13px" data-stop>WhatsApp</a></div></td></tr>`}).join('')).join('')}</tbody></table></div>`;
+ const table=`<div class="dtw card" style="padding:4px 8px"><table class="dt"><thead><tr><th>Number</th><th>Customer</th><th>Date</th><th class="n">Total</th><th class="n">Balance</th><th>Status</th><th><span class="hint">Actions</span></th></tr></thead><tbody>${Object.entries(groups).map(([k,a])=>`<tr><td colspan="7" class="mhead" style="cursor:default;background:#fff">${MONTH(k)}</td></tr>`+a.map(d=>{const s=status(d),bal=d.total-paid(d);return`<tr data-doc="${d.id}"><td><b>${esc(d.no)}</b><br><span class="hint">${tName(d)}</span></td><td>${esc(d.cust)}</td><td>${fmtD(d.date)}</td><td class="n">${N(d.total)}</td><td class="n"><b>${isInv(d)&&s!=='cancelled'?N(bal):'–'}</b></td><td><span class="status s-${s}">${ST[s]}</span></td><td><div class="row" style="gap:4px;flex-wrap:nowrap">${actHTML(d)}<a class="btn b3" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener" style="${sbtn}" data-wa="${d.id}">WhatsApp</a></div></td></tr>`}).join('')).join('')}</tbody></table></div>`;
  const cards=`<div class="dcards">${Object.entries(groups).map(([k,a])=>`<p class="mhead">${MONTH(k)}</p>`+a.map(d=>{const s=status(d),bal=d.total-paid(d),pc=Math.min(100,paid(d)/d.total*100);return`<div class="dcard"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="font-size:16px">${esc(d.cust)}</b><span class="status s-${s}">${ST[s]}</span></div>
-<div class="row" style="justify-content:space-between"><span class="hint">${esc(d.no)} · ${fmtD(d.date)}</span><b style="font-size:17px">${N(d.total)}</b></div>
+<div class="row" style="justify-content:space-between"><span class="hint">${tName(d)} ${esc(d.no)} · ${fmtD(d.date)}</span><b style="font-size:17px">${N(d.total)}</b></div>
 ${paid(d)&&s!=='cancelled'?`<div class="prog"><i style="width:${pc}%"></i></div><span class="hint">Paid ${N(paid(d))}${bal>0?` · Balance <b style="color:var(--ink)">${N(bal)}</b>`:''}</span>`:''}
-${bal>0&&s!=='cancelled'?`<button class="btn b1" data-qpay="${d.id}" type="button" style="min-height:44px">Record payment</button>`:''}<div class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn b3" data-doc="${d.id}" type="button" style="flex:1;min-height:44px">Open</button><a class="btn b3" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener" style="flex:1;min-height:44px">WhatsApp</a></div></div>`}).join('')).join('')}</div>`;
+${actHTML(d,true)}<div class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn b3" data-doc="${d.id}" type="button" style="flex:1;min-height:44px">Open</button><a class="btn b3" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener" style="flex:1;min-height:44px" data-wa="${d.id}">WhatsApp</a></div></div>`}).join('')).join('')}</div>`;
  return table+cards}
-function paperHTML(d){const bal=d.total-paid(d);return`<div style="background:#fff;color:#222;border-radius:14px;padding:18px;border:1px solid var(--line);font-size:13px;line-height:1.45">
+function paperHTML(d){const bal=d.total-paid(d),inv=isInv(d);return`<div style="background:#fff;color:#222;border-radius:14px;padding:18px;border:1px solid var(--line);font-size:13px;line-height:1.45">
 <div style="height:4px;background:${d.theme.p};border-radius:3px;margin:-6px 0 12px"></div>
-<div style="display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;gap:10px;align-items:center">${d.biz.logo?`<img src="${d.biz.logo}" alt="" style="max-width:64px;max-height:64px">`:''}<div><b style="font-size:15px">${esc(d.biz.name)}</b><br>${esc(d.biz.addr)}<br>${esc(d.biz.wa)}${d.biz.cac?' · '+esc(d.biz.cac):''}</div></div>
-<div style="text-align:right"><b style="color:${d.theme.p};font-size:16px;letter-spacing:.3px">${esc(d.label.toUpperCase())}</b><br>${esc(d.no)}<br>${fmtD(d.date)}<br>Valid to ${fmtD(d.valid)}</div></div>
-<div style="background:#f5f5f5;border-radius:8px;padding:8px 10px;margin:12px 0">For <b>${esc(d.cust)}</b>${d.wa?' · '+esc(d.wa):''}</div>
+<div style="display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap"><div style="display:flex;gap:10px;align-items:center">${d.biz.logo?`<img src="${d.biz.logo}" alt="" style="max-width:64px;max-height:64px">`:''}<div><b style="font-size:15px">${esc(d.biz.name)}</b>${d.biz.addr?'<br>'+esc(d.biz.addr):''}<br>${esc(d.biz.wa)}${d.biz.cac?' · '+esc(d.biz.cac):''}</div></div>
+<div style="text-align:right"><b style="color:${d.theme.p};font-size:16px;letter-spacing:.3px">${tName(d).toUpperCase()}</b><br>${esc(d.no)}<br>${fmtD(d.date)}<br>${inv?'Due by '+fmtD(d.due||d.valid):'Valid to '+fmtD(d.valid)}</div></div>
+<div style="background:#f5f5f5;border-radius:8px;padding:8px 10px;margin:12px 0">For <b>${esc(d.cust)}</b>${d.wa?' · '+esc(d.wa):''}${d.from?` · from quote ${esc(d.from)}`:''}</div>
 <table style="width:100%;border-collapse:collapse"><thead><tr style="text-align:left;color:#666;font-size:11px"><th style="padding:4px 0">Item</th><th style="text-align:right">Qty</th><th style="text-align:right">Amount</th></tr></thead><tbody>${d.items.map(i=>`<tr style="border-top:1px solid #eee"><td style="padding:6px 6px 6px 0"><b>${esc(i.name)}</b><div style="color:#666;font-size:11px">${esc(i.desc)}</div></td><td style="text-align:right;white-space:nowrap">${i.qty.toLocaleString()}</td><td style="text-align:right;font-weight:700;white-space:nowrap;padding-left:10px">${N(i.amount)}</td></tr>`).join('')}</tbody></table>
 <div style="display:flex;justify-content:space-between;border-top:2px solid #222;margin-top:6px;padding-top:6px;font-size:15px;font-weight:800"><span>Total</span><span>${N(d.total)}</span></div>
 ${paid(d)?`<div style="display:flex;justify-content:space-between"><span>Paid</span><span>${N(paid(d))}</span></div><div style="display:flex;justify-content:space-between;font-weight:800"><span>Balance</span><span>${N(bal)}</span></div>`:''}
-<div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px">
+${inv&&(d.payLink||d.bank.acct)?`<div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px">
 ${d.payLink?`<div style="background:${d.theme.a};color:${onColor(d.theme.a)};border-radius:8px;padding:10px"><b style="font-size:11px">PAY ONLINE</b><br>Card, transfer or USSD:<br><span style="word-break:break-all">${esc(d.payLink)}</span></div>`:''}
-<div style="border:1px dashed #ccc;border-radius:8px;padding:10px"><b style="font-size:11px;color:#666">PAY TO</b><br><b>${esc(d.bank.name)}</b><br>${esc(d.bank.acct)}<br>${esc(d.bank.acctName)}</div></div>
-${d.dep&&d.dep<100?`<p style="margin:10px 0 0">Part payment to start work: <b>${N(r50(d.total*d.dep/100))}</b> (${d.dep}%).</p>`:''}
+${d.bank.acct?`<div style="border:1px dashed #ccc;border-radius:8px;padding:10px"><b style="font-size:11px;color:#666">PAY TO</b><br><b>${esc(d.bank.name)}</b><br>${esc(d.bank.acct)}<br>${esc(d.bank.acctName)}</div>`:''}</div>
+<p style="margin:10px 0 0">Please use <b>${esc(d.no)}</b> as your payment reference.</p>`:''}
 ${d.terms?`<p style="margin:8px 0 0;color:#555">${esc(d.terms)}</p>`:''}
-<p style="margin:8px 0 0;color:#888;font-size:11px">This is a ${esc(d.label.toLowerCase())}, not a tax invoice. Made with Kwota.</p></div>`}
-function docView(id){const d=S.docs.find(x=>x.id===id);if(!d)return docsView();const s=status(d);const bal=d.total-paid(d);
- return`<div class="stack"><button class="linkbtn" data-back type="button" style="align-self:flex-start;padding:0">← All proformas</button>
-<div class="row" style="justify-content:space-between"><h1>${esc(d.no)}</h1><span class="status s-${s}">${ST[s]}</span></div>
+<p style="margin:8px 0 0;color:#888;font-size:11px">${inv?'':'This is a quote. It does not ask for payment. '}Made with Kwota.</p></div>`}
+function docView(id){const d=S.docs.find(x=>x.id===id);if(!d)return docsView();const s=status(d),bal=d.total-paid(d),inv=isInv(d);
+ const invDoc=d.inv&&S.docs.find(x=>x.id===d.inv);
+ return`<div class="stack"><button class="linkbtn" data-back type="button" style="align-self:flex-start;padding:0">← All quotes and invoices</button>
+<div class="row" style="justify-content:space-between"><h1>${tName(d)} ${esc(d.no)}</h1><span class="status s-${s}">${ST[s]}</span></div>
 <div class="split"><div class="stack">${paperHTML(d)}</div><div class="side stack">
+${!inv&&!d.cancelled?`<div class="card stack"><h2>Customer said yes?</h2>${invDoc?`<p class="note" style="margin:0">Invoiced as <button class="linkbtn" data-open="${invDoc.id}" type="button" style="padding:0;min-height:0">${esc(invDoc.no)}</button>.</p>`:`<p class="hint" style="margin:0">When the job is done, turn this quote into an invoice. The items and prices carry over, and the quote is kept.</p><button class="btn b1" data-qinv="${d.id}" type="button">Make invoice from this quote</button>`}</div>`:''}
 <div class="card stack"><h2>Send</h2>
-<button class="btn b1" data-share type="button">Share PDF (WhatsApp and more)</button>
-<a class="btn b2" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener">Send as WhatsApp message</a>
+<button class="btn ${inv||d.inv?'b1':'b2'}" data-share type="button">Share PDF (WhatsApp and more)</button>
+<a class="btn b3" href="${waLink(d.wa,waText(d))}" target="_blank" rel="noopener" data-wa="${d.id}">Send as WhatsApp message</a>
 <div class="row" style="gap:8px"><button class="btn b3" data-pdf type="button" style="flex:1">Save PDF</button><button class="btn b3" data-copy type="button" style="flex:1">Copy message</button></div></div>
-${d.cancelled?'':`<div class="card stack"><h2>Payments</h2>
+${inv&&!d.cancelled?`<div class="card stack"><h2>Payments</h2>${d.from?`<span class="hint">From quote ${esc(d.from)}</span>`:''}
 ${d.pays.length?d.pays.map((p,k)=>`<div class="item"><div style="flex:1"><b>${N(p.amt)}</b> · ${esc(p.method)}<div class="hint">${esc(p.no)} · ${fmtD(p.date)}${p.ref?' · '+esc(p.ref):''}</div></div><button class="x" data-rcpt="${k}" type="button" style="color:var(--p)">Receipt PDF</button></div>`).join(''):'<p class="hint" style="margin:0">No payment recorded yet. When the money shows in your bank, or your payment page confirms it, record it here. A receipt is made for the customer.</p>'}
-${bal>0?`<button class="btn b1" data-qpay="${d.id}" type="button">Record payment</button>`:'<p class="note" style="margin:0">Paid in full.</p>'}</div>`}
-<div class="card stack"><h2>More</h2><button class="btn b3" data-dup type="button">Copy into a new quote</button>${!d.cancelled&&!d.pays.length?'<button class="linkbtn" data-cancel type="button" style="align-self:flex-start;color:#B42318">Cancel this proforma</button>':''}</div>
+${bal>0?`<button class="btn b1" data-qpay="${d.id}" type="button">Record payment</button>`:'<p class="note" style="margin:0">Paid in full.</p>'}</div>`:''}
+<div class="card stack"><h2>More</h2><button class="btn b3" data-dup type="button">Copy into a new quote</button>${!d.cancelled&&!(d.pays||[]).length&&!d.inv?`<button class="linkbtn" data-cancel type="button" style="align-self:flex-start;color:#B42318">Cancel this ${tName(d).toLowerCase()}</button>`:''}</div>
 </div></div></div>`}
 const waNum=w=>{let n=(w||'').replace(/\D/g,'');if(n.startsWith('0'))n='234'+n.slice(1);return n};
 const waLink=(w,t)=>`https://wa.me/${waNum(w)}?text=${encodeURIComponent(t)}`;
-function waText(d){const bal=d.total-paid(d);return`Hello ${d.cust}, here is ${d.label.toLowerCase()} ${d.no} from ${d.biz.name} for ${N(d.total)}.${d.dep&&d.dep<100&&!paid(d)?` Part payment to start: ${N(r50(d.total*d.dep/100))}.`:''}${paid(d)?` Paid so far: ${N(paid(d))}. Balance: ${N(bal)}.`:''}\n\n${d.items.map(i=>`• ${i.name} × ${i.qty.toLocaleString()}: ${N(i.amount)}`).join('\n')}\n\n${d.payLink?`Pay online (card, transfer or USSD): ${d.payLink}\n`:''}Or pay to ${d.bank.name}, ${d.bank.acct}, ${d.bank.acctName}.\nPrices hold until ${fmtD(d.valid)}.`}
-function payModal(d){const bal=d.total-paid(d);const dep=!paid(d)&&d.dep<100?Math.min(bal,r50(d.total*d.dep/100)):bal;
+function waText(d){const bal=d.total-paid(d),items=d.items.map(i=>`• ${i.name} × ${i.qty.toLocaleString()}: ${N(i.amount)}`).join('\n');
+ if(!isInv(d))return`Hello ${d.cust}, here is quote ${d.no} from ${d.biz.name} for ${N(d.total)}.\n\n${items}\n\nPrices hold until ${fmtD(d.valid)}. Reply to go ahead.`;
+ return`Hello ${d.cust}, here is invoice ${d.no} from ${d.biz.name} for ${N(d.total)}.${paid(d)?` Paid so far: ${N(paid(d))}. Balance: ${N(bal)}.`:''}\n\n${items}\n\n${d.payLink?`Pay online (card, transfer or USSD): ${d.payLink}\n`:''}${d.bank.acct?`${d.payLink?'Or pay':'Pay'} to ${d.bank.name}, ${d.bank.acct}, ${d.bank.acctName}.\n`:''}Please use ${d.no} as your payment reference. Due by ${fmtD(d.due||d.valid)}.`}
+function payModal(d){const bal=d.total-paid(d);
  modal(`<h2>Record payment for ${esc(d.no)}</h2><p class="hint" style="margin:0">${esc(d.cust)} · balance ${N(bal)}. Only record money you have seen in your bank or on your payment page. A customer saying "I have paid" is not enough.</p>
-<div class="seg"><button type="button" data-amt="${dep}">${dep<bal?'Part payment ':'Full balance '}${N(dep)}</button>${dep<bal?`<button type="button" data-amt="${bal}">Full balance ${N(bal)}</button>`:''}</div>
-${fld('p_amt','Amount received (₦)',dep,{mode:'numeric'})}
-${sel('p_m','How it was paid',['Bank transfer','Payment link','Cash','POS'],'Bank transfer')}
+${fld('p_amt','Amount received (₦)',bal,{mode:'numeric',hint:'Change it for a part payment.'})}
+<div class="seg">${['Bank transfer','Payment link','Cash','POS'].map((m,i)=>`<button type="button" data-pm="${m}" aria-pressed="${i===0}">${m}</button>`).join('')}</div>
 ${fld('p_ref','Reference (optional)','',{ph:'Transfer reference or note'})}
 <p class="hint" id="p_err" role="alert" style="color:#B42318;margin:0"></p>
 <div class="row"><button class="btn b3" data-close type="button">Cancel</button><button class="btn b1" id="p_ok" type="button" style="flex:1">Save and make receipt</button></div>`,l=>{
-  l.querySelectorAll('[data-amt]').forEach(b=>b.onclick=()=>{l.querySelector('#p_amt').value=b.dataset.amt});
+  let method='Bank transfer';l.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{method=b.dataset.pm;l.querySelectorAll('[data-pm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   l.querySelector('#p_ok').onclick=()=>{const a=Math.round(parseFloat(l.querySelector('#p_amt').value.replace(/,/g,''))||0);if(a<=0||a>bal){l.querySelector('#p_err').textContent=`Enter an amount from ₦1 to ${N(bal)}.`;return}
-   const p={no:`${d.no}-R${d.pays.length+1}`,date:ymd(today()),amt:a,method:l.querySelector('#p_m').value,ref:l.querySelector('#p_ref').value.trim()};d.pays.push(p);save();l.innerHTML='';render();toast(`Receipt ${p.no} made`)}})}
+   const p={no:`${d.no}-R${d.pays.length+1}`,date:ymd(today()),amt:a,method,ref:l.querySelector('#p_ref').value.trim()};d.pays.push(p);track('pay',{amt:a,method,full:a===bal});save();l.innerHTML='';render();toast(`Receipt ${p.no} made`)}})}
+function makeInvoice(q){if(q.inv){go('docs',q.inv);return}
+ modal(`<h2>Make an invoice from ${esc(q.no)}?</h2><p style="margin:0">A new invoice, ${esc(previewNos(S.num,'i')[0])}, is made with the same items and prices (${N(q.total)}). The quote is kept and marked Invoiced.</p><div class="row"><button class="btn b3" data-close type="button">Not yet</button><button class="btn b1" id="yes" type="button" style="flex:1">Make invoice</button></div>`,l=>l.querySelector('#yes').onclick=()=>{l.innerHTML='';withBank('invoice',()=>issueDoc('invoice',q))})}
 function bindDocs(){
  document.querySelectorAll('[data-filt]').forEach(b=>b.onclick=()=>{filt=filt===b.dataset.filt?'all':b.dataset.filt;render()});
+ document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{tfilt=b.dataset.tf;render()});
  const sr=$('#dsearch');if(sr)sr.oninput=()=>{qtext=sr.value;$('#dlist').innerHTML=listHTML();bindRows()};
  bindRows();
  const back=$('[data-back]');if(back)back.onclick=()=>go('docs');
  const d=S.docs.find(x=>x.id===sub);if(!d||!$('[data-share]'))return;
- $('[data-share]').onclick=()=>sharePDF(d,null,true);
- $('[data-pdf]').onclick=()=>sharePDF(d,null,false);
+ $('[data-share]').onclick=()=>{track('share',{kind:'pdf',type:d.type});sharePDF(d,null,true)};
+ $('[data-pdf]').onclick=()=>{track('share',{kind:'save',type:d.type});sharePDF(d,null,false)};
  $('[data-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(waText(d));toast('Message copied')}catch(e){toast('Copy is not allowed here.')}};
- document.querySelectorAll('[data-rcpt]').forEach(b=>b.onclick=()=>sharePDF(d,d.pays[+b.dataset.rcpt],true));
+ document.querySelectorAll('[data-rcpt]').forEach(b=>b.onclick=()=>{track('share',{kind:'receipt'});sharePDF(d,d.pays[+b.dataset.rcpt],true)});
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go('docs',b.dataset.open));
  $('[data-dup]').onclick=()=>{S.draft={cust:d.cust,wa:d.wa,items:d.items.map(i=>({...i}))};pick={line:null,pid:null,v:null};save();go('quote');toast('Copied into a new quote, at the prices it had.')};
- const cn=$('[data-cancel]');if(cn)cn.onclick=()=>modal(`<h2>Cancel ${esc(d.no)}?</h2><p style="margin:0">The number stays used, so your records have no gaps. This cannot be undone.</p><div class="row"><button class="btn b3" data-close type="button">Keep it</button><button class="btn b1" id="yes" type="button">Cancel proforma</button></div>`,l=>l.querySelector('#yes').onclick=()=>{d.cancelled=true;save();l.innerHTML='';render()});
+ const cn=$('[data-cancel]');if(cn)cn.onclick=()=>modal(`<h2>Cancel ${esc(d.no)}?</h2><p style="margin:0">The number stays used, so your records have no gaps. This cannot be undone.</p><div class="row"><button class="btn b3" data-close type="button">Keep it</button><button class="btn b1" id="yes" type="button">Cancel ${tName(d).toLowerCase()}</button></div>`,l=>l.querySelector('#yes').onclick=()=>{d.cancelled=true;track('cancel',{type:d.type});save();l.innerHTML='';render()});
 }
-function bindRows(){document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-qpay],a'))return;go('docs',b.dataset.doc)});
- document.querySelectorAll('[data-qpay]').forEach(b=>b.onclick=e=>{e.stopPropagation();payModal(S.docs.find(x=>x.id===b.dataset.qpay))})}
+function bindRows(){document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-qpay],[data-qinv],a'))return;go('docs',b.dataset.doc)});
+ document.querySelectorAll('[data-qpay]').forEach(b=>b.onclick=e=>{e.stopPropagation();payModal(S.docs.find(x=>x.id===b.dataset.qpay))});
+ document.querySelectorAll('[data-qinv]').forEach(b=>b.onclick=e=>{e.stopPropagation();makeInvoice(S.docs.find(x=>x.id===b.dataset.qinv))});
+ document.querySelectorAll('[data-wa]').forEach(a=>a.addEventListener('click',e=>{e.stopPropagation();const d=S.docs.find(x=>x.id===a.dataset.wa);track('share',{kind:'wa',type:d&&d.type})}))}
 
 /* ---------- PDF ---------- */
 let DL=null;(async()=>{try{if(window.claude?.use)DL=await window.claude.use('downloads')}catch(e){}})();
@@ -590,12 +683,12 @@ function buildPDF(d,rc){const{jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm'
  pdf.setFillColor(...pc);pdf.rect(0,0,W,4,'F');y=14;
  let x=M;if(d.biz.logo){try{const pr=pdf.getImageProperties(d.biz.logo);let h=20,w=pr.width/pr.height*h;if(w>40){w=40;h=w*pr.height/pr.width}pdf.addImage(d.biz.logo,'PNG',M,y-3,w,h);x=M+w+5}catch(e){}}
  pdf.setFont('helvetica','bold');pdf.setFontSize(13);pdf.setTextColor(34);pdf.text(T(d.biz.name),x,y+3);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(90);
- const bl=[d.biz.addr,[d.biz.wa,d.biz.email].filter(Boolean).join('  ·  '),d.biz.cac?'Reg. no. '+d.biz.cac:''].filter(Boolean);pdf.text(pdf.splitTextToSize(T(bl.join('\n')),95),x,y+8);
- pdf.setFont('helvetica','bold');pdf.setFontSize(15);pdf.setTextColor(...pc);pdf.text(rc?'PAYMENT RECEIPT':d.label.toUpperCase(),W-M,y+3,{align:'right'});
+ const bl=[d.biz.addr||'',[d.biz.wa,d.biz.email].filter(Boolean).join('  ·  '),d.biz.cac?'Reg. no. '+d.biz.cac:''].filter(Boolean);pdf.text(pdf.splitTextToSize(T(bl.join('\n')),95),x,y+8);
+ pdf.setFont('helvetica','bold');pdf.setFontSize(15);pdf.setTextColor(...pc);pdf.text(rc?'PAYMENT RECEIPT':tName(d).toUpperCase(),W-M,y+3,{align:'right'});
  pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(60);
- pdf.text(rc?[`Receipt ${rc.no}`,`Date ${fmtD(rc.date)}`,`For ${d.label.toLowerCase()} ${d.no}`]:[`No. ${d.no}`,`Date ${fmtD(d.date)}`,`Valid to ${fmtD(d.valid)}`],W-M,y+9,{align:'right'});
+ pdf.text(rc?[`Receipt ${rc.no}`,`Date ${fmtD(rc.date)}`,`For invoice ${d.no}`]:[`No. ${d.no}`,`Date ${fmtD(d.date)}`,isInv(d)?`Due by ${fmtD(d.due||d.valid)}`:`Valid to ${fmtD(d.valid)}`],W-M,y+9,{align:'right'});
  y=44;pdf.setFillColor(246,243,239);pdf.roundedRect(M,y,W-2*M,10,2,2,'F');pdf.setTextColor(34);pdf.setFontSize(10);pdf.text(T(`${rc?'Received from':'For'}: ${d.cust}${d.wa?'   ·   '+d.wa:''}`),M+4,y+6.5);y+=18;
- if(rc){const before=d.pays.slice(0,d.pays.indexOf(rc)+1).reduce((s,p)=>s+p.amt,0);const rows=[['Amount received',NP(rc.amt)],['How it was paid',rc.method+(rc.ref?'  ('+rc.ref+')':'')],[`${d.label} total`,NP(d.total)],['Paid so far',NP(before)],['Balance',NP(d.total-before)]];
+ if(rc){const before=d.pays.slice(0,d.pays.indexOf(rc)+1).reduce((s,p)=>s+p.amt,0);const rows=[['Amount received',NP(rc.amt)],['How it was paid',rc.method+(rc.ref?'  ('+rc.ref+')':'')],[`${tName(d)} total`,NP(d.total)],['Paid so far',NP(before)],['Balance',NP(d.total-before)]];
   rows.forEach((r,i)=>{pdf.setFont('helvetica',i===0||i===4?'bold':'normal');pdf.setFontSize(i===0?14:10);pdf.text(T(r[0]),M,y);pdf.text(T(r[1]),W-M,y,{align:'right'});y+=i===0?10:7});
   y+=4;pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.setTextColor(90);pdf.text(T(`Items: ${d.items.map(i=>i.name+' x '+i.qty.toLocaleString()).join(', ')}`),M,y,{maxWidth:W-2*M});y+=12;
  }else{
@@ -604,13 +697,14 @@ function buildPDF(d,rc){const{jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm'
   pdf.setDrawColor(34);pdf.setLineWidth(.6);pdf.line(120,y,W-M,y);y+=6;pdf.setFont('helvetica','bold');pdf.setFontSize(12);pdf.setTextColor(34);pdf.text('Total',120,y);pdf.text(NP(d.total),W-M,y,{align:'right'});y+=6;
   if(paid(d)){pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.text('Paid',120,y);pdf.text(NP(paid(d)),W-M,y,{align:'right'});y+=5;pdf.setFont('helvetica','bold');pdf.text('Balance',120,y);pdf.text(NP(d.total-paid(d)),W-M,y,{align:'right'});y+=5}
   y+=6;if(y>235){pdf.addPage();y=M}
-  const bw=d.payLink?(W-2*M-6)/2:W-2*M;let bx=M;
+  if(isInv(d)&&(d.payLink||d.bank.acct)){const two=d.payLink&&d.bank.acct;const bw=two?(W-2*M-6)/2:W-2*M;let bx=M;
   if(d.payLink){pdf.setFillColor(...ac);pdf.roundedRect(bx,y,bw,26,2,2,'F');const t=onColor(d.theme.a)==='#ffffff'?255:20;pdf.setTextColor(t);pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.text('PAY ONLINE: card, transfer or USSD',bx+4,y+6);pdf.setFont('helvetica','normal');pdf.setFontSize(8.5);const ll=pdf.splitTextToSize(d.payLink,bw-8);pdf.text(ll,bx+4,y+12);pdf.link(bx,y,bw,26,{url:d.payLink});pdf.text('Tap to pay',bx+4,y+23);bx+=bw+6}
-  pdf.setDrawColor(190);pdf.setLineWidth(.3);pdf.setLineDashPattern([1.5,1.5],0);pdf.roundedRect(bx,y,bw,26,2,2,'S');pdf.setLineDashPattern([],0);pdf.setTextColor(34);pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.text('PAY TO',bx+4,y+6);pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.text(T([d.bank.name,d.bank.acct,d.bank.acctName]),bx+4,y+12);y+=33;
-  pdf.setFontSize(9.5);pdf.setTextColor(60);if(d.dep&&d.dep<100){pdf.text(`Part payment to start work: ${NP(r50(d.total*d.dep/100))} (${d.dep}%).`,M,y);y+=6}
+  if(d.bank.acct){pdf.setDrawColor(190);pdf.setLineWidth(.3);pdf.setLineDashPattern([1.5,1.5],0);pdf.roundedRect(bx,y,bw,26,2,2,'S');pdf.setLineDashPattern([],0);pdf.setTextColor(34);pdf.setFont('helvetica','bold');pdf.setFontSize(9);pdf.text('PAY TO',bx+4,y+6);pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.text(T([d.bank.name,d.bank.acct,d.bank.acctName]),bx+4,y+12)}
+  y+=33;pdf.setFontSize(9.5);pdf.setTextColor(60);pdf.text(T(`Please use ${d.no} as your payment reference.`),M,y);y+=6}
+  pdf.setFontSize(9.5);pdf.setTextColor(60);
   if(d.terms){const t=pdf.splitTextToSize(T(d.terms),W-2*M);pdf.text(t,M,y);y+=t.length*4.5}
  }
- pdf.setFontSize(8);pdf.setTextColor(140);pdf.text(`${rc?'This receipt confirms money received.':'This is a '+d.label.toLowerCase()+', not a tax invoice.'}   Made with Kwota`,M,287);
+ pdf.setFontSize(8);pdf.setTextColor(140);pdf.text(`${rc?'This receipt confirms money received.   ':isInv(d)?'':'This is a quote. It does not ask for payment.   '}Made with Kwota`,M,287);
  return pdf.output('blob')}
 async function sharePDF(d,rc,share){let blob;try{blob=buildPDF(d,rc)}catch(e){toast('The PDF could not be made.');return}
  const name=`${(rc?rc.no:d.no).replace(/[^A-Za-z0-9-]+/g,'-')} ${d.cust.replace(/[^A-Za-z0-9 ]+/g,'').trim()}.pdf`;
@@ -621,7 +715,7 @@ async function sharePDF(d,rc,share){let blob;try{blob=buildPDF(d,rc)}catch(e){to
 /* ---------- prices ---------- */
 let openPr=new Set(['dig']);
 function pricesView(){const groups=[...LINES.map(l=>[l[0],l[1]]),['des','Design']];
- return`<div class="stack"><h1>My prices</h1><p class="hint" style="margin:0">What each thing costs you. Kwota adds your markup to get the customer's price. Proformas already issued keep their prices. All prices shown are samples until you change them.</p>
+ return`<div class="stack"><h1>My prices</h1><p class="hint" style="margin:0">What each thing costs you. Kwota adds your markup to get the customer's price. Quotes and invoices already issued keep their prices. All prices shown are samples until you change them.</p>
 <div class="grid2"><div class="card stack" style="gap:8px"><span class="plabel" style="margin:0">Your markup on cost</span><div class="step" style="max-width:240px"><button type="button" data-mk="-5" aria-label="Lower markup">−</button><input id="mk" inputmode="numeric" value="${S.markup}" aria-label="Markup percent"><button type="button" data-mk="5" aria-label="Raise markup">+</button></div><span class="hint" id="mk_ex">₦10,000 cost → customer pays ${N(10000*(1+S.markup/100))}</span></div>
 <div class="card stack" style="gap:8px"><label class="plabel" style="margin:0" for="waste">Spoilage allowance on sheets and labels (%)</label><div class="step" style="max-width:240px"><button type="button" data-ws="-1" aria-label="Less spoilage">−</button><input id="waste" inputmode="decimal" value="${S.waste}"><button type="button" data-ws="1" aria-label="More spoilage">+</button></div><span class="hint">Extra material added to every sheet-based and label job.</span></div></div>
 ${groups.map(([k,name])=>{const its=ITEMS.filter(x=>x[1]===k);return`<details class="sec card" data-pr-sec="${k}" ${openPr.has(k)?'open':''}><summary><span><b style="font-size:16px">${name}</b> <span class="hint">· ${its.length} prices</span></span></summary>
@@ -636,29 +730,50 @@ function bindPrices(){document.querySelectorAll('[data-pr]').forEach(i=>i.oninpu
 
 /* ---------- account ---------- */
 let openAcc=new Set();
-function settingsView(){const sec=[['biz','Business details',secBiz],['bank','Bank, payment link and terms',secBank],['num','Proforma numbers',secNum],['theme','Colours',secTheme]];
+function settingsView(){const sec=[['biz','Business details',secBiz],['bank','Where customers pay you',secBank],['docs','Quotes and invoices',secDocs],['num','Numbers',secNum],['lines','Your product lines',secLines],['theme','Colours',secTheme]];
  return`<div class="stack"><h1>Account</h1>
-<div class="card stack"><div class="row" style="justify-content:space-between"><h2>Testing build</h2><span class="hint">Kwota 1.1</span></div><p class="hint" style="margin:0">All 13 product lines are switched on and there is no monthly limit while the products are being refined. The free-plan limits (3 product lines, 30 proformas a month) come back in a later build.</p><div class="row" style="justify-content:space-between"><span>Proformas issued this month</span><b>${monthCount()}</b></div></div>
+<div class="card stack"><div class="row" style="justify-content:space-between"><h2>Testing build</h2><span class="hint">Kwota ${APPV}</span></div><p class="hint" style="margin:0">All 13 product lines can be tried and there is no monthly limit while the products are being refined. The free-plan limits come back in a later build.</p><div class="row" style="justify-content:space-between"><span>Documents this month</span><b>${monthCount()}</b></div></div>
 ${sec.map(s=>`<details class="sec card" data-acc="${s[0]}" ${openAcc.has(s[0])?'open':''}><summary><h2>${s[1]}</h2></summary><div style="padding-top:12px">${s[2]()}</div></details>`).join('')}
-<details class="sec card" data-acc="install" ${openAcc.has('install')?'open':''}><summary><h2>Install on this device</h2></summary><div class="stack" style="padding-top:12px"><p class="hint" style="margin:0">${installText()}</p><button class="btn b1" id="inst" type="button" ${deferred?'':'hidden'}>Install Kwota</button><a href="terms.html" target="_blank" rel="noopener">Kwota Terms of Use</a></div></details>
-<details class="sec card" data-acc="backup" ${openAcc.has('backup')?'open':''}><summary><h2>Backup</h2></summary><div class="stack" style="padding-top:12px"><p class="hint" style="margin:0">Your proformas live on this device only. Save a backup file now and then, and keep it on Google Drive or email it to yourself. To move to another phone or computer, restore the file there.</p>
+<details class="sec card" data-acc="install" ${openAcc.has('install')?'open':''}><summary><h2>Install on this device</h2></summary><div class="stack" style="padding-top:12px">${installHelp()}<button class="btn b1" id="inst" type="button" ${deferred?'':'hidden'}>Install Kwota</button></div></details>
+<details class="sec card" data-acc="privacy" ${openAcc.has('privacy')?'open':''}><summary><h2>Privacy and usage counts</h2></summary><div class="stack" style="padding-top:12px">
+<p class="hint" style="margin:0">Your customers, prices, quotes and invoices stay on this device. Kwota sends only counts: that the app was installed and opened, which sign-up steps were done, how many quotes and invoices were made and their totals, your phone type (Android, iPhone and so on), your browser, your area and this app's version. It never sends your customers' names or numbers. At sign-up, your WhatsApp number, business name, RC or BN number and area are sent so Kwota can contact you.</p>
+<label class="check" for="stats"><input type="checkbox" id="stats" ${S.noStats?'':'checked'}><span>Share usage counts to help improve Kwota</span></label>
+<p class="hint" style="margin:0">${RELAY?'Connected to the Kwota service.':'The Kwota service is not switched on in this build yet: counts wait on this device and are sent once it is.'} Waiting to send: ${S.tq.length}.</p><a href="terms.html" target="_blank" rel="noopener">Terms of Use and Privacy notice</a></div></details>
+<details class="sec card" data-acc="backup" ${openAcc.has('backup')?'open':''}><summary><h2>Backup</h2></summary><div class="stack" style="padding-top:12px"><p class="hint" style="margin:0">Your quotes and invoices live on this device only. Save a backup file now and then, and keep it on Google Drive or email it to yourself. To move to another phone or computer, restore the file there.</p>
 <div class="row"><button class="btn b1" id="bk" type="button">Save backup file</button><label class="btn b3" for="rs">Restore from file</label><input id="rs" type="file" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></div></div></details></div>`}
-function installText(){if(standalone())return'Kwota is installed on this device.';if(isIOS())return'On iPhone or iPad: open Kwota in Safari, tap the Share button, then "Add to Home Screen".';return deferred?'Install Kwota so it opens from your home screen or desktop, full screen and without internet.':'In Chrome or Edge, open the browser menu and choose "Install Kwota" or "Add to Home screen". This works when Kwota is opened from its own web address.'}
 function bindSettings(){const rer=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
  document.querySelectorAll('[data-acc]').forEach(d=>d.addEventListener('toggle',()=>{d.open?openAcc.add(d.dataset.acc):openAcc.delete(d.dataset.acc)}));
  bindSections(rer);
- const i=$('#inst');if(i)i.onclick=async()=>{if(!deferred)return;const p=deferred;deferred=null;p.prompt();await p.userChoice;rer()};
+ const i=$('#inst');if(i)i.onclick=async()=>{if(!deferred)return;const p=deferred;deferred=null;p.prompt();const c=await p.userChoice;track('install_prompt',{outcome:c.outcome,from:'account'});rer()};
+ const st=$('#stats');st.onchange=()=>{S.noStats=st.checked?0:1;if(S.noStats)S.tq=[];save();rer()};
  $('#bk').onclick=async()=>{const blob=new Blob([JSON.stringify(S)],{type:'application/json'});const name=`kwota-backup-${ymd(today())}.json`;if(DL){try{await DL.save({filename:name,data:blob});return}catch(e){if(e.code==='declined')return}}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>a.remove(),3000)};
- $('#rs').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const s=JSON.parse(t);if(s.v!==1||!Array.isArray(s.docs))throw 0;modal(`<h2>Replace what is on this device?</h2><p style="margin:0">The backup has ${s.docs.length} proformas from ${esc(s.biz?.name||'a business')}. What is on this device now will be replaced.</p><div class="row"><button class="btn b3" data-close type="button">Cancel</button><button class="btn b1" id="yes" type="button">Restore</button></div>`,l=>l.querySelector('#yes').onclick=()=>{S=Object.assign(blank(),s);save();l.innerHTML='';render();toast('Backup restored')})}).catch(()=>toast('That file is not a Kwota backup.'))};
+ $('#rs').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const s=JSON.parse(t);if(s.v!==1||!Array.isArray(s.docs))throw 0;modal(`<h2>Replace what is on this device?</h2><p style="margin:0">The backup has ${s.docs.length} quotes and invoices from ${esc(s.biz?.name||'a business')}. What is on this device now will be replaced.</p><div class="row"><button class="btn b3" data-close type="button">Cancel</button><button class="btn b1" id="yes" type="button">Restore</button></div>`,l=>l.querySelector('#yes').onclick=()=>{const iid=S.iid;S=Object.assign(blank(),migrate(s));S.iid=S.iid||iid;save();l.innerHTML='';render();toast('Backup restored')})}).catch(()=>toast('That file is not a Kwota backup.'))};
 }
 
 /* ---------- install / offline ---------- */
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(gated()||view==='settings')render()});
-addEventListener('appinstalled',()=>{gateMsg='<p class="note"><b>Kwota is installed.</b> Open it from your home screen or your apps list.</p>';deferred=null;if(gated())render()});
+addEventListener('appinstalled',()=>{gateMsg='<p class="note"><b>Kwota is installed.</b> Open it from your home screen or your apps list.</p>';deferred=null;S.installSeen=1;save();once('installed',{via:'prompt'});if(gated())render()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 try{navigator.storage?.persist?.()}catch(e){}
 window.KWOTA_CATALOGUE={P,IT,LINES};
+
+/* ---------- usage counts, sent to the Kwota relay (see config.js) ---------- */
+function env(){const u=navigator.userAgent;
+ const os=/HarmonyOS|OpenHarmony/i.test(u)?'HarmonyOS':/Android/i.test(u)?'Android':isIOS()?'iOS':/Windows/i.test(u)?'Windows':/CrOS/.test(u)?'ChromeOS':/Macintosh|Mac OS X/.test(u)?'macOS':/Linux/.test(u)?'Linux':'Other';
+ const br=/FBAN|FBAV|FB_IAB|Instagram|Line\/|Snapchat|TikTok|musical_ly|BytedanceWebview/i.test(u)?'In-app':/Opera Mini|OPiOS/i.test(u)?'Opera Mini':/OPR\/|Opera/i.test(u)?'Opera':/SamsungBrowser/i.test(u)?'Samsung Internet':/EdgA|EdgiOS|Edg\//.test(u)?'Edge':/Firefox|FxiOS/.test(u)?'Firefox':/UCBrowser/i.test(u)?'UC Browser':/MiuiBrowser|XiaoMi/i.test(u)?'Mi Browser':/PHX\//.test(u)?'Phoenix':/HeyTapBrowser|OppoBrowser/i.test(u)?'Oppo Browser':/; wv\)/.test(u)?'In-app':/CriOS|Chrome\//.test(u)?'Chrome':/Safari/.test(u)?'Safari':'Other';
+ const sw=Math.min(screen.width,screen.height),touch=navigator.maxTouchPoints>0;
+ const form=(/iPad|Tablet/i.test(u)||((os==='Android'||os==='HarmonyOS')&&!/Mobile/i.test(u))||(isIOS()&&!/iPhone|iPod/.test(u)))?'tablet':(/Mobi|iPhone|iPod/i.test(u)||(touch&&sw<600))?'phone':'computer';
+ return{os,br,form}}
+function track(n,p={}){if(S.noStats)return;S.tq=(S.tq||[]).concat({n,t:new Date().toISOString(),p}).slice(-300);save();clearTimeout(track.t);track.t=setTimeout(flush,1500)}
+function once(n,p){S.f=S.f||{};if(S.f[n])return;S.f[n]=1;track(n,p)}
+let flushing=false;
+async function flush(){if(flushing||!RELAY||S.noStats||!S.tq.length||navigator.onLine===false)return;flushing=true;let ok=false;const batch=S.tq.slice(0,50),e=env();
+ try{const r=await fetch(RELAY+'/e',{method:'POST',headers:{'Content-Type':'text/plain'},keepalive:true,body:JSON.stringify({iid:S.iid,ctx:{v:APPV,os:e.os,br:e.br,form:e.form,inst:standalone(),area:areaName()},ev:batch})});ok=r.ok}catch(x){}
+ if(ok){S.tq.splice(0,batch.length);save()}flushing=false;if(ok&&S.tq.length)setTimeout(flush,500)}
+addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});setInterval(flush,60000);
+if(standalone()&&!S.installSeen){S.installSeen=1;save();once('installed',{via:'launch'})}
+if(S.tday!==ymd(today())){S.tday=ymd(today());track('day',{inst:standalone(),setup:!!S.setup,docs:S.docs.length})}
 
 /* start */
 const h0=location.hash.slice(1);if(['quote','docs','prices','settings'].includes(h0))view=h0;

@@ -1,13 +1,13 @@
 {
   "name": "Kwota",
   "short_name": "Kwota",
-  "description": "Price print jobs, send proformas on WhatsApp and record payments.",
+  "description": "Quotes and invoices for printers: price print jobs, send quotes and invoices on WhatsApp and record payments.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#FFFFFF",
-  "theme_color": "#EA580C",
+  "background_color": "#FFFCF8",
+  "theme_color": "#C2410C",
   "icons": [
     {
       "src": "icon-192.png",
@@ -24,6 +24,29 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "id": "./index.html",
+  "categories": [
+    "business",
+    "productivity",
+    "finance"
+  ],
+  "lang": "en-NG",
+  "screenshots": [
+    {
+      "src": "screenshot-phone.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Pricing a print job"
+    },
+    {
+      "src": "screenshot-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Quotes and invoices on a computer"
     }
   ]
 }
