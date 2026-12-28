@@ -6,7 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#FFFCF8",
+  "background_color": "#FFF9F1",
   "theme_color": "#C2410C",
   "icons": [
     {
@@ -39,14 +39,14 @@
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Pricing a print job"
+      "label": "An invoice ready to share on WhatsApp"
     },
     {
       "src": "screenshot-wide.png",
       "sizes": "1280x800",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Quotes and invoices on a computer"
+      "label": "An invoice ready to share on WhatsApp"
     }
   ]
 }
