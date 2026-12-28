@@ -4,4 +4,4 @@
 // verify: true once WhatsApp codes are set up on the relay. Leave false until then.
 // googleClientId: the OAuth client ID from Google Cloud (ends in .apps.googleusercontent.com).
 //        With it set: "Back up to Google Drive" works. It is not a secret; it is safe in this file.
-window.KWOTA_CONFIG = { relay: 'window.KWOTA_CONFIG = { relay: 'https://kwota-relay.oluwaseun-306.workers.dev', verify: false, googleClientId: '' };', verify: false, googleClientId: '' };
+window.KWOTA_CONFIG = { relay: 'window.KWOTA_CONFIG = { relay: 'https://kwota-relay.oluwaseun-306.workers.dev', verify: false, googleClientId: '202780088059-b2m1ao13q114gu1r9kjkl36j5rg8bc64.apps.googleusercontent.com' };', verify: false, googleClientId: '' };
