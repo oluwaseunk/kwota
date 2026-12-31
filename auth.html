@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kwota: signing in</title>
+<style>body{margin:0;background:#FAF8F1;color:#222B5D;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box}
+.m{width:64px;height:64px;border-radius:18px;background:#222B5D;color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center;margin:0 auto 14px}a{color:#222B5D;font-weight:700}</style>
+</head>
+<body>
+<main><div class="m" aria-hidden="true">K</div><h1 id="t" style="font-size:22px;margin:0 0 8px">Signed in</h1><p id="p" style="margin:0">You can go back to Kwota now.</p></main>
+<script>
+// Hands the sign-in code from Microsoft or Dropbox back to Kwota, then closes.
+(function(){var q=new URLSearchParams(location.search),m={state:q.get('state')||'',code:q.get('code')||'',error:q.get('error')||'',t:Date.now()};
+ if(m.error){document.getElementById('t').textContent='Sign-in did not finish';document.getElementById('p').textContent='Go back to Kwota and try again.'}
+ try{localStorage.setItem('kwota.auth',JSON.stringify(m))}catch(e){}
+ try{var bc=new BroadcastChannel('kwota-auth');bc.postMessage(m);bc.close()}catch(e){}
+ history.replaceState(null,'',location.pathname);
+ setTimeout(function(){try{window.close()}catch(e){}},600);
+ setTimeout(function(){var p=document.getElementById('p');p.innerHTML='You can close this tab and go back to Kwota, or <a href="./">open Kwota</a>.'},1500);
+})();
+</script>
+</body>
+</html>
