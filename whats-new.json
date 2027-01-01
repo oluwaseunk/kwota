@@ -1,11 +1,8 @@
 {
-  "version": "1.5.4",
+  "version": "1.5.5",
   "required": false,
   "items": [
-    "One receipt per invoice, listing every payment and its date",
-    "Add your logo or bank details right where you issue",
-    "A brighter Kwota icon, yellow to the edges",
-    "WhatsApp number and email each on their own line",
-    "No more blue flash when you tap a button"
+    "Install Kwota works more reliably on Android phones",
+    "Clear help when Kwota is already installed on your phone"
   ]
 }
